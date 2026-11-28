@@ -1129,12 +1129,14 @@
 }
 
 /* スマホ幅の縦積みレイアウトでは横幅いっぱいのプレビューが大きすぎるため、
-   縦横比(1:1)を維持したまま半分のサイズに縮小して中央寄せする(width/
-   padding-bottomはどちらも親要素の幅基準の%のため、同じ値にすると正方形を維持できる)。 */
+   固定サイズの正方形に縮小して中央寄せする。親要素の幅基準(%)にすると、
+   横画面では幅が広い一方で高さが低いため、プレビューだけで画面の高さを
+   超えてしまう(915x412で約440px四方になっていた)。 */
 @media (max-width: 767px), (orientation: landscape) and (max-height: 500px) {
   .equip-preview-box {
-    width: 50%;
-    padding-bottom: 50%;
+    width: 128px;
+    height: 128px;
+    padding-bottom: 0;
     margin: 0 auto;
   }
 }
