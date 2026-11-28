@@ -23,9 +23,10 @@ import ToggleSwitch from '../components/ToggleSwitch';
 import ZoomControls from '../components/ZoomControls';
 import { useCtrlWheelZoom } from '../components/useCtrlWheelZoom';
 import { useDragScroll } from '../components/useDragScroll';
-import { SHORT_HEIGHT_QUERY } from '../components/useMediaQuery';
+import { SHORT_HEIGHT_QUERY, useIsShortHeight } from '../components/useMediaQuery';
 import CustomDropdown, { type DropdownOption } from './CustomDropdown';
 import PhantomEffectSummaryDialog from './PhantomEffectSummaryDialog';
+import PhantomDock from './PhantomDock';
 import PhantomNodeConfig from './PhantomNodeConfig';
 import PhantomNodeEffect from './PhantomNodeEffect';
 import PhantomTreeSvg from './PhantomTreeSvg';
@@ -76,6 +77,11 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
     'bpsr-phantom-node-effect-collapsed',
     SHORT_HEIGHT_QUERY,
   );
+  // 縦幅が足りない画面では、ヘッダー(2行分の高さを固定で消費する)を表示せず、パネル右端に
+  // 装備・モジュールパネルのDock(SideDock)と同じ見た目のバーを常に置き、レベル・心相投影
+  // (+有効/無効)・効果一覧のボタン(PhantomDock)と右ペインの開閉ボタンをそこにまとめる。
+  // ツリー(と右ペイン)はヘッダー分の高さも使えるようになる。心相投影が未選択の場合も同じ。
+  const sideBar = useIsShortHeight();
   const [rightPaneCollapsed, toggleRightPaneCollapsed, openRightPane] = useCollapsiblePanel(
     'bpsr-phantom-right-collapsed',
   );
@@ -166,6 +172,11 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
     [sortedTemplates, tg, t, phantomLevel],
   );
 
+  const currentTemplateIcon =
+    phantomTemplateId != null
+      ? templateOptions.find((o) => o.value === String(phantomTemplateId))?.icon
+      : undefined;
+
   const treeSteps = useMemo((): TreeStep[] => {
     if (phantomTemplateId == null) return [];
     const tmpl = stData.templates[String(phantomTemplateId)];
@@ -214,167 +225,210 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
     return result;
   }, [treeSteps, phantomLevel]);
 
+  // ヘッダーの各操作部品。縦幅が足りない画面で右ペインを折りたたんでいる間は、右端のバー
+  // (PhantomDock)からも同じ部品を開いて操作できるようにするため、個別に組み立てておく。
+  const levelStepper = (
+    <Stepper
+      className="stepper-inline"
+      layout="inline"
+      value={phantomLevel}
+      min={1}
+      max={100}
+      onChange={onPhantomLevelChange}
+    />
+  );
+  const templateDropdown = (
+    <CustomDropdown
+      className="phantom-template-dropdown"
+      options={templateOptions}
+      value={phantomTemplateId != null ? String(phantomTemplateId) : ''}
+      placeholder={t('buildPlanner.phantom.templatePlaceholder')}
+      onChange={(v) => onPhantomTemplateIdChange(v === '' ? null : parseInt(v))}
+    />
+  );
+  const enabledSwitch = (
+    <ToggleSwitch
+      checked={phantomEnabled}
+      onChange={onPhantomEnabledChange}
+      disabled={!phantomEnabled && currentTemplateLocked}
+      label={
+        phantomEnabled ? t('buildPlanner.phantom.enabledOn') : t('buildPlanner.phantom.enabledOff')
+      }
+      title={
+        !phantomEnabled && currentTemplateLocked
+          ? t('buildPlanner.phantom.enabledLockedTitle', {
+              defaultValue: '選択中のツリーが未開放のためONにできません',
+            })
+          : phantomEnabled
+            ? t('buildPlanner.phantom.enabledOn')
+            : t('buildPlanner.phantom.enabledOff')
+      }
+    />
+  );
+
+  // ヘッダー 2行(祈願レベル / 心相投影の選択・有効化・効果一覧)
+  const header = (
+    <div className="phantom-header">
+      <div className="phantom-header-row">
+        <span className="phantom-header-label">{t('buildPlanner.phantom.level')}</span>
+        {levelStepper}
+      </div>
+      <div className="phantom-header-row">
+        <span className="phantom-header-label">{t('buildPlanner.phantom.template')}</span>
+        {templateDropdown}
+        {enabledSwitch}
+        {phantomTemplateId != null && (
+          <button
+            type="button"
+            className="phantom-effect-summary-btn"
+            onClick={() => setEffectSummaryOpen(true)}
+          >
+            {t('buildPlanner.phantom.effectSummaryButton')}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+
+  // 右ペインの開閉ボタン。通常は右ペイン自体の左上(折りたたみ時は細いバーの上端)に置き、
+  // 右端のバー(sideBar)がある画面ではバーのボタン群の下に置く。
+  const collapseToggle = (
+    <button
+      type="button"
+      className="phantom-right__collapse-toggle"
+      onClick={toggleRightPaneCollapsed}
+      title={t(
+        rightPaneCollapsed
+          ? 'buildPlanner.phantom.expandPane'
+          : 'buildPlanner.phantom.collapsePane',
+      )}
+      aria-label={t(
+        rightPaneCollapsed
+          ? 'buildPlanner.phantom.expandPane'
+          : 'buildPlanner.phantom.collapsePane',
+      )}
+    >
+      {rightPaneCollapsed ? '‹' : '›'}
+    </button>
+  );
+
   return (
     <div className="phantom-panel">
-      {/* ヘッダー 2行 */}
-      <div className="phantom-header">
-        <div className="phantom-header-row">
-          <span className="phantom-header-label">{t('buildPlanner.phantom.level')}</span>
-          <Stepper
-            className="stepper-inline"
-            layout="inline"
-            value={phantomLevel}
-            min={1}
-            max={100}
-            onChange={onPhantomLevelChange}
-          />
-        </div>
-        <div className="phantom-header-row">
-          <span className="phantom-header-label">{t('buildPlanner.phantom.template')}</span>
-          <CustomDropdown
-            className="phantom-template-dropdown"
-            options={templateOptions}
-            value={phantomTemplateId != null ? String(phantomTemplateId) : ''}
-            placeholder={t('buildPlanner.phantom.templatePlaceholder')}
-            onChange={(v) => onPhantomTemplateIdChange(v === '' ? null : parseInt(v))}
-          />
-          <ToggleSwitch
-            checked={phantomEnabled}
-            onChange={onPhantomEnabledChange}
-            disabled={!phantomEnabled && currentTemplateLocked}
-            label={
-              phantomEnabled
-                ? t('buildPlanner.phantom.enabledOn')
-                : t('buildPlanner.phantom.enabledOff')
-            }
-            title={
-              !phantomEnabled && currentTemplateLocked
-                ? t('buildPlanner.phantom.enabledLockedTitle', {
-                    defaultValue: '選択中のツリーが未開放のためONにできません',
-                  })
-                : phantomEnabled
-                  ? t('buildPlanner.phantom.enabledOn')
-                  : t('buildPlanner.phantom.enabledOff')
-            }
-          />
-          {phantomTemplateId != null && (
-            <button
-              type="button"
-              className="phantom-effect-summary-btn"
-              onClick={() => setEffectSummaryOpen(true)}
-            >
-              {t('buildPlanner.phantom.effectSummaryButton')}
-            </button>
-          )}
-        </div>
-      </div>
+      {!sideBar && header}
 
-      {/* ボディ */}
-      {phantomTemplateId == null ? (
-        <div className="phantom-empty">{t('buildPlanner.phantom.templateSelectPrompt')}</div>
-      ) : (
-        <div
-          className="phantom-body"
-          style={{ backgroundImage: `url(${getSTAsset('virtual_scene_bg_28.png')})` }}
-        >
-          {/* 左: ツリー描画 */}
-          <div className="phantom-tree-wrapper">
-            {/* ヘッダー（スクロール外に固定）: 無効時の注意書き(左詰め) + ズームコントロール */}
-            <div className="phantom-tree-header">
-              {!phantomEnabled && (
-                <span className="phantom-tree-header__notice">
-                  {t('buildPlanner.phantom.disabledNotice')}
-                </span>
-              )}
-              <ZoomControls
-                zoom={zoom}
-                min={ZOOM_MIN}
-                max={ZOOM_MAX}
-                step={ZOOM_STEP}
-                onChange={setZoom}
-                resetTitle={t('buildPlanner.phantom.resetTooltip')}
-                className="phantom-zoom-controls"
-                buttonClassName="phantom-zoom-btn"
-                percentClassName="phantom-zoom-pct"
-              />
+      {/* ボディ(+縦幅が足りない画面では右端のバー)。画面の回転等でバーの有無が切り替わっても
+          ツリー側が作り直されない(ズーム・スクロール位置が失われない)よう、常にこの行で包む。 */}
+      <div className="phantom-main">
+        {phantomTemplateId == null ? (
+          <div className="phantom-empty">{t('buildPlanner.phantom.templateSelectPrompt')}</div>
+        ) : (
+          <div
+            className="phantom-body"
+            style={{ backgroundImage: `url(${getSTAsset('virtual_scene_bg_28.png')})` }}
+          >
+            {/* 左: ツリー描画 */}
+            <div className="phantom-tree-wrapper">
+              {/* ヘッダー（スクロール外に固定）: 無効時の注意書き(左詰め) + ズームコントロール */}
+              <div className="phantom-tree-header">
+                {!phantomEnabled && (
+                  <span className="phantom-tree-header__notice">
+                    {t('buildPlanner.phantom.disabledNotice')}
+                  </span>
+                )}
+                <ZoomControls
+                  zoom={zoom}
+                  min={ZOOM_MIN}
+                  max={ZOOM_MAX}
+                  step={ZOOM_STEP}
+                  onChange={setZoom}
+                  resetTitle={t('buildPlanner.phantom.resetTooltip')}
+                  className="phantom-zoom-controls"
+                  buttonClassName="phantom-zoom-btn"
+                  percentClassName="phantom-zoom-pct"
+                />
+              </div>
+              <div className="phantom-tree-area" ref={treeAreaRef} onClick={onTreeAreaClick}>
+                <PhantomTreeSvg
+                  treeSteps={treeSteps}
+                  phantomTemplateId={phantomTemplateId}
+                  visuallyActiveNodeIds={visuallyActiveNodeIds}
+                  levelUnlockedNodeIds={levelUnlockedNodeIds}
+                  selectedNodeId={selectedNodeId}
+                  phantomFactorSlots={phantomFactorSlots}
+                  zoom={zoom}
+                  onToggleNode={onToggleNodeFromTree}
+                />
+              </div>
             </div>
-            <div className="phantom-tree-area" ref={treeAreaRef} onClick={onTreeAreaClick}>
-              <PhantomTreeSvg
-                treeSteps={treeSteps}
-                phantomTemplateId={phantomTemplateId}
-                visuallyActiveNodeIds={visuallyActiveNodeIds}
-                levelUnlockedNodeIds={levelUnlockedNodeIds}
-                selectedNodeId={selectedNodeId}
-                phantomFactorSlots={phantomFactorSlots}
-                zoom={zoom}
-                onToggleNode={onToggleNodeFromTree}
-              />
-            </div>
-          </div>
 
-          {/* 右: ノード効果 + 設定 */}
-          <div className={`phantom-right${rightPaneCollapsed ? ' phantom-right--collapsed' : ''}`}>
-            <button
-              type="button"
-              className="phantom-right__collapse-toggle"
-              onClick={toggleRightPaneCollapsed}
-              title={t(
-                rightPaneCollapsed
-                  ? 'buildPlanner.phantom.expandPane'
-                  : 'buildPlanner.phantom.collapsePane',
-              )}
-              aria-label={t(
-                rightPaneCollapsed
-                  ? 'buildPlanner.phantom.expandPane'
-                  : 'buildPlanner.phantom.collapsePane',
-              )}
-            >
-              {rightPaneCollapsed ? '‹' : '›'}
-            </button>
-            {!rightPaneCollapsed && (
-              <>
-                {/* ノード効果は常時表示したい情報のため、下のノード設定側だけを
+            {/* 右: ノード効果 + 設定(右端のバーがある画面では、折りたたみ時は描画しない) */}
+            {(!sideBar || !rightPaneCollapsed) && (
+              <div
+                className={`phantom-right${rightPaneCollapsed ? ' phantom-right--collapsed' : ''}${sideBar ? ' phantom-right--no-toggle' : ''}`}
+              >
+                {!sideBar && collapseToggle}
+                {!rightPaneCollapsed && (
+                  <>
+                    {/* ノード効果は常時表示したい情報のため、下のノード設定側だけを
                     スクロールさせ、ここは固定表示のままにする。 */}
-                <div className="phantom-right__fixed">
-                  {/* ノード効果（折り畳み可能） */}
-                  <CollapsibleSection
-                    className="phantom-desc-area"
-                    toggleClassName="phantom-desc-toggle"
-                    open={!descCollapsed}
-                    onToggle={toggleDescCollapsed}
-                    label={t('buildPlanner.phantom.nodeEffect')}
-                  >
-                    <div className="phantom-desc-content">
-                      <PhantomNodeEffect
+                    <div className="phantom-right__fixed">
+                      {/* ノード効果（折り畳み可能） */}
+                      <CollapsibleSection
+                        className="phantom-desc-area"
+                        toggleClassName="phantom-desc-toggle"
+                        open={!descCollapsed}
+                        onToggle={toggleDescCollapsed}
+                        label={t('buildPlanner.phantom.nodeEffect')}
+                      >
+                        <div className="phantom-desc-content">
+                          <PhantomNodeEffect
+                            selectedNodeId={selectedNodeId}
+                            phantomFactorSlots={phantomFactorSlots}
+                            phantomLevel={phantomLevel}
+                            phantomTemplateId={phantomTemplateId}
+                          />
+                        </div>
+                      </CollapsibleSection>
+                    </div>
+                    <div className="phantom-right__scroll">
+                      {/* ノード設定 */}
+                      <PhantomNodeConfig
+                        treeSteps={displayTreeSteps}
+                        activeNodeIds={activeNodeIds}
+                        levelUnlockedNodeIds={levelUnlockedNodeIds}
                         selectedNodeId={selectedNodeId}
-                        phantomFactorSlots={phantomFactorSlots}
-                        phantomLevel={phantomLevel}
                         phantomTemplateId={phantomTemplateId}
+                        phantomNodeSelections={phantomNodeSelections}
+                        phantomFactorSlots={phantomFactorSlots}
+                        professionId={professionId}
+                        onToggleNode={onToggleNodeFromConfig}
+                        onPhantomNodeSelection={onPhantomNodeSelection}
+                        onPhantomFactorSlot={onPhantomFactorSlot}
                       />
                     </div>
-                  </CollapsibleSection>
-                </div>
-                <div className="phantom-right__scroll">
-                  {/* ノード設定 */}
-                  <PhantomNodeConfig
-                    treeSteps={displayTreeSteps}
-                    activeNodeIds={activeNodeIds}
-                    levelUnlockedNodeIds={levelUnlockedNodeIds}
-                    selectedNodeId={selectedNodeId}
-                    phantomTemplateId={phantomTemplateId}
-                    phantomNodeSelections={phantomNodeSelections}
-                    phantomFactorSlots={phantomFactorSlots}
-                    professionId={professionId}
-                    onToggleNode={onToggleNodeFromConfig}
-                    onPhantomNodeSelection={onPhantomNodeSelection}
-                    onPhantomFactorSlot={onPhantomFactorSlot}
-                  />
-                </div>
-              </>
+                  </>
+                )}
+              </div>
             )}
           </div>
-        </div>
-      )}
+        )}
+        {sideBar && (
+          <div className="phantom-side-bar">
+            <PhantomDock
+              level={phantomLevel}
+              templateIcon={currentTemplateIcon}
+              enabled={phantomEnabled}
+              levelControl={levelStepper}
+              templateControl={templateDropdown}
+              enabledControl={enabledSwitch}
+              onOpenEffectSummary={
+                phantomTemplateId != null ? () => setEffectSummaryOpen(true) : undefined
+              }
+            />
+            {phantomTemplateId != null && collapseToggle}
+          </div>
+        )}
+      </div>
       {effectSummaryOpen && phantomTemplateId != null && (
         <PhantomEffectSummaryDialog
           onClose={() => setEffectSummaryOpen(false)}
