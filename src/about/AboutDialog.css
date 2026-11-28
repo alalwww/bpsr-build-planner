@@ -8,13 +8,28 @@
 }
 
 /* スマホ幅ではアプリ情報部分だけで画面の大半を占め、変更履歴がほとんど見えなく
-   なるため、変更履歴だけを個別スクロールにしていたのを打ち消し、全体を1本の
-   スクロールにする(フルスクリーン化とヘッダー固定はDraggableDialog共通の
-   draggable-dialog--fullscreenが担う)。
+   なるため、画面全面のフルスクリーン表示にしたうえで、変更履歴だけを個別スクロールに
+   していたのを打ち消し、アプリ情報を含めて全体を1本のスクロールにする。
+   このダイアログはタイトル(ヘッダー)を持たないため、DraggableDialog共通のフルスクリーン表示
+   (draggable-dialog--fullscreen、タイトル付きのダイアログのみ)の対象外であり、ここで指定する。
    横画面は縦画面時の幅がそのまま高さになる一方、縦画面時の高さが横画面の幅になり
    767pxを超える機種があるため(Pixel 6 Pro等)、幅だけでなく「横画面で高さが低い」
    ケースも条件に含める。 */
 @media (max-width: 767px), (orientation: landscape) and (max-height: 500px) {
+  .draggable-dialog.about-dialog {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    max-width: none;
+    max-height: none;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 0;
+    overflow-y: auto;
+  }
+
   .draggable-dialog.about-dialog .about-panel__changelog {
     overflow-y: visible;
   }
