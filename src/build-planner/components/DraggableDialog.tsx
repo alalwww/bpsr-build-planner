@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { useDraggable } from './useDraggable';
 import { useFocusTrap } from './useFocusTrap';
+import { useIsMobile } from './useMediaQuery';
 
 interface Size {
   w: number;
@@ -48,6 +49,11 @@ const DEFAULT_MIN_SIZE: Size = { w: 280, h: 200 };
 // ドラッグ移動(+任意でリサイズ)可能なダイアログの共通シェル。
 // draggable-dialog系のCSSクラス(overlay/header/title/close/resize-handle)を担い、
 // 各呼び出し元は className でサイズ用のモディファイアクラスのみ追加する。
+// スマホ相当の画面(useIsMobile)では、タイトル付きのダイアログはすべて画面全面の
+// フルスクリーン表示に揃える(draggable-dialog--fullscreen)。移動・リサイズは無効にし、
+// ヘッダー(タイトル+✕)はスクロールしても画面上端に固定する。ヘッダー以下は
+// 各ダイアログ本来のレイアウトのまま(内部に独自のスクロール領域を持つダイアログは
+// フィルター等を画面内に残したままその領域だけがスクロールする)。
 function DraggableDialog({
   title,
   onClose,
@@ -63,6 +69,8 @@ function DraggableDialog({
   minSize = DEFAULT_MIN_SIZE,
 }: DraggableDialogProps) {
   const { offset, onDragHandleMouseDown } = useDraggable();
+  const isMobile = useIsMobile();
+  const fullscreen = isMobile && !windowed && title !== undefined;
 
   const [pos, setPos] = useState<Pos>(
     () =>
@@ -139,22 +147,26 @@ function DraggableDialog({
     );
   }
 
-  const dialogStyle: CSSProperties = resizable
-    ? { position: 'fixed', left: pos.x, top: pos.y, width: size.w, height: size.h, zIndex: 1000 }
-    : { transform: `translate(${offset.x}px, ${offset.y}px)` };
+  const dialogStyle: CSSProperties | undefined = fullscreen
+    ? undefined
+    : resizable
+      ? { position: 'fixed', left: pos.x, top: pos.y, width: size.w, height: size.h, zIndex: 1000 }
+      : { transform: `translate(${offset.x}px, ${offset.y}px)` };
+  const headerMouseDown = fullscreen
+    ? undefined
+    : resizable
+      ? onFixedHeaderMouseDown
+      : onDragHandleMouseDown;
 
   const dialogBox = (
     <div
       ref={dialogRef}
-      className={`draggable-dialog${resizable ? ' draggable-dialog--resizable' : ''}${className ? ` ${className}` : ''}`}
+      className={`draggable-dialog${resizable ? ' draggable-dialog--resizable' : ''}${fullscreen ? ' draggable-dialog--fullscreen' : ''}${className ? ` ${className}` : ''}`}
       style={dialogStyle}
       onClick={(e) => e.stopPropagation()}
     >
       {title !== undefined && (
-        <div
-          className="draggable-dialog__header"
-          onMouseDown={resizable ? onFixedHeaderMouseDown : onDragHandleMouseDown}
-        >
+        <div className="draggable-dialog__header" onMouseDown={headerMouseDown}>
           <h2 className="draggable-dialog__title">{title}</h2>
           {headerExtra}
           <button type="button" className="draggable-dialog__close" onClick={onClose}>
@@ -163,7 +175,7 @@ function DraggableDialog({
         </div>
       )}
       {children}
-      {resizable && (
+      {resizable && !fullscreen && (
         <div className="draggable-dialog__resize-handle" onMouseDown={onResizeMouseDown} />
       )}
     </div>

@@ -368,6 +368,45 @@
   cursor: default;
 }
 
+/* スマホ相当の画面でのフルスクリーン表示(DraggableDialogがuseIsMobile()で付与する)。
+   全ダイアログで操作感を揃えるため、幅・高さとも画面全面に広げ、移動/リサイズはしない。
+   各ダイアログ固有のサイズ指定(.draggable-dialog.xxx、詳細度0,2,0)より確実に優先させる
+   ため、要素型を加えて詳細度を上げている。
+   ヘッダー以外のレイアウトは各ダイアログに任せる: 内部に独自のスクロール領域を持つ
+   ダイアログ(スキル選択のフィルター+一覧等)はその領域だけがスクロールし、収まらない
+   ダイアログはダイアログ全体がスクロールする。いずれの場合もヘッダー(タイトル+✕)は
+   sticky で画面上端に残す。 */
+div.draggable-dialog.draggable-dialog--fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding-top: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.draggable-dialog--fullscreen > .draggable-dialog__header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 -16px;
+  padding: 12px 16px;
+  background: #22222b;
+  border-bottom: 1px solid #3a3a45;
+  cursor: default;
+}
+
 .draggable-dialog__resize-handle {
   position: absolute;
   right: 0;
