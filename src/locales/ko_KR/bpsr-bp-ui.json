@@ -473,6 +473,7 @@
         "routeLocked": "미해금"
       },
       "factorDialogTitle": "인자 설정 - {{slot}}",
+      "factorSettingsButton": "인자 설정",
       "factorSelect": "인자",
       "factorLevel": "인자 레벨",
       "factorTypeLabel": "인자 타입: {{type}}",

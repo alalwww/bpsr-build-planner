@@ -13,6 +13,7 @@ import type { PhantomFactorSlotValue, TreeStep } from './phantomData';
 import {
   getActivePhantomNodeIds,
   getDefaultFactorLevel,
+  getVisibleFactorGroupIds,
   MAX_FACTOR_LEVEL,
   stData,
 } from './phantomData';
@@ -35,6 +36,14 @@ interface PhantomNodeConfigProps {
   onToggleNode: (nodeId: number) => void;
   onPhantomNodeSelection: (sameGroupId: number, nodeId: number) => void;
   onPhantomFactorSlot: (groupId: number, value: PhantomFactorSlotValue | null) => void;
+  /** 因子設定ダイアログを開いているスロット(groupId)。右端のバーからも開けるよう親が持つ。 */
+  dialogGroupId: number | null;
+  onDialogGroupIdChange: (groupId: number | null) => void;
+  /**
+   * ノード設定の行を描画せず、因子設定ダイアログ(と付随する確認ダイアログ)だけを描画する。
+   * 右ペインを折りたたんだまま右端のバーから因子設定ダイアログを開く場合に使う。
+   */
+  rowsHidden?: boolean;
 }
 
 export default function PhantomNodeConfig({
@@ -49,6 +58,9 @@ export default function PhantomNodeConfig({
   onToggleNode,
   onPhantomNodeSelection,
   onPhantomFactorSlot,
+  dialogGroupId,
+  onDialogGroupIdChange: setDialogGroupId,
+  rowsHidden = false,
 }: PhantomNodeConfigProps) {
   const { t } = useTranslation();
   const { t: tg } = useTranslation('game-data');
@@ -130,20 +142,11 @@ export default function PhantomNodeConfig({
 
   // renderRow の各factor系kindが「現在表示中のスロット」として選ぶgroupIdと同じロジック。
   // 一括変更の対象を、画面に見えているスロットだけに絞るために使う。
-  const visibleFactorGroupIds = treeSteps.flatMap((step): number[] => {
-    if (step.kind === 'solo-factor') return [step.nodeIds[0]];
-    if (step.kind === 'choice-factor-type') {
-      return [phantomNodeSelections[step.sameGroupId] ?? step.nodeIds[0]];
-    }
-    if (step.kind === 'path-factor') {
-      const activeIds = step.nodeIds.filter((id) => activeNodeIds.has(id));
-      if (activeIds.length === 0) return [];
-      if (activeIds.length === 1) return activeIds;
-      const storedSel = phantomNodeSelections[step.sameGroupId];
-      return [storedSel !== undefined && activeIds.includes(storedSel) ? storedSel : activeIds[0]];
-    }
-    return [];
-  });
+  const visibleFactorGroupIds = getVisibleFactorGroupIds(
+    treeSteps,
+    phantomNodeSelections,
+    activeNodeIds,
+  );
 
   // 一括変更時は、画面に見えている因子スロットすべてを個々の現在値を無視してこの値に
   // 統一する(装着済みは store 経由、未装着は pendingLevels 経由)。相対的な差分ではなく
@@ -188,9 +191,6 @@ export default function PhantomNodeConfig({
       />
     </div>
   );
-
-  // 因子設定ダイアログを開いているスロット(groupId)。
-  const [dialogGroupId, setDialogGroupId] = useState<number | null>(null);
 
   // 因子スロット本体(全factor系行で共通)。クリックで因子設定ダイアログを開く固定枠。
   // 行のクリック(ノード選択)はバブルさせたままにし、開いたスロットのノードも選択状態にする。
@@ -391,9 +391,8 @@ export default function PhantomNodeConfig({
     );
   };
 
-  return (
-    <div className="phantom-node-config">
-      {treeSteps.map((step, idx) => renderRow(step, idx))}
+  const dialogs = (
+    <>
       {dialogGroupId != null && (
         <PhantomFactorDialog
           groupId={dialogGroupId}
@@ -453,6 +452,14 @@ export default function PhantomNodeConfig({
           onCancel={() => setPendingBulkLevelDown(null)}
         />
       )}
+    </>
+  );
+
+  if (rowsHidden) return dialogs;
+  return (
+    <div className="phantom-node-config">
+      {treeSteps.map((step, idx) => renderRow(step, idx))}
+      {dialogs}
     </div>
   );
 }

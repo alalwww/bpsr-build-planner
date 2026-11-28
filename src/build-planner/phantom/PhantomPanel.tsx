@@ -8,6 +8,7 @@ import {
   sortTreeStepsByUnlockLevel,
   getActivePhantomNodeIds,
   getSTAsset,
+  getVisibleFactorGroupIds,
   getUnlockLevel,
   iconPathToFile,
   isTemplateLocked,
@@ -73,6 +74,9 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
   const onPhantomFactorSlot = useBuildStore((s) => s.setPhantomFactorSlot);
   const [selectedNodeId, setSelectedNodeId] = useState<number | null>(null);
   const [effectSummaryOpen, setEffectSummaryOpen] = useState(false);
+  // 因子設定ダイアログを開いているスロット(groupId)。ノード設定の因子スロットに加え、
+  // 縦幅が足りない画面では右端のバーからも開くため、ここで持つ。
+  const [factorDialogGroupId, setFactorDialogGroupId] = useState<number | null>(null);
   // ノード効果の開閉状態は右ペインと同様にlocalStorageへ保存する。縦幅が足りない画面では
   // 固定表示のノード効果が下のノード設定(スクロール領域)の高さを圧迫するため、初回は閉じておく。
   const [descCollapsed, toggleDescCollapsed] = useCollapsiblePanel(
@@ -214,6 +218,22 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
     return getActivePhantomNodeIds(tmpl.rootNodeId, phantomTemplateId, phantomNodeSelections);
   }, [phantomTemplateId, phantomNodeSelections]);
 
+  // ノード設定に表示中の因子スロット(行の並び順)。右端のバーの因子設定ボタンは、選択中の
+  // ノードがこの中にあればそのスロットを、無ければ先頭のスロットを開く(ダイアログ内で切り替え可能)。
+  const visibleFactorGroupIds = useMemo(
+    () => getVisibleFactorGroupIds(displayTreeSteps, phantomNodeSelections, activeNodeIds),
+    [displayTreeSteps, phantomNodeSelections, activeNodeIds],
+  );
+  const openFactorDialogFromBar =
+    visibleFactorGroupIds.length > 0
+      ? () =>
+          setFactorDialogGroupId(
+            selectedNodeId != null && visibleFactorGroupIds.includes(selectedNodeId)
+              ? selectedNodeId
+              : visibleFactorGroupIds[0],
+          )
+      : undefined;
+
   // path-factor で複数アクティブになる場合、ユーザーが選択していない方を視覚的に非アクティブ扱い
   const visuallyActiveNodeIds = useMemo(() => {
     const result = new Set(activeNodeIds);
@@ -309,6 +329,27 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
         )}
       </div>
     </div>
+  );
+
+  // ノード設定(右ペインのスクロール領域)。rowsHidden は、右ペインを折りたたんだまま
+  // 因子設定ダイアログを開いた場合に、行を描かずダイアログだけを描画するために使う。
+  const renderNodeConfig = (templateId: number, rowsHidden = false) => (
+    <PhantomNodeConfig
+      treeSteps={displayTreeSteps}
+      activeNodeIds={activeNodeIds}
+      levelUnlockedNodeIds={levelUnlockedNodeIds}
+      selectedNodeId={selectedNodeId}
+      phantomTemplateId={templateId}
+      phantomNodeSelections={phantomNodeSelections}
+      phantomFactorSlots={phantomFactorSlots}
+      professionId={professionId}
+      onToggleNode={onToggleNodeFromConfig}
+      onPhantomNodeSelection={onPhantomNodeSelection}
+      onPhantomFactorSlot={onPhantomFactorSlot}
+      dialogGroupId={factorDialogGroupId}
+      onDialogGroupIdChange={setFactorDialogGroupId}
+      rowsHidden={rowsHidden}
+    />
   );
 
   // 右ペインの開閉ボタン。通常は右ペイン自体の左上(折りたたみ時は細いバーの上端)に置き、
@@ -413,19 +454,7 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
                     </div>
                     <div className="phantom-right__scroll">
                       {/* ノード設定 */}
-                      <PhantomNodeConfig
-                        treeSteps={displayTreeSteps}
-                        activeNodeIds={activeNodeIds}
-                        levelUnlockedNodeIds={levelUnlockedNodeIds}
-                        selectedNodeId={selectedNodeId}
-                        phantomTemplateId={phantomTemplateId}
-                        phantomNodeSelections={phantomNodeSelections}
-                        phantomFactorSlots={phantomFactorSlots}
-                        professionId={professionId}
-                        onToggleNode={onToggleNodeFromConfig}
-                        onPhantomNodeSelection={onPhantomNodeSelection}
-                        onPhantomFactorSlot={onPhantomFactorSlot}
-                      />
+                      {renderNodeConfig(phantomTemplateId)}
                     </div>
                   </>
                 )}
@@ -445,11 +474,17 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
               onOpenEffectSummary={
                 phantomTemplateId != null ? () => setEffectSummaryOpen(true) : undefined
               }
+              onOpenFactorDialog={phantomTemplateId != null ? openFactorDialogFromBar : undefined}
             />
             {phantomTemplateId != null && collapseToggle}
           </div>
         )}
       </div>
+      {/* 右ペインを折りたたんでいる(ノード設定が描画されていない)間に開いた因子設定ダイアログ */}
+      {rightPaneCollapsed &&
+        factorDialogGroupId != null &&
+        phantomTemplateId != null &&
+        renderNodeConfig(phantomTemplateId, true)}
       {effectSummaryOpen && phantomTemplateId != null && (
         <PhantomEffectSummaryDialog
           onClose={() => setEffectSummaryOpen(false)}

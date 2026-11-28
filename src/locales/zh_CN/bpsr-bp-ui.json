@@ -473,6 +473,7 @@
         "routeLocked": "未解锁"
       },
       "factorDialogTitle": "因子设置 - {{slot}}",
+      "factorSettingsButton": "因子设置",
       "factorSelect": "因子",
       "factorLevel": "因子等级",
       "factorTypeLabel": "因子类型: {{type}}",

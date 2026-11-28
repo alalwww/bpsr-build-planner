@@ -473,6 +473,7 @@
         "routeLocked": "Locked"
       },
       "factorDialogTitle": "Factor Settings - {{slot}}",
+      "factorSettingsButton": "Factor Settings",
       "factorSelect": "Factor",
       "factorLevel": "Factor Level",
       "factorTypeLabel": "Factor type: {{type}}",

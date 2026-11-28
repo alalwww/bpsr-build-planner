@@ -402,3 +402,26 @@ export function hasPhantomData(state: PhantomSaveState): boolean {
   if (state.phantomTemplateId != null) return true;
   return Object.values(state.phantomFactorSlots ?? {}).some((slot) => slot != null);
 }
+
+// ノード設定リストの各因子系の行が「現在表示中のスロット」として選ぶgroupId(行の並び順)。
+// 因子レベル一括変更の対象や、因子設定ダイアログのスロット切り替え・初期表示に使う。
+export function getVisibleFactorGroupIds(
+  treeSteps: TreeStep[],
+  nodeSelections: Record<number, number>,
+  activeNodeIds: ReadonlySet<number>,
+): number[] {
+  return treeSteps.flatMap((step): number[] => {
+    if (step.kind === 'solo-factor') return [step.nodeIds[0]];
+    if (step.kind === 'choice-factor-type') {
+      return [nodeSelections[step.sameGroupId] ?? step.nodeIds[0]];
+    }
+    if (step.kind === 'path-factor') {
+      const activeIds = step.nodeIds.filter((id) => activeNodeIds.has(id));
+      if (activeIds.length === 0) return [];
+      if (activeIds.length === 1) return activeIds;
+      const storedSel = nodeSelections[step.sameGroupId];
+      return [storedSel !== undefined && activeIds.includes(storedSel) ? storedSel : activeIds[0]];
+    }
+    return [];
+  });
+}

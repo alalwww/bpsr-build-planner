@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import factorIconUrl from '../../assets/ui/com_icon_tab_343.png';
 
 interface PhantomDockProps {
   level: number;
@@ -14,6 +15,8 @@ interface PhantomDockProps {
   enabledControl: ReactNode;
   /** 効果一覧を開く。心相投影が未選択の場合は渡さない(ボタン自体を表示しない)。 */
   onOpenEffectSummary?: () => void;
+  /** 因子設定ダイアログを開く。開ける因子スロットが無い場合は渡さない(ボタン自体を表示しない)。 */
+  onOpenFactorDialog?: () => void;
 }
 
 type PopoverKind = 'level' | 'template';
@@ -24,7 +27,7 @@ const PORTALED_POPUP_SELECTOR = '.dropdown-panel-anim, .dropdown-sheet';
 
 // 縦幅が足りない画面で心相投影パネルの右端に置くバーの、右ペインの開閉ボタンの上に並べる
 // ボタン群(ヘッダーの代わり)。祈願レベル・心相投影(+有効/無効)はタップでバーの左側にポップオーバーを
-// 開いてヘッダーと同じ部品で操作し、効果一覧は直接ダイアログを開く。見た目は装備・モジュール
+// 開いてヘッダーと同じ部品で操作し、因子設定・効果一覧は直接ダイアログを開く。見た目は装備・モジュール
 // パネルのDock(components/SideDock.tsx)に揃える。
 function PhantomDock({
   level,
@@ -34,6 +37,7 @@ function PhantomDock({
   templateControl,
   enabledControl,
   onOpenEffectSummary,
+  onOpenFactorDialog,
 }: PhantomDockProps) {
   const { t } = useTranslation();
   const [popover, setPopover] = useState<PopoverKind | null>(null);
@@ -56,6 +60,7 @@ function PhantomDock({
   const levelLabel = t('buildPlanner.phantom.level');
   const templateLabel = t('buildPlanner.phantom.template');
   const effectSummaryLabel = t('buildPlanner.phantom.effectSummaryButton');
+  const factorLabel = t('buildPlanner.phantom.factorSettingsButton');
 
   return (
     <div className="phantom-dock" ref={rootRef}>
@@ -104,6 +109,22 @@ function PhantomDock({
           </div>
         )}
       </div>
+      {onOpenFactorDialog && (
+        <div className="phantom-dock__item">
+          <button
+            type="button"
+            className="phantom-dock__btn"
+            onClick={() => {
+              setPopover(null);
+              onOpenFactorDialog();
+            }}
+            title={factorLabel}
+            aria-label={factorLabel}
+          >
+            <img src={factorIconUrl} alt="" />
+          </button>
+        </div>
+      )}
       {onOpenEffectSummary && (
         <div className="phantom-dock__item">
           <button
