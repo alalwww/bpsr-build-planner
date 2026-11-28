@@ -324,6 +324,17 @@
   box-sizing: border-box;
 }
 
+/* 名前入力欄を含むダイアログ(プリセット保存・リネーム等)は、スマホでは画面上部に寄せる。
+   開くと入力欄にフォーカスが入りソフトウェアキーボードが表示されるが、中央配置のままだと
+   ダイアログがキーボードの裏に隠れてしまうため。キーボードの高さはOS/機種ごとに異なり
+   (Android Chromeは既定でレイアウトビューポートを縮めない)、iOSでも同様に動作させるため、
+   キーボード表示に追従させるのではなく、最初から上端付近に置く方式にしている。 */
+@media (max-width: 767px), (orientation: landscape) and (max-height: 500px) {
+  .draggable-dialog-overlay:has(.confirm-dialog__input) {
+    align-items: flex-start;
+  }
+}
+
 .draggable-dialog {
   display: flex;
   flex-direction: column;
