@@ -6,9 +6,16 @@ import { useCallback, useEffect, useState } from 'react';
 // ref は useRef ではなく callback ref + state で要素を追跡する。対象要素が条件付き
 // レンダリング(例: PhantomPanel のツリー領域はテンプレート選択後に初めてマウントされる)
 // でも、要素の出現/消滅に追従してリスナーを登録し直すため。
-export function useCtrlWheelZoom(options: { min: number; max: number; step: number }) {
-  const { min, max, step } = options;
-  const [zoom, setZoom] = useState(1.0);
+//
+// initial はマウント時のズームの初期値(省略時は1.0)。関数を渡した場合は初回だけ評価する。
+export function useCtrlWheelZoom(options: {
+  min: number;
+  max: number;
+  step: number;
+  initial?: number | (() => number);
+}) {
+  const { min, max, step, initial = 1.0 } = options;
+  const [zoom, setZoom] = useState(initial);
   const [el, setEl] = useState<HTMLDivElement | null>(null);
   const ref = useCallback((node: HTMLDivElement | null) => setEl(node), []);
 

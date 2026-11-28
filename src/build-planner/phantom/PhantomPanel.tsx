@@ -23,7 +23,7 @@ import ToggleSwitch from '../components/ToggleSwitch';
 import ZoomControls from '../components/ZoomControls';
 import { useCtrlWheelZoom } from '../components/useCtrlWheelZoom';
 import { useDragScroll } from '../components/useDragScroll';
-import { SHORT_HEIGHT_QUERY, useIsShortHeight } from '../components/useMediaQuery';
+import { MOBILE_QUERY, SHORT_HEIGHT_QUERY, useIsShortHeight } from '../components/useMediaQuery';
 import CustomDropdown, { type DropdownOption } from './CustomDropdown';
 import PhantomEffectSummaryDialog from './PhantomEffectSummaryDialog';
 import PhantomDock from './PhantomDock';
@@ -38,6 +38,8 @@ import PhantomTreeSvg from './PhantomTreeSvg';
 const ZOOM_STEP = 0.1;
 const ZOOM_MIN = 0.5;
 const ZOOM_MAX = 2.5;
+// スマホなど画面が狭い場合のツリーの初期ズーム(ツリー全体の形を見渡せるよう縮小しておく)
+const ZOOM_MOBILE_INITIAL = 0.5;
 
 interface PhantomPanelProps {
   professionKey: ProfessionKey;
@@ -136,7 +138,12 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
     zoom,
     setZoom,
     ref: treeAreaZoomRef,
-  } = useCtrlWheelZoom({ min: ZOOM_MIN, max: ZOOM_MAX, step: ZOOM_STEP });
+  } = useCtrlWheelZoom({
+    min: ZOOM_MIN,
+    max: ZOOM_MAX,
+    step: ZOOM_STEP,
+    initial: () => (window.matchMedia(MOBILE_QUERY).matches ? ZOOM_MOBILE_INITIAL : 1.0),
+  });
   // 背景ドラッグでのスクロール。ズームrefと同じ要素(.phantom-tree-area)に付けるため合成する。
   const { ref: treeAreaDragRef } = useDragScroll('.phantom-tree-node');
   const treeAreaElRef = useRef<HTMLDivElement | null>(null);
