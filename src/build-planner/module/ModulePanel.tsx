@@ -8,6 +8,8 @@ import ModuleTotalStats from './ModuleTotalStats';
 import EffectInfoPopup from './EffectInfoPopup';
 import ModuleDialog from './ModuleDialog';
 import ModulePresetBar from './ModulePresetBar';
+import SideDock from '../components/SideDock';
+import saveIconUrl from '../../assets/ui/weap_save_icon.png';
 import { useCursorTooltip } from '../components/useCursorTooltip';
 
 interface ModulePanelProps {
@@ -68,7 +70,9 @@ function ModulePanel({ profession, professionTypeKey }: ModulePanelProps) {
 
   return (
     <section className="module-panel">
-      <ModulePresetBar />
+      <SideDock inlineClassName="module-panel__toolbar" icon={saveIconUrl}>
+        <ModulePresetBar />
+      </SideDock>
       <div className="module-panel__layout">
         <div className="module-panel__slots">
           {[0, 1, 2, 3, 4].map((idx) => (

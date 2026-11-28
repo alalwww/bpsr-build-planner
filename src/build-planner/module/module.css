@@ -1,6 +1,8 @@
 /* Module panel */
 
 .module-panel {
+  /* SideDock(Dock表示時はabsolute配置)の基準 */
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -28,10 +30,23 @@
   min-height: 0;
 }
 
-/* モジュールプリセットバー(パネル最上部・右寄せ・1行分の余白。共通部分は components/preset/preset.css) */
+/* パネル最上部の操作行(右寄せ・1行分の余白。モジュールプリセットバー)。縦幅が足りない
+   画面ではSideDockが右端のDockに切り替え、この行は無くなる。 */
+.module-panel__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  margin-bottom: 16px;
+}
+
+/* Dock表示中は、そのバーの幅だけ右の余白を広げてスロット・合計欄と重ならないようにする。 */
+.module-panel:has(> .side-dock--docked) {
+  padding-right: 48px;
+}
+
+/* モジュールプリセットバー(共通部分は components/preset/preset.css) */
 .module-preset-bar {
   justify-content: flex-end;
-  margin-bottom: 16px;
 }
 
 /* Left column: 5 slots vertical */
