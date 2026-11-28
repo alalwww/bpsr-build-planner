@@ -87,21 +87,23 @@ function BuildPlanner() {
   );
   const selectProfessionType = useBuildStore((s) => s.selectProfessionType);
   const profession = PROFESSIONS[professionKey];
-  // 潜在タブに表示する心相投影アイコン。有効時は選択中ツリーのアイコン、無効時は
-  // 同サイズの灰色の丸(潜在Lv自体は無効化されないので「潜在」自体が無効という
-  // 誤解を避けるため、テキストの(有効/無効)表記ではなくアイコンで示す)。
+  // 潜在タブに表示する心相投影アイコン。選択中ツリーのアイコンを有効時は青・無効時は暗い
+  // 灰色の丸の上に表示し、未選択時は破線の丸(潜在Lv自体は無効化されないので「潜在」自体が
+  // 無効という誤解を避けるため、テキストの(有効/無効)表記ではなくアイコンで示す)。
   const phantomTemplateIcon =
     phantomTemplateId != null ? stData.templates[String(phantomTemplateId)]?.icon : undefined;
-  const phantomTabIconUrl =
-    phantomEnabled && phantomTemplateIcon ? getSTAsset(iconPathToFile(phantomTemplateIcon)) : null;
-  const phantomTabIconTitle = phantomTabIconUrl
-    ? t('buildPlanner.phantom.tabTitleEnabled', {
-        name: tg(`seasonTalents.templates.${phantomTemplateId}`),
-        defaultValue: '{{name}}が有効です',
-      })
-    : t('buildPlanner.phantom.tabTitleDisabled', {
-        defaultValue: '心相投影ツリーが無効です',
-      });
+  const phantomTabIconUrl = phantomTemplateIcon
+    ? getSTAsset(iconPathToFile(phantomTemplateIcon))
+    : null;
+  const phantomTabIconTitle =
+    phantomEnabled && phantomTabIconUrl
+      ? t('buildPlanner.phantom.tabTitleEnabled', {
+          name: tg(`seasonTalents.templates.${phantomTemplateId}`),
+          defaultValue: '{{name}}が有効です',
+        })
+      : t('buildPlanner.phantom.tabTitleDisabled', {
+          defaultValue: '心相投影ツリーが無効です',
+        });
 
   const [characterPanelCollapsed, toggleCharacterPanelCollapsed] = useCollapsiblePanel(
     'bpsr-character-panel-collapsed',
@@ -173,13 +175,13 @@ function BuildPlanner() {
                     (phantomTabIconUrl ? (
                       <img
                         src={phantomTabIconUrl}
-                        className="build-planner__tab-phantom-icon"
+                        className={`build-planner__tab-phantom-icon${phantomEnabled ? '' : ' build-planner__tab-phantom-icon--off'}`}
                         alt=""
                         title={phantomTabIconTitle}
                       />
                     ) : (
                       <span
-                        className="build-planner__tab-phantom-icon build-planner__tab-phantom-icon--off"
+                        className="build-planner__tab-phantom-icon build-planner__tab-phantom-icon--empty"
                         title={phantomTabIconTitle}
                       />
                     ))}

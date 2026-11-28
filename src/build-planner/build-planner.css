@@ -262,11 +262,18 @@
   height: 16px;
   border-radius: 50%;
   object-fit: cover;
-  background: #892d3e;
+  background: #2d5a8c;
 }
 
 .build-planner__tab-phantom-icon--off {
-  background: #7c7c7c;
+  background: #4a4a52;
+}
+
+/* 心相投影が未選択の場合は破線の円(中身なし)。サイズは他の状態と揃える。 */
+.build-planner__tab-phantom-icon--empty {
+  box-sizing: border-box;
+  background: transparent;
+  border: 1px dashed #8a8a98;
 }
 
 .build-planner__content {
