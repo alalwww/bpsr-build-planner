@@ -69,6 +69,10 @@
   "buildPlanner": {
     "collapsePanel": "캐릭터 패널 접기",
     "expandPanel": "캐릭터 패널 펼치기",
+    "sideDock": {
+      "expand": "조작 메뉴 열기",
+      "collapse": "조작 메뉴 닫기"
+    },
     "resetPlan": "현재 빌드 초기화",
     "buildPlanPlaceholder": "빌드 플랜 이름",
     "seasonBadge": "Season 4",

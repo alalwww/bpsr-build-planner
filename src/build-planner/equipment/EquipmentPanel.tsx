@@ -16,6 +16,8 @@ import EquipmentSlotPicker from './EquipmentSlotPicker';
 import EquipmentSlotButton from './EquipmentSlotButton';
 import EquipmentItemPopup from './EquipmentItemPopup';
 import RefineBulkDialog from './RefineBulkDialog';
+import SideDock from '../components/SideDock';
+import refineIconUrl from '../../assets/ui/com_icon_tab_216.png';
 import type { CandidateGsFilter, CandidateKindFilter } from './equipmentSlotPickerData';
 import {
   getDefaultCandidateGsFilter,
@@ -218,7 +220,7 @@ function EquipmentPanel({ profession, professionTypeKey }: EquipmentPanelProps) 
 
   return (
     <section className="equipment-panel">
-      <div className="equipment-panel__toolbar">
+      <SideDock inlineClassName="equipment-panel__toolbar" icon={refineIconUrl}>
         <button
           type="button"
           className="equipment-panel__toolbar-btn"
@@ -226,7 +228,7 @@ function EquipmentPanel({ profession, professionTypeKey }: EquipmentPanelProps) 
         >
           {t('buildPlanner.refineBulk.openButton')}
         </button>
-      </div>
+      </SideDock>
       <div className="equipment-panel__body">
         <div className="equipment-panel__weapon">{renderSlot('weapon')}</div>
         <div className="equipment-panel__grids">

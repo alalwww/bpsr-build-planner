@@ -69,6 +69,10 @@
   "buildPlanner": {
     "collapsePanel": "收起角色面板",
     "expandPanel": "展開角色面板",
+    "sideDock": {
+      "expand": "開啟操作選單",
+      "collapse": "關閉操作選單"
+    },
     "resetPlan": "重置當前構築",
     "buildPlanPlaceholder": "構築方案名稱",
     "seasonBadge": "Season 4",

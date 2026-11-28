@@ -33,6 +33,15 @@ export function useIsMobile(): boolean {
   return useMediaQuery(MOBILE_QUERY);
 }
 
+// 縦幅が足りない画面(主にスマホの横画面)。パネル上部の操作行など、高さを固定で
+// 消費するUIを別の場所(右端のDock・スクロール領域内等)へ逃がす判定に使う。
+// 幅は問わない(縦画面のスマホは高さに余裕があるため対象外になる)。
+export const SHORT_HEIGHT_QUERY = `(max-height: ${MOBILE_MAX_HEIGHT_LANDSCAPE}px)`;
+
+export function useIsShortHeight(): boolean {
+  return useMediaQuery(SHORT_HEIGHT_QUERY);
+}
+
 export function useIsPortrait(): boolean {
   return useMediaQuery('(orientation: portrait)');
 }

@@ -1140,3 +1140,95 @@ div.draggable-dialog.draggable-dialog--fullscreen {
   line-height: 1.4;
   white-space: normal;
 }
+
+/* ---- SideDock(パネル上部の操作行を、縦幅が足りない画面で右端のDockへ逃がす) ---- */
+
+/* 通常時は中身(子要素)を、inlineClassNameを付けた操作行の直下にあるものとして並べる。 */
+.side-dock:not(.side-dock--docked) > .side-dock__panel {
+  display: contents;
+}
+
+/* Dock表示中は親パネルの右端(パディング領域)に縦いっぱいの細いバーとして重ねる。
+   親パネル側でバーの幅だけ padding-right を広げ、中身と重ならないようにすること。 */
+.side-dock--docked {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 32px;
+  z-index: 30;
+}
+
+/* バー全体を開閉ボタンにする(上端の記号だけでなく縦一列どこでもタップできる)。 */
+.side-dock__toggle {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: 8px 0 0;
+  background: #1f1f28;
+  border: none;
+  border-left: 1px solid #2a2a33;
+  /* 親パネル(border-radius: 8px、border: 1px)の内側の角に合わせる */
+  border-radius: 0 7px 7px 0;
+  color: #a8a8b6;
+  cursor: pointer;
+}
+
+/* 枠の見た目は心相投影の詳細ペインの開閉ボタン(.phantom-right__collapse-toggle)に揃え、
+   中にはDockの中身を表すアイコン(精錬・保存等)を表示する。 */
+.side-dock__toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: #22222b;
+  border: 1px solid #4a4a58;
+  border-radius: 4px;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.5),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.15s;
+}
+
+.side-dock__toggle-icon img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+  opacity: 0.75;
+  transition: opacity 0.15s;
+}
+
+.side-dock__toggle:hover .side-dock__toggle-icon,
+.side-dock--open .side-dock__toggle-icon {
+  border-color: #f4a13a;
+}
+
+.side-dock__toggle:hover .side-dock__toggle-icon img,
+.side-dock--open .side-dock__toggle-icon img {
+  opacity: 1;
+}
+
+.side-dock--docked > .side-dock__panel {
+  display: none;
+}
+
+/* 開いている間は、バーの左側に操作部品を縦に並べたオーバーレイとして表示する。 */
+.side-dock--docked.side-dock--open > .side-dock__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  position: absolute;
+  top: 8px;
+  right: calc(100% + 4px);
+  width: max-content;
+  padding: 12px;
+  background: #22222b;
+  border: 1px solid #3a3a45;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}

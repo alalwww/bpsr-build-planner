@@ -69,6 +69,10 @@
   "buildPlanner": {
     "collapsePanel": "キャラクターパネルを折りたたむ",
     "expandPanel": "キャラクターパネルを展開",
+    "sideDock": {
+      "expand": "操作メニューを開く",
+      "collapse": "操作メニューを閉じる"
+    },
     "resetPlan": "現在のビルドをリセット",
     "buildPlanPlaceholder": "ビルドプラン名",
     "seasonBadge": "Season 4",

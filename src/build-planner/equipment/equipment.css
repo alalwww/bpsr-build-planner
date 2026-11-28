@@ -184,7 +184,14 @@
   padding: 16px;
 }
 
-/* パネル最上部の操作行(右寄せ。精錬Lv一括変更ボタン) */
+/* 縦幅が足りない画面では操作行を右端のDock(SideDock)へ移すため、そのバーの幅だけ
+   右の余白を広げて装備スロットと重ならないようにする。 */
+.equipment-panel:has(> .side-dock--docked) {
+  padding-right: 48px;
+}
+
+/* パネル最上部の操作行(右寄せ。精錬Lv一括変更ボタン)。縦幅が足りない画面では
+   SideDockが右端のDockに切り替え、この行は無くなる。 */
 .equipment-panel__toolbar {
   display: flex;
   justify-content: flex-end;

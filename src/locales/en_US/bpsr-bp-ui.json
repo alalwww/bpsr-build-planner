@@ -69,6 +69,10 @@
   "buildPlanner": {
     "collapsePanel": "Collapse character panel",
     "expandPanel": "Expand character panel",
+    "sideDock": {
+      "expand": "Open menu",
+      "collapse": "Close menu"
+    },
     "resetPlan": "Reset current build",
     "buildPlanPlaceholder": "Build Plan Name",
     "seasonBadge": "Season 4",
