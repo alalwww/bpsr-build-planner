@@ -12,6 +12,7 @@ import { CURSOR_TOOLTIP_GAP } from '../components/useCursorTooltip';
 import { useLinkTextPopup } from '../components/useLinkTextPopup';
 import { useCtrlWheelZoom } from '../components/useCtrlWheelZoom';
 import { useDragScroll } from '../components/useDragScroll';
+import { MOBILE_QUERY } from '../components/useMediaQuery';
 import { useSessionState } from '../components/useSessionState';
 import type { ProfessionKey, ProfessionTypeKey } from '../profession';
 import { PROFESSIONS } from '../profession';
@@ -45,9 +46,11 @@ const R1_MAX = 30;
 const R2_MAX = 40;
 const BASE_NR = 11;
 const PADDING = 52;
-const ZOOM_STEP = 0.2;
+const ZOOM_STEP = 0.1;
 const ZOOM_MIN = 0.3;
 const ZOOM_MAX = 3.0;
+// スマホなど画面が狭い場合のツリーの初期ズーム(ツリー全体の形を見渡せるよう縮小しておく)
+const ZOOM_MOBILE_INITIAL = 0.5;
 
 // ---- Tooltip ----
 
@@ -117,7 +120,12 @@ export default function TalentTreePanel({
     zoom: zoomLevel,
     setZoom: setZoomLevel,
     ref: canvasWrapperRef,
-  } = useCtrlWheelZoom({ min: ZOOM_MIN, max: ZOOM_MAX, step: ZOOM_STEP });
+  } = useCtrlWheelZoom({
+    min: ZOOM_MIN,
+    max: ZOOM_MAX,
+    step: ZOOM_STEP,
+    initial: () => (window.matchMedia(MOBILE_QUERY).matches ? ZOOM_MOBILE_INITIAL : 1.0),
+  });
   // 背景ドラッグでのスクロール。ズームrefとは別要素(実際にoverflow:autoでスクロールする
   // .talent-tree-panel__scroll)に付ける。
   const { ref: scrollDragRef } = useDragScroll('.talent-tree-panel__node');
