@@ -304,11 +304,12 @@
 
 /* 縦幅が足りない画面でヘッダーの代わりに置く右端のバー(PhantomPanel.tsxのsideBar)。
    装備・モジュールパネルのDock(components.cssの.side-dock__toggle)と同じ背景色・区切り線にし、
-   PhantomDockのボタン群の下に右ペインの開閉ボタンを並べる。ボタンから左側へ開く
-   ポップオーバーを右ペイン(オーバーレイ)より手前に描くため z-index を持たせる。 */
+   PhantomDockのボタン群の下に右ペインの開閉ボタンを並べる。
+   バー自体には z-index を付けない(右ペイン(オーバーレイ、z-index: 20)の中に表示される
+   因子設定ダイアログ等より、バーが手前に描かれてしまうため)。右ペインより手前に描く必要が
+   あるポップオーバー(.phantom-dock__popover)の側だけに z-index を持たせる。 */
 .phantom-side-bar {
   position: relative;
-  z-index: 25;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -424,9 +425,11 @@
 }
 
 /* ボタンの左側に開くポップオーバー(見た目はDockのオーバーレイ .side-dock__panel に揃える)。
-   ドロップダウンと有効/無効スイッチ等は縦に並べる。 */
+   ドロップダウンと有効/無効スイッチ等は縦に並べる。
+   展開中の右ペイン(オーバーレイ、z-index: 20)に重なるため、それより手前に描く。 */
 .phantom-dock__popover {
   position: absolute;
+  z-index: 25;
   top: 0;
   right: calc(100% + 8px);
   display: flex;
