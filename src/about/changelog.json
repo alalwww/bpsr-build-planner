@@ -1,6 +1,52 @@
 {
   "entries": [
     {
+      "version": "0.15.0",
+      "date": "2026-11-28T23:14:38.975Z",
+      "summary": {
+        "ja": "モバイル端末での表示・操作性の改善と、祈願まわりの機能追加",
+        "en": "Improve the display and usability on mobile devices, and add features around the Oath panel"
+      },
+      "changes": {
+        "ja": [
+          "モバイル端末での「ホーム画面に追加」とアドレスバーのない全画面表示への対応（対応ブラウザではヘッダーに全画面ボタンを表示）",
+          "モバイル端末でタイトル付きのダイアログを全画面表示にし、スクロールしてもタイトルと閉じるボタンを画面上端に固定",
+          "縦幅が狭い画面で、装備パネルの精錬Lv一括変更とモジュールパネルのプリセット操作を右端の折りたたみバーへ移動",
+          "縦幅が狭い画面で、祈願パネルの祈願レベル・心相投影・効果一覧・因子の設定を右端のボタンへ集約",
+          "祈願パネルのノード効果欄の開閉状態の記憶（縦幅が狭い画面では既定で閉じ、開いた場合も画面の半分程度までの高さに制限）",
+          "因子の設定ダイアログからの、因子スロットの因子タイプ（2択）の切り替えの追加（装着中の因子と映痕がリセットされる場合は確認を表示）",
+          "祈願パネルを開いた際の、ツリーのルートノードの中央表示",
+          "モバイル端末での祈願ツリー・アビリティツリーの初期表示倍率の50%への変更と、祈願ツリーの最小倍率の30%への拡大、アビリティツリーの拡大縮小の10%刻みへの変更",
+          "祈願タブのアイコンの表示の変更（有効時は青、無効時は暗い灰色の背景、未選択時は破線の円）",
+          "心相投影が未選択の間は有効にできないよう変更し、有効のまま未選択にした場合は自動で無効に変更",
+          "縦幅が狭い画面で、装備パネルの精錬レベルがスロットからはみ出して表示されなかった不具合の修正",
+          "モバイル端末で変更履歴ダイアログの内容がダイアログからはみ出していた不具合の修正",
+          "モバイル端末で、名前入力欄のあるダイアログがソフトウェアキーボードに隠れていた不具合の修正",
+          "モバイル端末の下部シート表示のドロップダウンで、リストの幅が画面の途中までになっていた不具合の修正",
+          "装備・イマジン選択の「絞り込み」の開閉を、行全体のタップで行えるよう変更",
+          "モバイル端末での装備選択ダイアログの装備プレビューの縮小"
+        ],
+        "en": [
+          "Support Add to Home Screen and full screen mode without the address bar on mobile devices (a full screen button appears in the header on supported browsers)",
+          "Show titled dialogs full screen on mobile devices, keeping the title and close button at the top while scrolling",
+          "Move the equipment panel's bulk refine button and the module panel's preset controls into a collapsible bar on the right on short screens",
+          "Gather the Oath panel's Oath Level, Projection, Effect List and Factor Settings into buttons on the right on short screens",
+          "Remember whether the Oath panel's Node Effect section is open (collapsed by default on short screens, and limited to about half the screen height when open)",
+          "Add switching a factor slot's factor type (two-way choice) from the Factor Settings dialog, with a confirmation when the equipped factor and imprints would be reset",
+          "Center the tree on its root node when the Oath panel opens",
+          "Start the Oath and ability trees at 50% zoom on mobile devices, allow zooming the Oath tree out to 30%, and zoom the ability tree in 10% steps",
+          "Change the Oath tab icon (blue background when enabled, dark gray when disabled, dashed circle when no projection is selected)",
+          "Prevent enabling the Oath panel while no projection is selected, and turn it off automatically when the projection is cleared while enabled",
+          "Fix refine levels in the equipment panel being cut off and hidden on short screens",
+          "Fix the changelog dialog's content overflowing the dialog on mobile devices",
+          "Fix dialogs with a name input being hidden behind the on-screen keyboard on mobile devices",
+          "Fix dropdown lists in the bottom sheet on mobile devices not filling the screen width",
+          "Make the whole \"Filter\" toggle row in the equipment and imagine pickers tappable",
+          "Shrink the equipment preview in the equipment selection dialog on mobile devices"
+        ]
+      }
+    },
+    {
       "version": "0.14.3",
       "date": "2026-11-27T20:36:41.063Z",
       "summary": {
