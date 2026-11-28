@@ -37,7 +37,7 @@ import PhantomTreeSvg from './PhantomTreeSvg';
 // 各領域の描画は PhantomTreeSvg / PhantomNodeEffect / PhantomNodeConfig に委譲する。
 
 const ZOOM_STEP = 0.1;
-const ZOOM_MIN = 0.5;
+const ZOOM_MIN = 0.3;
 const ZOOM_MAX = 2.5;
 // スマホなど画面が狭い場合のツリーの初期ズーム(ツリー全体の形を見渡せるよう縮小しておく)
 const ZOOM_MOBILE_INITIAL = 0.5;
