@@ -226,10 +226,22 @@
 }
 
 /* スマホ幅では武器スロット(250px固定)+装備グリッドを縮めきれないため、本来の
-   最小幅を確保したうえで.build-planner__content側の横スクロールに委ねる。 */
+   最小幅を確保したうえで.build-planner__content側の横スクロールに委ねる。
+   最小幅は余白込み(border-box)で数える。縦幅が足りない画面では右端のDockの分だけ右の余白が
+   広がるため、余白を含めないと幅740px程度の横画面で最小幅が表示領域を超え、Dockが画面外に
+   はみ出してしまう。 */
 @media (max-width: 767px), (orientation: landscape) and (max-height: 500px) {
   .equipment-panel {
+    box-sizing: border-box;
     min-width: 640px;
+  }
+}
+
+/* 横画面では表示領域の幅がほぼ640px前後(iPhone SE等の667px幅)でもはみ出さないよう、
+   最小幅を表示領域の幅までに抑える(縦画面は従来どおり横スクロールに委ねる)。 */
+@media (orientation: landscape) and (max-height: 500px) {
+  .equipment-panel {
+    min-width: min(640px, 100%);
   }
 }
 
@@ -488,6 +500,84 @@
   font-weight: 700;
   color: #e8e6e1;
   text-align: right;
+}
+
+/* スマホ幅・縦幅が足りない画面では、スロットが小さく精錬レベル(見出し+値)が装備名等に
+   押し出されて隠れてしまうことがあるため、
+   - 精錬レベルは常に残し(縮めない)、収まらない分は部位名・装備名の側を詰める
+   - 装備名は1行にして、収まらない分は省略する
+   - 精錬レベルの見出しは少し小さくして1行に収める
+   - スロット自体の高さが小さい場合(下段のアクセサリー類、縦幅の狭い画面の上段)は、精錬レベル欄を
+     スロットの右端まで広げて見出しと値を1行に並べる。装備アイコンと重なるため背景を濃くする。 */
+@media (max-width: 767px), (orientation: landscape) and (max-height: 500px) {
+  .equipment-slot__top {
+    flex-shrink: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .equipment-slot__name {
+    max-width: calc(100% - 20px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .equipment-slot__button .equipment-slot__refine {
+    flex-shrink: 0;
+  }
+
+  .equipment-slot__refine-label {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  @container (max-height: 135px) {
+    .equipment-slot__label {
+      padding: 4px 6px;
+    }
+
+    .equipment-slot__button .equipment-slot__refine {
+      width: auto;
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 2px 6px 3px;
+      background: rgba(34, 34, 43, 0.8);
+    }
+
+    /* 幅も足りない場合は値(数値)を優先して残し、見出しの側を省略する */
+    .equipment-slot__refine-label {
+      min-width: 0;
+      padding: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 12px;
+    }
+
+    .equipment-slot__refine-value {
+      flex-shrink: 0;
+      padding: 0;
+      font-size: 18px;
+      line-height: 1.1;
+    }
+  }
+
+  @container (max-height: 135px) and (max-width: 100px) {
+    .equipment-slot__refine-label {
+      font-size: 11px;
+    }
+  }
+
+  /* 下段のアクセサリー類等、部位名と精錬レベルだけで埋まる高さのスロットでは、装備Lv・装備名を
+     表示しきれず上端だけが見切れて残るため表示しない(装備アイコン・枠の色で装着はわかる)。 */
+  @container (max-height: 80px) {
+    .equipment-slot__item-level,
+    .equipment-slot__name {
+      display: none;
+    }
+  }
 }
 
 /* Equipment slot picker dialog (DraggableDialogをベースに拡張) */
