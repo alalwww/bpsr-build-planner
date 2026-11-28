@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/react/shallow';
 import './phantom.css';
@@ -139,10 +139,24 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
   } = useCtrlWheelZoom({ min: ZOOM_MIN, max: ZOOM_MAX, step: ZOOM_STEP });
   // 背景ドラッグでのスクロール。ズームrefと同じ要素(.phantom-tree-area)に付けるため合成する。
   const { ref: treeAreaDragRef } = useDragScroll('.phantom-tree-node');
+  const treeAreaElRef = useRef<HTMLDivElement | null>(null);
   const treeAreaRef = (node: HTMLDivElement | null) => {
+    treeAreaElRef.current = node;
     treeAreaZoomRef(node);
     treeAreaDragRef(node);
   };
+  // パネルを開いた時(心相投影が未選択だった場合は、選択してツリーが表示された時)に、
+  // ツリーのルートノードが表示領域の中央に来るようスクロールしておく。
+  const hasTree = phantomTemplateId != null;
+  useLayoutEffect(() => {
+    const area = treeAreaElRef.current;
+    const root = area?.querySelector('.phantom-tree-node[data-root]');
+    if (!area || !root) return;
+    const a = area.getBoundingClientRect();
+    const r = root.getBoundingClientRect();
+    area.scrollLeft += r.left + r.width / 2 - (a.left + a.width / 2);
+    area.scrollTop += r.top + r.height / 2 - (a.top + a.height / 2);
+  }, [hasTree]);
 
   const sortedTemplates = useMemo(
     () =>

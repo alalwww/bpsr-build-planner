@@ -197,6 +197,7 @@ export default function PhantomTreeSvg({
           onClick={handleClick}
           style={{ cursor: 'pointer' }}
           data-selected={isSelected || undefined}
+          data-root={isRoot || undefined}
         >
           {isRoot ? (
             <image
@@ -239,6 +240,7 @@ export default function PhantomTreeSvg({
           onClick={handleClick}
           style={{ cursor: 'pointer' }}
           data-selected={isSelected || undefined}
+          data-root={isRoot || undefined}
         >
           {squareImage(qualityFile, nx, ny, NODE_SIZE.factorBg, dimmed ? 0.3 : undefined)}
           {factorIconName &&
