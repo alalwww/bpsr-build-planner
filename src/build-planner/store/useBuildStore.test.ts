@@ -259,15 +259,36 @@ describe('phantomSlice', () => {
   });
 
   it('setPhantomTemplateId: 開放済みのツリーを選択してもONのままにする', () => {
-    // OPEN_TIDはunlockConditionが空(常時開放)。
-    useBuildStore.getState().setPhantomLevel(1);
+    // OPEN_TIDはunlockConditionが空(常時開放)。LOCKED_TIDもLv20なら開放済み。
+    useBuildStore.getState().setPhantomLevel(20);
+    useBuildStore.getState().setPhantomTemplateId(OPEN_TID);
     useBuildStore.getState().setPhantomEnabled(true);
 
-    useBuildStore.getState().setPhantomTemplateId(OPEN_TID);
+    useBuildStore.getState().setPhantomTemplateId(LOCKED_TID);
 
     const state = useBuildStore.getState();
-    expect(state.phantomTemplateId).toBe(OPEN_TID);
+    expect(state.phantomTemplateId).toBe(LOCKED_TID);
     expect(state.phantomEnabled).toBe(true);
+  });
+
+  it('setPhantomEnabled: ツリーが未選択の間は手動でONにする操作を無視する', () => {
+    expect(useBuildStore.getState().phantomTemplateId).toBeNull();
+
+    useBuildStore.getState().setPhantomEnabled(true);
+
+    expect(useBuildStore.getState().phantomEnabled).toBe(false);
+  });
+
+  it('setPhantomTemplateId: ONのままツリーを未選択にした場合は自動でOFFにする', () => {
+    useBuildStore.getState().setPhantomLevel(1);
+    useBuildStore.getState().setPhantomTemplateId(OPEN_TID);
+    useBuildStore.getState().setPhantomEnabled(true);
+
+    useBuildStore.getState().setPhantomTemplateId(null);
+
+    const state = useBuildStore.getState();
+    expect(state.phantomTemplateId).toBeNull();
+    expect(state.phantomEnabled).toBe(false);
   });
 
   it('setPhantomLevel: 選択中のツリーが未開放になった場合もONがOFFに自動で切り替わる', () => {
@@ -460,6 +481,35 @@ describe('planSlice', () => {
     expect(state.phantomTemplateId).toBe(LOCKED_TID);
     expect(state.phantomLevel).toBe(10);
     expect(state.phantomEnabled).toBe(false);
+  });
+
+  it('applyPlanState: ツリー未選択のままON状態で保存されていたプランは、読込時にOFFへ矯正する', () => {
+    // 読込前の編集中の状態はONにしておく(直前の状態がONのまま残らないことも確認する)。
+    useBuildStore.getState().setPhantomTemplateId(OPEN_TID);
+    useBuildStore.getState().setPhantomEnabled(true);
+    const plan = useBuildStore.getState().buildAutoSaveState('不整合プラン');
+
+    useBuildStore
+      .getState()
+      .applyPlanState({ ...plan, phantomEnabled: true, phantomTemplateId: null });
+
+    const state = useBuildStore.getState();
+    expect(state.phantomTemplateId).toBeNull();
+    expect(state.phantomEnabled).toBe(false);
+  });
+
+  it('applyPlanState: 編集中がツリー未選択でも、ツリーを選択してON状態で保存されたプランはONで読み込む', () => {
+    useBuildStore.getState().setPhantomTemplateId(OPEN_TID);
+    useBuildStore.getState().setPhantomEnabled(true);
+    const plan = useBuildStore.getState().buildAutoSaveState('ONプラン');
+    useBuildStore.getState().setPhantomTemplateId(null);
+    expect(useBuildStore.getState().phantomEnabled).toBe(false);
+
+    useBuildStore.getState().applyPlanState(plan);
+
+    const state = useBuildStore.getState();
+    expect(state.phantomTemplateId).toBe(OPEN_TID);
+    expect(state.phantomEnabled).toBe(true);
   });
 
   it('deletePlan: 指定idのプランのみ削除する', () => {

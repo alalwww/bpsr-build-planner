@@ -287,19 +287,24 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
       onChange={(v) => onPhantomTemplateIdChange(v === '' ? null : parseInt(v))}
     />
   );
+  // ツリーが未選択・未開放の間はONにできない(store側の setPhantomEnabled と同じ判定)。
+  // OFFにする操作は常にできるよう、ONの間は無効化しない。
+  const enableBlocked = !phantomEnabled && (phantomTemplateId == null || currentTemplateLocked);
   const enabledSwitch = (
     <ToggleSwitch
       checked={phantomEnabled}
       onChange={onPhantomEnabledChange}
-      disabled={!phantomEnabled && currentTemplateLocked}
+      disabled={enableBlocked}
       label={
         phantomEnabled ? t('buildPlanner.phantom.enabledOn') : t('buildPlanner.phantom.enabledOff')
       }
       title={
-        !phantomEnabled && currentTemplateLocked
-          ? t('buildPlanner.phantom.enabledLockedTitle', {
-              defaultValue: '選択中のツリーが未開放のためONにできません',
-            })
+        enableBlocked
+          ? phantomTemplateId == null
+            ? t('buildPlanner.phantom.enabledNoTemplateTitle')
+            : t('buildPlanner.phantom.enabledLockedTitle', {
+                defaultValue: '選択中のツリーが未開放のためONにできません',
+              })
           : phantomEnabled
             ? t('buildPlanner.phantom.enabledOn')
             : t('buildPlanner.phantom.enabledOff')

@@ -223,10 +223,12 @@ export const createPlanSlice: StateCreator<BuildStore, [], [], PlanSlice> = (set
         if (shouldNotifyPhantomReset(plan)) set({ phantomLegacyFactorResetNotice: true });
         return;
       }
-      state.setPhantomEnabled(plan.phantomEnabled ?? STATIC_AUTOSAVE_DEFAULTS.phantomEnabled);
       const newTid = plan.phantomTemplateId ?? STATIC_AUTOSAVE_DEFAULTS.phantomTemplateId;
       state.setPhantomTemplateIdState(newTid);
       state.setPhantomLevel(plan.phantomLevel ?? getDefaultPhantomLevel());
+      // ON/OFFは読み込んだツリーと祈願Lvを反映した後に設定する(setPhantomEnabledは、ツリーが
+      // 未選択・未開放ならONにしないため、先に設定すると直前のプランの状態で判定されてしまう)。
+      state.setPhantomEnabled(plan.phantomEnabled ?? STATIC_AUTOSAVE_DEFAULTS.phantomEnabled);
       state.setPhantomNodeSelectionsState(
         plan.phantomNodeSelections ??
           (newTid != null

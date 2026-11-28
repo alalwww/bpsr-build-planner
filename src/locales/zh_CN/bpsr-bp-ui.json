@@ -451,6 +451,7 @@
       "enabledOn": "启用",
       "enabledOff": "禁用",
       "enabledLockedTitle": "所选树尚未解锁，无法开启",
+      "enabledNoTemplateTitle": "选择心相投影后即可开启",
       "disabledNotice": "心相投影已禁用，各节点效果不会反映到属性中",
       "resetTooltip": "点击重置",
       "tabTitleDisabled": "心相投影树已禁用",

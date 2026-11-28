@@ -451,6 +451,7 @@
       "enabledOn": "Enabled",
       "enabledOff": "Disabled",
       "enabledLockedTitle": "Can't enable: the selected tree isn't unlocked yet",
+      "enabledNoTemplateTitle": "Select a projection to enable it",
       "disabledNotice": "Phantom Projection is disabled, so node effects aren't applied to your stats",
       "resetTooltip": "Click to reset",
       "tabTitleDisabled": "Phantom Projection tree is disabled",

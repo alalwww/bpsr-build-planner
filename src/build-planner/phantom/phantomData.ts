@@ -138,6 +138,12 @@ export function isTemplateLocked(templateId: number | null, phantomLevel: number
   return phantomLevel < getUnlockLevel(tmpl.unlockCondition);
 }
 
+// 心相投影を有効(ON)にできるか。ツリー(テンプレート)を選択していて、かつ開放済みの場合のみ。
+// 未選択・未開放の間は手動でONにできず、ONのままこの状態になった場合は自動でOFFにする(store側)。
+export function canEnablePhantom(templateId: number | null, phantomLevel: number): boolean {
+  return templateId != null && !isTemplateLocked(templateId, phantomLevel);
+}
+
 // ---- tree step types ----
 
 export type TreeStepKind =

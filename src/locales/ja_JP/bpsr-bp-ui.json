@@ -451,6 +451,7 @@
       "enabledOn": "有効",
       "enabledOff": "無効",
       "enabledLockedTitle": "選択中のツリーが未開放のためONにできません",
+      "enabledNoTemplateTitle": "心相投影を選択するとONにできます",
       "disabledNotice": "心相投影が無効なため、各ノード効果はステータスへ反映されません",
       "resetTooltip": "クリックでリセット",
       "tabTitleDisabled": "心相投影ツリーが無効です",

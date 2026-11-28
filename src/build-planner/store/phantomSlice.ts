@@ -1,8 +1,8 @@
 import type { StateCreator } from 'zustand';
 import { STATIC_AUTOSAVE_DEFAULTS } from '../plan/planDefaults';
 import {
+  canEnablePhantom,
   initPhantomNodeSelections,
-  isTemplateLocked,
   type PhantomFactorSlotValue,
 } from '../phantom/phantomData';
 import { getAutoSaveOnMount } from './autoSaveOnMount';
@@ -42,12 +42,12 @@ export const createPhantomSlice: StateCreator<BuildStore, [], [], PhantomSlice> 
   const initialPhantomTemplateId = hasLegacyOnMount
     ? STATIC_AUTOSAVE_DEFAULTS.phantomTemplateId
     : (autoSaveOnMount?.phantomTemplateId ?? STATIC_AUTOSAVE_DEFAULTS.phantomTemplateId);
-  // 未開放のツリーがONのまま保存/読込されたデータは、起動時にOFFへ矯正する
+  // ツリーが未選択・未開放のままONで保存/読込されたデータは、起動時にOFFへ矯正する
   // (setPhantomTemplateId/setPhantomLevelの自動OFFと同じ判定基準)。
   const initialPhantomEnabled =
     !hasLegacyOnMount &&
     (autoSaveOnMount?.phantomEnabled ?? STATIC_AUTOSAVE_DEFAULTS.phantomEnabled) &&
-    !isTemplateLocked(initialPhantomTemplateId, initialPhantomLevel);
+    canEnablePhantom(initialPhantomTemplateId, initialPhantomLevel);
 
   return {
     phantomEnabled: initialPhantomEnabled,
@@ -64,23 +64,20 @@ export const createPhantomSlice: StateCreator<BuildStore, [], [], PhantomSlice> 
       ? STATIC_AUTOSAVE_DEFAULTS.phantomFactorSlots
       : (autoSaveOnMount?.phantomFactorSlots ?? STATIC_AUTOSAVE_DEFAULTS.phantomFactorSlots),
 
-    // 未開放のツリーを選択中は、手動でONにする操作を無視する(自動OFF後に再びONへ戻せて
-    // しまうと自動OFFの意味がなくなるため)。OFFにする操作は常に許可する。
+    // ツリーが未選択、または未開放のツリーを選択中は、ONにする操作でもOFFにする(自動OFF後に
+    // 再びONへ戻せてしまうと自動OFFの意味がなくなるため。プラン読込時に、読み込んだツリーが
+    // 未選択・未開放ならONの指定をOFFへ矯正する役割も兼ねる)。OFFにする操作は常に許可する。
     setPhantomEnabled: (phantomEnabled) =>
       set((state) => ({
         phantomEnabled:
-          phantomEnabled && isTemplateLocked(state.phantomTemplateId, state.phantomLevel)
-            ? state.phantomEnabled
-            : phantomEnabled,
+          phantomEnabled && canEnablePhantom(state.phantomTemplateId, state.phantomLevel),
       })),
     setPhantomLevel: (phantomLevel) =>
       set((state) => ({
         phantomLevel,
         // ツリーが未開放になった(またはなったまま)場合、ONなら自動でOFFにする。
         phantomEnabled:
-          state.phantomEnabled && isTemplateLocked(state.phantomTemplateId, phantomLevel)
-            ? false
-            : state.phantomEnabled,
+          state.phantomEnabled && canEnablePhantom(state.phantomTemplateId, phantomLevel),
       })),
     setPhantomTemplateIdState: (phantomTemplateId) => set({ phantomTemplateId }),
     setPhantomNodeSelectionsState: (phantomNodeSelections) => set({ phantomNodeSelections }),
@@ -96,11 +93,8 @@ export const createPhantomSlice: StateCreator<BuildStore, [], [], PhantomSlice> 
           id != null
             ? { ...initPhantomNodeSelections(id), ...state.phantomNodeSelections }
             : state.phantomNodeSelections,
-        // 未開放のツリーを選択した場合、ONなら自動でOFFにする。
-        phantomEnabled:
-          state.phantomEnabled && isTemplateLocked(id, state.phantomLevel)
-            ? false
-            : state.phantomEnabled,
+        // ツリーを未選択にした場合や未開放のツリーを選択した場合、ONなら自動でOFFにする。
+        phantomEnabled: state.phantomEnabled && canEnablePhantom(id, state.phantomLevel),
       })),
 
     setPhantomNodeSelection: (sameGroupId, nodeId) =>
