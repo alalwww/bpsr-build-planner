@@ -67,3 +67,19 @@ main {
     flex: 0 0 auto;
   }
 }
+
+/* ホーム画面から起動した場合(display-mode: fullscreen/standalone)や、Fullscreen APIで
+   全画面表示にした場合はアドレスバー自体が存在しないため、上記のアドレスバー対策の
+   上部余白は不要(上スクロール時に空白が見えるだけになる)。 */
+@media (orientation: landscape) and (max-height: 500px) and (display-mode: fullscreen),
+  (orientation: landscape) and (max-height: 500px) and (display-mode: standalone) {
+  #root {
+    padding-top: 0;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  :root:fullscreen #root {
+    padding-top: 0;
+  }
+}

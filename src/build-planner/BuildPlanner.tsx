@@ -4,6 +4,7 @@ import { useShallow } from 'zustand/react/shallow';
 import './build-planner.css';
 import './components/components.css';
 import CharacterPanel from './character/CharacterPanel';
+import FullscreenButton from './components/FullscreenButton';
 import { useCollapsiblePanel } from './components/useCollapsiblePanel';
 import EquipmentPanel from './equipment/EquipmentPanel';
 import ModulePanel from './module/ModulePanel';
@@ -193,6 +194,7 @@ function BuildPlanner() {
             </div>
             <div className="build-planner__nav-right">
               <span className="build-planner__season-badge">{t('buildPlanner.seasonBadge')}</span>
+              <FullscreenButton />
               <div className="nav-lang" ref={langMenuRef}>
                 <button
                   type="button"

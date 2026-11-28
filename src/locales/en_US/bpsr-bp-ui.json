@@ -8,6 +8,10 @@
   "mobileNotice": {
     "body": "Some features may not work correctly on smartphones. For full functionality, we recommend viewing this site on a PC.",
     "rotateHint": "Rotating your screen to landscape makes it easier to use.",
+    "installHint": "Launching from \"Add to Home Screen\" in your browser lets you use the site in full screen without the address bar. On Android, you can also switch to full screen with the button at the top right.",
+    "enterFullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "installedStorageNote": "When launched from the home screen, some devices such as iPhone store data separately from the browser, so build plans saved in the browser will not appear here. To keep using them, export the build plan in the browser and import it here.",
     "close": "Close"
   },
   "footer": {

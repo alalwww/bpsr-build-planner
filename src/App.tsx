@@ -4,6 +4,7 @@ import { useScrollToContentOnLandscape } from './build-planner/components/useScr
 import ShortUrlImporter from './build-planner/plan/ShortUrlImporter';
 import ErrorBoundary from './components/ErrorBoundary';
 import Footer from './Footer';
+import InstalledLaunchNotice from './mobile-notice/InstalledLaunchNotice';
 import MobileNotice from './mobile-notice/MobileNotice';
 import { isTauri } from './platform';
 import UpdateChecker from './updater/UpdateChecker';
@@ -20,6 +21,7 @@ function App() {
       </main>
       {!isTauri && <Footer />}
       {!isTauri && <ShortUrlImporter />}
+      {!isTauri && <InstalledLaunchNotice />}
       {isTauri && <UpdateChecker />}
     </>
   );
