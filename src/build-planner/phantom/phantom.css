@@ -211,7 +211,7 @@
 
 /* ノード設定だけをスクロール領域にする。ノード効果(展開時)の高さ次第では
    ここに配分される高さが小さくなるが、ノード効果はユーザー側で折りたためる
-   (descOpen)ため、常時表示を優先する。 */
+   (開閉状態は保存され、縦幅が足りない画面では初回は閉じている)ため、常時表示を優先する。 */
 .phantom-right__scroll {
   flex: 1;
   min-height: 0;
@@ -339,6 +339,17 @@
 @media (max-width: 767px), (orientation: landscape) and (max-height: 500px) {
   .phantom-desc-content {
     min-height: 60px;
+  }
+}
+
+/* 縦幅が足りない画面(SHORT_HEIGHT_QUERYと同じ条件)では、開いたノード効果が右ペインの
+   大半を占めないよう、見出しを含めて画面の高さの半分程度までに抑え、収まらない内容は
+   ノード効果の中でスクロールさせる。 */
+@media (max-height: 500px) {
+  .phantom-desc-content {
+    max-height: calc(50vh - 24px);
+    box-sizing: border-box;
+    overflow-y: auto;
   }
 }
 

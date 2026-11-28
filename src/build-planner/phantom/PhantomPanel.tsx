@@ -23,6 +23,7 @@ import ToggleSwitch from '../components/ToggleSwitch';
 import ZoomControls from '../components/ZoomControls';
 import { useCtrlWheelZoom } from '../components/useCtrlWheelZoom';
 import { useDragScroll } from '../components/useDragScroll';
+import { SHORT_HEIGHT_QUERY } from '../components/useMediaQuery';
 import CustomDropdown, { type DropdownOption } from './CustomDropdown';
 import PhantomEffectSummaryDialog from './PhantomEffectSummaryDialog';
 import PhantomNodeConfig from './PhantomNodeConfig';
@@ -69,7 +70,12 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
   const onPhantomFactorSlot = useBuildStore((s) => s.setPhantomFactorSlot);
   const [selectedNodeId, setSelectedNodeId] = useState<number | null>(null);
   const [effectSummaryOpen, setEffectSummaryOpen] = useState(false);
-  const [descOpen, setDescOpen] = useState(true);
+  // ノード効果の開閉状態は右ペインと同様にlocalStorageへ保存する。縦幅が足りない画面では
+  // 固定表示のノード効果が下のノード設定(スクロール領域)の高さを圧迫するため、初回は閉じておく。
+  const [descCollapsed, toggleDescCollapsed] = useCollapsiblePanel(
+    'bpsr-phantom-node-effect-collapsed',
+    SHORT_HEIGHT_QUERY,
+  );
   const [rightPaneCollapsed, toggleRightPaneCollapsed, openRightPane] = useCollapsiblePanel(
     'bpsr-phantom-right-collapsed',
   );
@@ -334,8 +340,8 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
                   <CollapsibleSection
                     className="phantom-desc-area"
                     toggleClassName="phantom-desc-toggle"
-                    open={descOpen}
-                    onToggle={() => setDescOpen((v) => !v)}
+                    open={!descCollapsed}
+                    onToggle={toggleDescCollapsed}
                     label={t('buildPlanner.phantom.nodeEffect')}
                   >
                     <div className="phantom-desc-content">
