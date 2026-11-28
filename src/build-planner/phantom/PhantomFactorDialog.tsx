@@ -49,6 +49,7 @@ import {
   type GameDataT,
 } from './phantomView';
 import '../equipment/equipment.css';
+import circulateIconUrl from '../../assets/ui/emo_icon_btn_circulate.png';
 
 // 因子スロット(ノード)に装着する因子と、その因子に埋め込む映痕を設定するダイアログ。
 // 構成は装備選択ダイアログに合わせ、左列に因子(プレビュー/選択/レベル/効果)、
@@ -68,6 +69,11 @@ interface PhantomFactorDialogProps {
   /** ヘッダーの切り替えボタンで直接移動できる因子スロット(ツリーに表示中のもの、ツリー順)。 */
   switchSlots: FactorSwitchSlot[];
   onSwitch: (groupId: number) => void;
+  /**
+   * このスロットが因子タイプの選択(2択等)の1つの場合の、もう一方のタイプへの切り替え。
+   * 指定時はプレビュー欄の右端に切り替えボタンを表示する。name は切り替え先のスロット名。
+   */
+  typeSwitch?: { name: string; onSwitch: () => void };
 }
 
 export interface FactorSwitchSlot {
@@ -88,6 +94,7 @@ export default function PhantomFactorDialog({
   onClose,
   switchSlots,
   onSwitch,
+  typeSwitch,
 }: PhantomFactorDialogProps) {
   const { t } = useTranslation();
   const { t: tg } = useTranslation('game-data');
@@ -230,6 +237,17 @@ export default function PhantomFactorDialog({
                     </span>
                   ))}
               </div>
+              {typeSwitch && (
+                <button
+                  type="button"
+                  className="phantom-factor-dialog__type-switch"
+                  onClick={typeSwitch.onSwitch}
+                  title={t('buildPlanner.phantom.factorTypeSwitch', { slot: typeSwitch.name })}
+                  aria-label={t('buildPlanner.phantom.factorTypeSwitch', { slot: typeSwitch.name })}
+                >
+                  <img src={circulateIconUrl} alt="" />
+                </button>
+              )}
             </div>
 
             <div className="equip-details-section">

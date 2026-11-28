@@ -893,6 +893,33 @@
   min-width: 0;
 }
 
+/* 因子タイプの選択(2択等)を、もう一方のタイプへ切り替えるボタン(プレビュー欄の右端) */
+.phantom-factor-dialog__type-switch {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: auto;
+  padding: 0;
+  background: #22222b;
+  border: 1px solid #4a4a58;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.phantom-factor-dialog__type-switch:hover {
+  border-color: #f4a13a;
+}
+
+.phantom-factor-dialog__type-switch img {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
 .phantom-factor-dialog__slot-name {
   font-size: 12px;
   color: #7ab4f4;

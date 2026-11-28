@@ -46,6 +46,14 @@ interface PhantomNodeConfigProps {
   rowsHidden?: boolean;
 }
 
+// 因子タイプの選択(2択等)の切り替え操作。selected は切り替え前、nodeId は切り替え先のノード。
+interface FactorTypeChange {
+  selected: number;
+  nodeId: number;
+  sameGroupId: number;
+  fromDialog: boolean;
+}
+
 export default function PhantomNodeConfig({
   treeSteps,
   activeNodeIds,
@@ -220,8 +228,77 @@ export default function PhantomNodeConfig({
     );
   };
 
+  // 因子タイプの選択(2択等)の切り替え。切り替え前のスロットに装着していた因子(埋め込んだ映痕を
+  // 含む)は外すため、装着中の場合は確認ダイアログを挟む。fromDialog は因子設定ダイアログの
+  // 切り替えボタンからの操作で、切り替え後はダイアログを切り替え先のスロットの表示に移す
+  // (ノード設定の行のボタンからの操作では、切り替え先のノードを選択状態にする)。
+  const [pendingFactorTypeChange, setPendingFactorTypeChange] = useState<FactorTypeChange | null>(
+    null,
+  );
+  const applyFactorTypeChange = ({
+    selected,
+    nodeId,
+    sameGroupId,
+    fromDialog,
+  }: FactorTypeChange) => {
+    if (nodeId !== selected && phantomFactorSlots[selected]) {
+      onPhantomFactorSlot(selected, null);
+    }
+    onPhantomNodeSelection(sameGroupId, nodeId);
+    if (fromDialog) setDialogGroupId(nodeId);
+    else selectNode(nodeId);
+  };
+  const requestFactorTypeChange = (change: FactorTypeChange) => {
+    if (change.nodeId !== change.selected && phantomFactorSlots[change.selected]) {
+      setPendingFactorTypeChange(change);
+    } else {
+      applyFactorTypeChange(change);
+    }
+  };
+
+  // 因子スロット(groupId)が因子タイプ選択(choice-factor-type、または path-factor の複数アクティブ)の
+  // 選択肢の1つであれば、その選択肢一覧と sameGroupId を返す(行の描画 renderRow と同じ判定)。
+  const findFactorTypeChoice = (groupId: number) => {
+    for (const step of treeSteps) {
+      if (!step.nodeIds.includes(groupId)) continue;
+      if (step.kind === 'choice-factor-type') {
+        return { nodeIds: step.nodeIds, sameGroupId: step.sameGroupId };
+      }
+      if (step.kind === 'path-factor') {
+        const activeIds = step.nodeIds.filter((id) => activeNodeIds.has(id));
+        if (activeIds.length > 1 && activeIds.includes(groupId)) {
+          return { nodeIds: activeIds, sameGroupId: step.sameGroupId };
+        }
+      }
+      return null;
+    }
+    return null;
+  };
+
+  // 因子設定ダイアログの「もう一方の因子タイプへ切り替え」ボタン。選択肢の次のノードへ切り替え、
+  // ダイアログもそのスロットの表示に移る(選択肢が3つ以上あれば順番に巡回する)。
+  const dialogTypeChoice = dialogGroupId != null ? findFactorTypeChoice(dialogGroupId) : null;
+  const dialogTypeSwitch =
+    dialogGroupId != null && dialogTypeChoice
+      ? (() => {
+          const { nodeIds, sameGroupId } = dialogTypeChoice;
+          const next = nodeIds[(nodeIds.indexOf(dialogGroupId) + 1) % nodeIds.length];
+          return {
+            name: tg(`seasonTalents.intermediateSlots.${next}`),
+            onSwitch: () =>
+              requestFactorTypeChange({
+                selected: dialogGroupId,
+                nodeId: next,
+                sameGroupId,
+                fromDialog: true,
+              }),
+          };
+        })()
+      : undefined;
+
   // 因子タイプ選択ボタン群 + 選択中タイプの因子スロット
-  // (choice-factor-type / path-factor 複数アクティブ)。選択変更時は旧スロットの因子をクリアする。
+  // (choice-factor-type / path-factor 複数アクティブ)。選択変更時は旧スロットの因子をクリアする
+  // (装着中なら確認してから)。
   // ボタン自体は行全体のクリック(選択中タイプのノードを選択)とは別に、クリックしたタイプへの
   // 切り替えを担うため stopPropagation で行のクリックハンドラへのバブルを止める。
   const renderFactorTypeChoice = (nodeIds: number[], selected: number, sameGroupId: number) => (
@@ -239,11 +316,7 @@ export default function PhantomNodeConfig({
               className={`phantom-choice-btn${selected === nodeId ? ' phantom-choice-btn--active' : ''}${selectedNodeId === nodeId ? ' phantom-choice-btn--highlight' : ''}${isLocked(nodeId) ? ' phantom-config-locked' : ''}`}
               onClick={(e) => {
                 e.stopPropagation();
-                if (nodeId !== selected && phantomFactorSlots[selected]) {
-                  onPhantomFactorSlot(selected, null);
-                }
-                onPhantomNodeSelection(sameGroupId, nodeId);
-                selectNode(nodeId);
+                requestFactorTypeChange({ selected, nodeId, sameGroupId, fromDialog: false });
               }}
             >
               {iconSrc && <img src={iconSrc} className="phantom-choice-btn-icon" alt="" />}
@@ -411,6 +484,7 @@ export default function PhantomNodeConfig({
             factor: phantomFactorSlots[gid] ?? null,
           }))}
           onSwitch={setDialogGroupId}
+          typeSwitch={dialogTypeSwitch}
         />
       )}
       {pendingFactorSwap && (
@@ -435,6 +509,25 @@ export default function PhantomNodeConfig({
           }}
           cancelLabel={t('buildPlanner.confirmCancel', { defaultValue: 'キャンセル' })}
           onCancel={() => setPendingFactorSwap(null)}
+        />
+      )}
+      {pendingFactorTypeChange && (
+        <ConfirmDialog
+          message={t('buildPlanner.phantom.factorTypeSwitchResetMsg', {
+            from: tg(`seasonTalents.intermediateSlots.${pendingFactorTypeChange.selected}`),
+            factor: factorShortName(
+              tg,
+              phantomFactorSlots[pendingFactorTypeChange.selected]?.classKey ?? '',
+            ),
+            to: tg(`seasonTalents.intermediateSlots.${pendingFactorTypeChange.nodeId}`),
+          })}
+          confirmLabel={t('buildPlanner.phantom.factorTypeSwitchConfirm')}
+          onConfirm={() => {
+            applyFactorTypeChange(pendingFactorTypeChange);
+            setPendingFactorTypeChange(null);
+          }}
+          cancelLabel={t('buildPlanner.confirmCancel')}
+          onCancel={() => setPendingFactorTypeChange(null)}
         />
       )}
       {pendingBulkLevelDown && (
