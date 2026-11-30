@@ -342,7 +342,7 @@ export default function PhantomFactorDialog({
                   <SelectDropdown
                     className="phantom-affix-slot__quality"
                     value={affixDefaultQuality}
-                    options={AFFIX_QUALITIES.map((q) => ({
+                    options={[...AFFIX_QUALITIES].reverse().map((q) => ({
                       value: q,
                       label: affixQualityName(t, tg, q),
                       color: getAffixQualityColor(q),
