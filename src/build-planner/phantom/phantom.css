@@ -40,8 +40,13 @@
   min-width: 5em;
 }
 
-.phantom-effect-summary-btn {
+.phantom-header-actions {
   margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+.phantom-header-btn {
   background: #23232d;
   border: 1px solid #3a3a4a;
   color: #aaa;
@@ -52,9 +57,14 @@
   white-space: nowrap;
 }
 
-.phantom-effect-summary-btn:hover {
+.phantom-header-btn:hover:not(:disabled) {
   border-color: #f4a13a;
   color: #f4a13a;
+}
+
+.phantom-header-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .phantom-empty {

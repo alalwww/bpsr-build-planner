@@ -324,13 +324,24 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
         {templateDropdown}
         {enabledSwitch}
         {phantomTemplateId != null && (
-          <button
-            type="button"
-            className="phantom-effect-summary-btn"
-            onClick={() => setEffectSummaryOpen(true)}
-          >
-            {t('buildPlanner.phantom.effectSummaryButton')}
-          </button>
+          <div className="phantom-header-actions">
+            {/* 右端のバー(PhantomDock)の因子設定ボタンと同じ動作。因子スロットが無ければ押せない。 */}
+            <button
+              type="button"
+              className="phantom-header-btn"
+              onClick={openFactorDialogFromBar}
+              disabled={!openFactorDialogFromBar}
+            >
+              {t('buildPlanner.phantom.factorSettingsButton')}
+            </button>
+            <button
+              type="button"
+              className="phantom-header-btn"
+              onClick={() => setEffectSummaryOpen(true)}
+            >
+              {t('buildPlanner.phantom.effectSummaryButton')}
+            </button>
+          </div>
         )}
       </div>
     </div>
