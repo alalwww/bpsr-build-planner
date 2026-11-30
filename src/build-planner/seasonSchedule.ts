@@ -26,7 +26,7 @@ const PHANTOM_LEVEL_SCHEDULE: { since: number; level: number }[] = [
   { since: Date.parse('2027-02-01T05:00:00+09:00'), level: 100 },
 ];
 /** スケジュールの最初の日時より前の既定値。 */
-const PHANTOM_LEVEL_INITIAL = 30;
+const PHANTOM_LEVEL_INITIAL = 50;
 
 export function getDefaultPhantomLevel(now: Date = new Date()): number {
   const t = now.getTime();

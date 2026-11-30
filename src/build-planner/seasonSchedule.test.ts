@@ -16,8 +16,8 @@ describe('getGsScheduleTier', () => {
 
 describe('getDefaultPhantomLevel', () => {
   it('raises the default level at 05:00 JST on each step date', () => {
-    expect(getDefaultPhantomLevel(jst('2026-11-23T00:00:00'))).toBe(30);
-    expect(getDefaultPhantomLevel(jst('2026-12-07T04:59:59'))).toBe(30);
+    expect(getDefaultPhantomLevel(jst('2026-11-23T00:00:00'))).toBe(50);
+    expect(getDefaultPhantomLevel(jst('2026-12-07T04:59:59'))).toBe(50);
     expect(getDefaultPhantomLevel(jst('2026-12-07T05:00:00'))).toBe(65);
     expect(getDefaultPhantomLevel(jst('2026-12-28T05:00:00'))).toBe(80);
     expect(getDefaultPhantomLevel(jst('2027-01-11T05:00:00'))).toBe(90);
