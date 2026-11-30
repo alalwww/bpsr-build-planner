@@ -515,7 +515,7 @@
 
 .phantom-desc-placeholder {
   color: #444;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .phantom-desc-header {
@@ -546,7 +546,7 @@
 
 .phantom-desc-effect {
   color: #a0c8e0;
-  font-size: 17px;
+  font-size: 14px;
 }
 
 .phantom-desc-effect--buff {
@@ -556,19 +556,19 @@
 
 .phantom-desc-factor {
   color: #4a9af4;
-  font-size: 17px;
+  font-size: 14px;
   margin-top: 3px;
 }
 
 /* 因子名の下の因子タイプ/クラス/型の所属 */
 .phantom-desc-factor-meta {
   color: #8a8aa6;
-  font-size: 14px;
+  font-size: 12px;
 }
 
 .phantom-desc-text {
   color: #7a7a9a;
-  font-size: 17px;
+  font-size: 14px;
   margin-top: 5px;
   line-height: 1.5;
 }
@@ -582,12 +582,12 @@
 }
 
 .phantom-desc-affixes__heading {
-  font-size: 14px;
+  font-size: 12px;
   color: #8a8a96;
 }
 
 .phantom-desc-affixes__effect {
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.5;
   color: #7a7a9a;
 }
