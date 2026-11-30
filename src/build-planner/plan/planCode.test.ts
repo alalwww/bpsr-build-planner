@@ -228,7 +228,7 @@ describe('v3 シーズン固有要素', () => {
     expect(season).toEqual([LEGACY_SAVE_SEASON_ID]);
   });
 
-  it('映痕は因子エントリの4番目に [スロット位置, group, quality, value] で書き出し、往復できる', () => {
+  it('映痕は因子エントリの4番目に [スロット位置, 段階ID] で書き出し、往復できる', () => {
     const state: AutoSaveState = {
       ...fullAutoSaveState(),
       phantomFactorSlots: {
@@ -255,14 +255,63 @@ describe('v3 シーズン固有要素', () => {
         'foo',
         3,
         [
-          [1, 3, 2, 467],
-          [3, 101, 5, 490],
+          [1, 303],
+          [3, 10111],
         ],
       ],
       [101, 'bar', 1],
     ]);
     expect(decodePlanCode(encodePlanCode(state))!.state.phantomFactorSlots).toEqual(
       state.phantomFactorSlots,
+    );
+  });
+
+  it('旧形式 [スロット位置, group, quality, value] の映痕も読み込み、段階に無い値は同じ品質の最大値にする', () => {
+    const code = withCorruptedStructuralArray(
+      encodePlanCode({
+        ...fullAutoSaveState(),
+        phantomFactorSlots: { 100: { classKey: 'foo', grade: 3 } },
+      }),
+      (arr) => {
+        (arr[11] as unknown[])[5] = [
+          [
+            100,
+            'foo',
+            3,
+            [
+              [0, 3, 2, 467], // 段階どおり
+              [1, 1, 3, 900], // 段階外 → 卓越の最大値 1067
+              [2, 101, 2, 100], // 段階外 → 上級の最大値 139
+              [3, 99999], // 未知の段階ID → 未選択
+              [4, 99999, 2, 100], // 未知の映痕(旧形式) → 未選択
+            ],
+          ],
+        ];
+      },
+    );
+    expect(decodePlanCode(code)!.state.phantomFactorSlots?.[100]?.affixes).toEqual([
+      { group: 3, quality: 2, value: 467 },
+      { group: 1, quality: 3, value: 1067 },
+      { group: 101, quality: 2, value: 139 },
+    ]);
+  });
+
+  it('段階IDに変換できない映痕は書き出さない(未選択になる)', () => {
+    const state: AutoSaveState = {
+      ...fullAutoSaveState(),
+      phantomFactorSlots: {
+        100: {
+          classKey: 'foo',
+          grade: 3,
+          affixes: [
+            { group: 99999, quality: 2, value: 1 },
+            { group: 3, quality: 2, value: 467 },
+          ],
+        },
+      },
+    };
+    expect(decodePlanCode(encodePlanCode(state))!.state.phantomFactorSlots?.[100]?.affixes).toEqual(
+      [null, { group: 3, quality: 2, value: 467 }],
     );
   });
 

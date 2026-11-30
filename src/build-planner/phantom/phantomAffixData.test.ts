@@ -2,16 +2,17 @@ import { describe, expect, it } from 'vitest';
 import gameDataJa from '../../locales/ja_JP/game-data.json';
 import phantomAffixesRaw from '../../data/phantom-affixes.json';
 import {
-  affixInputToValue,
   affixFightValue,
-  affixValueToInput,
   affixWithQuality,
   affixEffectMarkup,
   affixEffectText,
   affixRowLabel,
   aggregateAffixEffects,
   withAffixQualities,
-  clampAffixValue,
+  affixFromStepId,
+  getAffixStepId,
+  getAffixStepOptions,
+  normalizeAffixValue,
   countAffixesLostByLevelChange,
   defaultAffixValue,
   fitAffixesToSlots,
@@ -40,10 +41,10 @@ const SB_CLASS = { group: 101, quality: 2, value: 139 };
 describe('映痕データ', () => {
   it('品質ごとの値の範囲を group 単位でまとめる', () => {
     expect(getAffixGroup(1)?.qualities).toEqual([
-      { quality: 2, min: 267, max: 567 },
-      { quality: 3, min: 800, max: 1067 },
-      { quality: 4, min: 1333, max: 1667 },
-      { quality: 5, min: 2000, max: 2000 },
+      { quality: 2, min: 267, max: 567, steps: expect.any(Array) },
+      { quality: 3, min: 800, max: 1067, steps: expect.any(Array) },
+      { quality: 4, min: 1333, max: 1667, steps: expect.any(Array) },
+      { quality: 5, min: 2000, max: 2000, steps: expect.any(Array) },
     ]);
   });
 
@@ -94,17 +95,45 @@ describe('映痕データ', () => {
     expect(getFactorProfessionId(common![0])).toBeNull();
   });
 
-  it('初期値・品質変更は品質の最大値、効果値は品質の範囲に丸める', () => {
+  it('初期値・品質変更は品質の最大値', () => {
     expect(defaultAffixValue(1)).toEqual({ group: 1, quality: 2, value: 567 });
     expect(affixWithQuality(CRIT, 3)).toEqual({ group: 1, quality: 3, value: 1067 });
-    expect(clampAffixValue(CRIT, 100).value).toBe(267);
-    expect(clampAffixValue(CRIT, 9999).value).toBe(567);
   });
 
-  it('入力値と内部値の変換・表示', () => {
-    expect(affixInputToValue('percent', 2.67)).toBe(267);
-    expect(affixValueToInput('percent', 267)).toBe(2.67);
-    expect(affixInputToValue('flat', 283)).toBe(283);
+  it('効果値の選択肢は品質ごとの段階(段階外の保存値は選択肢に加える)', () => {
+    // 全品質を1つのリストに、不朽を先頭に品質・効果値とも降順。
+    expect(getAffixStepOptions(1).map((st) => [st.quality, st.value])).toEqual([
+      [5, 2000],
+      [4, 1667],
+      [4, 1500],
+      [4, 1333],
+      [3, 1067],
+      [3, 933],
+      [3, 800],
+      [2, 567],
+      [2, 467],
+      [2, 367],
+      [2, 267],
+    ]);
+  });
+
+  it('段階ID(保存データ用)と映痕を相互に変換する', () => {
+    expect(getAffixStepId(CRIT)).toBe(104);
+    expect(affixFromStepId(104)).toEqual(CRIT);
+    expect(getAffixStepId({ ...CRIT, value: 400 })).toBeUndefined();
+    expect(affixFromStepId(99999)).toBeNull();
+  });
+
+  it('段階に無い効果値は同じ品質の最大値に読み替える', () => {
+    expect(normalizeAffixValue({ ...CRIT, value: 400 })).toEqual(CRIT);
+    expect(normalizeAffixValue({ group: 1, quality: 3, value: 900 })?.value).toBe(1067);
+    expect(normalizeAffixValue(CRIT)).toBe(CRIT);
+    // 映痕・品質がデータに無く復元できないものは未選択。
+    expect(normalizeAffixValue({ group: 99999, quality: 2, value: 1 })).toBeNull();
+    expect(normalizeAffixValue({ group: 1, quality: 9, value: 567 })).toBeNull();
+  });
+
+  it('効果値の表示', () => {
     expect(formatAffixValue('percent', 467)).toBe('4.67%');
     expect(formatAffixValue('percent', 300)).toBe('3%');
     expect(formatAffixValue('flat', 283)).toBe('283');
@@ -279,9 +308,10 @@ describe('映痕のレアリティ一括変更', () => {
       affixes: [CRIT, { ...SB_CLASS, quality: 3, value: 200 }],
     };
     const { factor: next, changed } = withAffixQualities(factor, 3);
-    expect(changed).toBe(1);
+    // 同じ品質でも最大値でなければ最大値にそろえる。
+    expect(changed).toBe(2);
     expect(next.affixes?.[0]).toEqual({ group: 1, quality: 3, value: 1067 });
-    expect(next.affixes?.[1]).toEqual(factor.affixes[1]);
+    expect(next.affixes?.[1]).toEqual({ ...SB_CLASS, quality: 3, value: 261 });
     expect(withAffixQualities(next, 3).changed).toBe(0);
   });
 });

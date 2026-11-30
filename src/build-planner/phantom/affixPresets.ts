@@ -1,5 +1,10 @@
 import type { NamedPreset } from '../components/preset/presetStorage';
-import { factorWithAffixes, fitAffixesToSlots, getEmbedSlots } from './phantomAffixData';
+import {
+  factorWithAffixes,
+  fitAffixesToSlots,
+  getEmbedSlots,
+  normalizeAffixValue,
+} from './phantomAffixData';
 import type { PhantomAffixValue, PhantomFactorSlotValue } from './phantomData';
 
 // 映痕プリセット: 因子設定ダイアログで使う、因子レベル(スロット数)と映痕4種の選択状況・値の保存。
@@ -19,6 +24,13 @@ export const MAX_AFFIX_PRESETS = 20;
 export const MAX_AFFIX_PRESET_NAME_LENGTH = 100;
 
 export const AFFIX_PRESETS_STORAGE_KEY = 'bpsr-affix-presets-v1';
+
+// 保存済みプリセットの読み込み時の補正。効果値を自由入力していた頃に保存された段階外の値は、
+// 同じ品質の最大値に読み替える(プランコードの旧形式と同じ扱い)。
+export function normalizeAffixPreset(preset: AffixPreset): AffixPreset {
+  if (!Array.isArray(preset.affixes)) return preset;
+  return { ...preset, affixes: preset.affixes.map((a) => (a ? normalizeAffixValue(a) : null)) };
+}
 
 // 因子の現在の状態からプリセットの保存内容を作る(現在のレベルで開放されているスロットの分のみ)。
 export function affixPresetContentOf(factor: PhantomFactorSlotValue): AffixPresetContent {

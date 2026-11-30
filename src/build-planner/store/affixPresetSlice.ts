@@ -9,6 +9,7 @@ import {
 } from '../components/preset/presetStorage';
 import {
   AFFIX_PRESETS_STORAGE_KEY,
+  normalizeAffixPreset,
   type AffixPreset,
   type AffixPresetContent,
 } from '../phantom/affixPresets';
@@ -58,7 +59,7 @@ export const createAffixPresetSlice: StateCreator<BuildStore, [], [], AffixPrese
   };
 
   return {
-    affixPresets: loadPresets<AffixPreset>(AFFIX_PRESETS_STORAGE_KEY),
+    affixPresets: loadPresets<AffixPreset>(AFFIX_PRESETS_STORAGE_KEY).map(normalizeAffixPreset),
 
     saveAffixPreset: (name, content) => {
       const { presets, added } = addPreset(get().affixPresets, name, content);

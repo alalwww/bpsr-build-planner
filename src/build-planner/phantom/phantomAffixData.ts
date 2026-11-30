@@ -9,7 +9,9 @@ import { highlightValueMarkup, PHANTOM_FACTOR_PCT_ATTR_IDS, type GameDataT } fro
 
 // 祈願因子のスロットに埋め込む「映痕」(シーズン4新規、phantom-affixes.json)の表示/編集用ヘルパー。
 // 映痕は group(同一効果のまとまり)ごとに、品質(quality)別の離散段階(上級4/卓越3/エピック3/不朽1、
-// 全11段階)を持つ。プランナーでは「映痕(group) + 品質 + 効果値(その品質の範囲内)」で保持する。
+// 全11段階)を持つ。プランナーでは「映痕(group) + 品質 + 効果値(その品質の段階のいずれか)」で保持する。
+// 段階は SeasonTalentFactorAttrLibTable の1行=1段階で、全映痕とも不朽(最大値)に対する比率が
+// 上級 2/15〜17/60(0.05刻み) / 卓越 0.4〜0.533(1/15刻み) / エピック 2/3〜5/6(1/12刻み) / 不朽 1。
 
 interface RawAffix {
   libId: number;
@@ -32,10 +34,19 @@ const affixesRaw = affixesData.affixes;
 // 映痕の値の表示単位。percent は値/100 を%表示(小数第2位まで)、flat は実数表示。
 type AffixUnit = 'percent' | 'flat';
 
+/** 映痕の1段階(SeasonTalentFactorAttrLibTable の1行)。id は保存データ(プランコード)に使う。 */
+export interface AffixStep {
+  id: number;
+  quality: number;
+  value: number;
+}
+
 interface AffixQualityRange {
   quality: number;
   min: number;
   max: number;
+  /** その品質の段階(効果値の昇順)。 */
+  steps: AffixStep[];
 }
 
 export interface AffixGroup {
@@ -56,9 +67,6 @@ export interface AffixGroup {
 
 // 系統(libId)の表示順。ステータス・主/副/極性/耐久力/元素 → クラスの映痕。
 const AFFIX_LIB_ORDER = [102, 101, 103, 104, 105, 1001] as const;
-
-// 最高品質(不朽)は1段階のみで、効果値は常に最大値(入力欄は編集不可にする)。
-export const AFFIX_FIXED_QUALITY = 5;
 
 // 品質の文字色。卓越/エピック/不朽はゲームデータの色(SeasonTalentReforgeItemTable の説明文の色タグ、
 // phantom-affixes.json の qualityColors)。上級はデータに無いため、蒼海・暁光シリーズの名前色(青)を流用する。
@@ -86,9 +94,12 @@ function affixValue(a: RawAffix): number {
   return e[0] === 1 ? e[2] : (a.buffPars?.[0]?.[0] ?? 0);
 }
 
+type RawAffixWithId = RawAffix & { id: number };
+
 function buildAffixGroups(): Map<number, AffixGroup> {
-  const byGroup = new Map<number, RawAffix[]>();
-  for (const a of Object.values(affixesRaw)) {
+  const byGroup = new Map<number, RawAffixWithId[]>();
+  for (const [id, raw] of Object.entries(affixesRaw)) {
+    const a = { ...raw, id: Number(id) };
     const list = byGroup.get(a.group);
     if (list) list.push(a);
     else byGroup.set(a.group, [a]);
@@ -99,8 +110,16 @@ function buildAffixGroups(): Map<number, AffixGroup> {
     const [effectType, effectId] = first.effects[0];
     const qualities: AffixQualityRange[] = [];
     for (const q of [...new Set(list.map((a) => a.quality))].sort((x, y) => x - y)) {
-      const values = list.filter((a) => a.quality === q).map(affixValue);
-      qualities.push({ quality: q, min: Math.min(...values), max: Math.max(...values) });
+      const steps = list
+        .filter((a) => a.quality === q)
+        .map((a): AffixStep => ({ id: a.id, quality: q, value: affixValue(a) }))
+        .sort((x, y) => x.value - y.value);
+      qualities.push({
+        quality: q,
+        min: steps[0].value,
+        max: steps[steps.length - 1].value,
+        steps,
+      });
     }
     let unit: AffixUnit;
     if (effectType === 1) {
@@ -126,6 +145,18 @@ function buildAffixGroups(): Map<number, AffixGroup> {
 }
 
 const AFFIX_GROUPS = buildAffixGroups();
+
+// 段階ID → 映痕(group + 品質 + 効果値)。
+const AFFIX_BY_STEP_ID = new Map<number, PhantomAffixValue>(
+  [...AFFIX_GROUPS.values()].flatMap((g) =>
+    g.qualities.flatMap((q) =>
+      q.steps.map((st): [number, PhantomAffixValue] => [
+        st.id,
+        { group: g.group, quality: st.quality, value: st.value },
+      ]),
+    ),
+  ),
+);
 
 export function getAffixGroup(group: number): AffixGroup | undefined {
   return AFFIX_GROUPS.get(group);
@@ -174,14 +205,31 @@ export function formatAffixValue(unit: AffixUnit, value: number): string {
   return `${Number.isInteger(pct) ? pct.toFixed(0) : String(Number(pct.toFixed(2)))}%`;
 }
 
-// 表示単位の入力値(%なら 2.67)→ 内部値(267)。
-export function affixInputToValue(unit: AffixUnit, input: number): number {
-  return Math.round(unit === 'percent' ? input * 100 : input);
+// 効果値の選択肢(全品質の段階)。最高品質(不朽)を先頭に、品質・効果値とも降順。
+export function getAffixStepOptions(group: number): AffixStep[] {
+  const qualities = getAffixGroup(group)?.qualities ?? [];
+  return [...qualities].reverse().flatMap((q) => [...q.steps].reverse());
 }
 
-// 内部値 → 入力欄の表示値(%なら 2.67、実数ならそのまま)。
-export function affixValueToInput(unit: AffixUnit, value: number): number {
-  return unit === 'percent' ? Number((value / 100).toFixed(2)) : value;
+// 映痕の段階ID(保存データ用)。段階に無い値なら undefined。
+export function getAffixStepId(affix: PhantomAffixValue): number | undefined {
+  return getAffixQualityRange(affix.group, affix.quality)?.steps.find(
+    (st) => st.value === affix.value,
+  )?.id;
+}
+
+// 段階ID → 映痕。未知のIDなら null。
+export function affixFromStepId(id: number): PhantomAffixValue | null {
+  const affix = AFFIX_BY_STEP_ID.get(id);
+  return affix ? { ...affix } : null;
+}
+
+// 段階に無い効果値(効果値を自由入力していた頃の保存データ)を、同じ品質の最大値に読み替える。
+// 映痕・品質がデータに無く復元できないものは null(未選択)にする。
+export function normalizeAffixValue(affix: PhantomAffixValue): PhantomAffixValue | null {
+  if (getAffixStepId(affix) !== undefined) return affix;
+  const range = getAffixQualityRange(affix.group, affix.quality);
+  return range ? { group: affix.group, quality: affix.quality, value: range.max } : null;
 }
 
 // 映痕の選択肢ラベル(値を含まない)。属性直接の映痕は属性名、BuffId参照は説明文の値を「X」に置き換えたもの。
@@ -258,8 +306,8 @@ export function defaultAffixValue(
 }
 
 // 因子に埋め込んだ映痕(現在のレベルで開放されているスロットの分)の品質をまとめて変更する。
-// 品質が変わる映痕の効果値は新しい品質の最大値にリセットする(affixWithQuality)。
-// 戻り値の changed は品質が変わる映痕の数(確認ダイアログ用。その品質を持たない映痕は変えない)。
+// 全映痕を指定品質の最大値にする(同じ品質で最大値でない映痕も最大値にそろえる)。
+// 戻り値の changed は値が変わる映痕の数(確認ダイアログ用。その品質を持たない映痕は変えない)。
 export function withAffixQualities(
   factor: PhantomFactorSlotValue,
   quality: number,
@@ -267,10 +315,12 @@ export function withAffixQualities(
   const slotCount = getEmbedSlots(factor.classKey, factor.grade).length;
   let changed = 0;
   const affixes = (factor.affixes ?? []).map((affix, i) => {
-    if (!affix || i >= slotCount || affix.quality === quality) return affix;
+    if (!affix || i >= slotCount) return affix;
     if (!getAffixQualityRange(affix.group, quality)) return affix;
+    const next = affixWithQuality(affix, quality);
+    if (next.quality === affix.quality && next.value === affix.value) return affix;
     changed++;
-    return affixWithQuality(affix, quality);
+    return next;
   });
   return {
     factor: changed > 0 ? factorWithAffixes(factor.classKey, factor.grade, affixes) : factor,
@@ -282,13 +332,6 @@ export function withAffixQualities(
 export function affixWithQuality(affix: PhantomAffixValue, quality: number): PhantomAffixValue {
   const range = getAffixQualityRange(affix.group, quality);
   return { ...affix, quality, value: range ? range.max : affix.value };
-}
-
-// 効果値をその品質の範囲内に収める。
-export function clampAffixValue(affix: PhantomAffixValue, value: number): PhantomAffixValue {
-  const range = getAffixQualityRange(affix.group, affix.quality);
-  if (!range) return { ...affix, value };
-  return { ...affix, value: Math.min(range.max, Math.max(range.min, value)) };
 }
 
 // 因子のレベル別スロット構成(1要素=1スロット、値=埋め込める AffixType)。
@@ -383,8 +426,8 @@ export function getActiveAffixes(
 }
 
 // 映痕1つ分の能力スコア。データ上は全11段階それぞれに能力スコアがあり(効果値にほぼ比例)、
-// 効果値は段階の間も自由入力できるため、前後の段階から線形補間して四捨五入する
-// (段階ちょうどの値ならデータどおり)。
+// 段階ちょうどの値ならデータどおり。以前の自由入力で保存された段階外の値は、前後の段階から
+// 線形補間して四捨五入する。
 export function affixFightValue(affix: PhantomAffixValue): number {
   const steps = getAffixGroup(affix.group)?.steps;
   if (!steps || steps.length === 0) return 0;

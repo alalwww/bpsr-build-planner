@@ -16,6 +16,7 @@ import type {
 } from '../types';
 import type { ProfessionKey, ProfessionTypeKey } from '../profession';
 import type { PhantomAffixValue, PhantomFactorSlotValue } from '../phantom/phantomData';
+import { affixFromStepId, getAffixStepId, normalizeAffixValue } from '../phantom/phantomAffixData';
 import {
   DEFAULT_PERFECTLINES,
   DEFAULT_REFINE_LEVELS,
@@ -279,16 +280,21 @@ function decodePairs(arr: unknown): Record<number, number> {
 }
 
 // 因子エントリ: [groupId, classKey, grade] または映痕付きの [groupId, classKey, grade, 映痕]。
-// 映痕は空きスロットを含めず [[スロット位置, group, quality, value], ...] で持つ。
+// 映痕は空きスロットを含めず、1件ごとに [スロット位置, 段階ID] で持つ(段階ID は
+// SeasonTalentFactorAttrLibTable の行ID。映痕の種類・品質・効果値が1つに決まる)。
+// 旧形式 [スロット位置, group, quality, value](効果値を自由入力していた頃)も読み込める。
+// 段階IDに無い映痕(データに無い等)は復元できないため書き出さない(未選択になる)。
 function encodePhantomFactorSlots(
   record: Record<number, PhantomFactorSlotValue | null>,
 ): unknown[] {
   const result: unknown[] = [];
   for (const [k, v] of Object.entries(record)) {
     if (!v) continue;
-    const affixes: [number, number, number, number][] = [];
+    const affixes: number[][] = [];
     v.affixes?.forEach((a, i) => {
-      if (a) affixes.push([i, a.group, a.quality, a.value]);
+      if (!a) return;
+      const stepId = getAffixStepId(a);
+      if (stepId !== undefined) affixes.push([i, stepId]);
     });
     result.push(
       affixes.length > 0
@@ -303,13 +309,22 @@ function decodePhantomAffixes(arr: unknown): PhantomFactorSlotValue['affixes'] {
   if (!Array.isArray(arr)) return undefined;
   const result: (PhantomAffixValue | null)[] = [];
   for (const entry of arr) {
-    if (!Array.isArray(entry) || entry.length < 4 || !entry.every((n) => Number.isInteger(n))) {
+    if (!Array.isArray(entry) || entry.length < 2 || !entry.every((n) => Number.isInteger(n))) {
       continue;
     }
-    const [index, group, quality, value] = entry as number[];
+    const index = entry[0] as number;
     if (index < 0 || index >= MAX_AFFIX_SLOT_INDEX) continue;
+    let affix: PhantomAffixValue | null;
+    if (entry.length >= 4) {
+      // 旧形式: 段階に無い効果値は同じ品質の最大値として読む(映痕・品質が不明なら未選択)。
+      const [, group, quality, value] = entry as number[];
+      affix = normalizeAffixValue({ group, quality, value });
+    } else {
+      affix = affixFromStepId(entry[1] as number);
+    }
+    if (!affix) continue;
     while (result.length <= index) result.push(null);
-    result[index] = { group, quality, value };
+    result[index] = affix;
   }
   return result.length > 0 ? result : undefined;
 }

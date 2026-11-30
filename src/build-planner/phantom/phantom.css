@@ -1025,46 +1025,44 @@
   flex-wrap: wrap;
 }
 
-.phantom-affix-slot__quality {
-  background: #1c1c24;
-  border: 1px solid #3a3a45;
-  border-radius: 3px;
-  color: #e8e6e1;
-  padding: 4px 6px;
-  font-size: 13px;
-}
-
+.phantom-affix-slot__quality,
+.phantom-affix-slot__quality-label,
 .phantom-affix-slot__value {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-}
-
-.phantom-affix-slot__input {
-  width: 90px;
   background: #1c1c24;
   border: 1px solid #3a3a45;
   border-radius: 3px;
   color: #e8e6e1;
   padding: 4px 6px;
   font-size: 13px;
-  text-align: right;
 }
 
-.phantom-affix-slot__input[readonly] {
-  color: #8a8a96;
+/* 品質の表示枠(表示のみ)。全品質名を同じセルに重ね、最も長い名前の幅で固定する。 */
+.phantom-affix-slot__quality-label {
+  display: inline-grid;
   background: #18181f;
 }
 
-.phantom-affix-slot__unit {
-  color: #c8c6c1;
+.phantom-affix-slot__quality-name {
+  grid-area: 1 / 1;
+  white-space: nowrap;
 }
 
-.phantom-affix-slot__range {
-  margin-left: 4px;
-  font-size: 11px;
-  color: #6a6a76;
+.phantom-affix-slot__value {
+  min-width: 120px;
+}
+
+/* 効果値のリスト: レアリティの見出しを小さく、選択肢(値)を字下げして見出しと区別する。 */
+.phantom-affix-slot__value-list .select-dropdown__group,
+.dropdown-sheet .dropdown-sheet__list.phantom-affix-slot__value-list .select-dropdown__group {
+  font-size: 0.82em;
+}
+
+.phantom-affix-slot__value-list .select-dropdown__option {
+  padding-left: 22px;
+}
+
+.dropdown-sheet .dropdown-sheet__list.phantom-affix-slot__value-list .select-dropdown__option {
+  padding-left: 28px;
 }
 
 .phantom-factor-dialog__affix-effects {
