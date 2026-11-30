@@ -28,16 +28,13 @@ import {
 } from './phantomData';
 import { factorShortName, formatType1Effect, getNodeIcon, type GameDataT } from './phantomView';
 import {
-  affixEffectText,
+  affixRowLabel,
   aggregateAffixEffects,
   getActiveAffixes,
   getAffixGroup,
   getDuplicatedNonStackingGroups,
 } from './phantomAffixData';
 import { AFFIX_TYPE_STAT, AffixStatCollector } from '../stats/affixEffects';
-
-// 映痕の攻撃速度/詠唱速度(合計に載らない分)の表示順。中級(因子)の後ろに並べる。
-const AFFIX_SORT_ORDER = 100;
 
 // 効果一覧ダイアログ(合計セクション)専用の集計ロジック。calculateRawStats.ts の
 // 祈願心相晶のノード・因子効果ブロックと同じ対応表(attrMaps.ts)を参照して独立に再集計する。
@@ -79,8 +76,22 @@ export interface PhantomAffixSummary {
   duplicated: boolean;
 }
 
+/** 合計の表に StatId を持たない映痕(攻撃速度/詠唱速度・クラス映痕)を出すための追加行。 */
+export interface PhantomAffixStatRow {
+  key: string;
+  /** 行見出し(値を含まない)。 */
+  label: string;
+  /** 値を出す列。クラス映痕は加算、攻撃速度/詠唱速度は最終%。 */
+  column: 'flat' | 'finalPct';
+  /** 表示単位の値(percent なら 1.39 = 1.39%)。 */
+  value: number;
+  percent: boolean;
+}
+
 export interface PhantomEffectTotals {
   statDeltas: PhantomStatDelta[];
+  /** 映痕の追加行(ステータス行の後ろに並べる)。攻撃速度/詠唱速度 → クラス映痕の順。 */
+  affixStatRows: PhantomAffixStatRow[];
   individualEffects: PhantomIndividualEffect[];
   /** 映痕効果セクション用。ステータス映痕 → クラス映痕の順(各内は出現順)。 */
   affixEffects: PhantomAffixSummary[];
@@ -96,11 +107,9 @@ export function computePhantomEffectTotals(
   phantomNodeSelections: Record<number, number>,
   phantomFactorSlots: Record<number, PhantomFactorSlotValue | null>,
   professionId: number,
-  /** 映痕の攻撃速度/詠唱速度(因子をまたいで合算した個別効果)の見出し(UI文言「映痕の効果」)。 */
-  affixEffectName: string,
 ): PhantomEffectTotals {
   const tmpl = stData.templates[String(phantomTemplateId)];
-  if (!tmpl) return { statDeltas: [], individualEffects: [], affixEffects: [] };
+  if (!tmpl) return { statDeltas: [], affixStatRows: [], individualEffects: [], affixEffects: [] };
 
   const deltaMap = new Map<StatId, PhantomStatDelta>();
   const getDelta = (statId: StatId): PhantomStatDelta => {
@@ -259,7 +268,8 @@ export function computePhantomEffectTotals(
       }
     }
 
-    // 映痕: ステータス系は合計へ。クラス映痕(計算対象外)は因子ごとの個別効果として表示する。
+    // 映痕: ステータス系は合計へ。クラス映痕(計算対象外)は全因子をまたいでまとめ、
+    // ループ後に「映痕の効果」の個別効果として表示する。
     const affixes = getActiveAffixes(slot);
     affixCollector.add(affixes);
     allAffixes.push(...affixes);
@@ -270,17 +280,8 @@ export function computePhantomEffectTotals(
       if (!list) affixSources.set(affix.group, [sourceName]);
       else if (!list.includes(sourceName)) list.push(sourceName);
     }
-    for (const affix of aggregateAffixEffects(affixes)) {
-      if (getAffixGroup(affix.group)?.affixType === AFFIX_TYPE_STAT) continue;
-      individualEffects.push({
-        key: `factor-${node.groupId}-affix-${affix.group}`,
-        name,
-        desc: affixEffectText(tg, affix),
-        icon,
-        sortOrder: factorSortOrder,
-      });
-    }
   }
+  const aggregatedAffixes = aggregateAffixEffects(allAffixes);
 
   affixCollector.apply({
     flat: addFlat,
@@ -293,18 +294,33 @@ export function computePhantomEffectTotals(
       affixCastSpeed += percent;
     },
   });
-  // 攻撃速度/詠唱速度は StatId を持たない(最終%直接加算)ため、個別効果として表示する。
+  // 攻撃速度/詠唱速度は StatId を持たない(最終%直接加算)ため、表の追加行として最終%列に出す。
+  const affixStatRows: PhantomAffixStatRow[] = [];
   for (const [attrId, percent] of [
     [TALENT_ATK_SPEED_FINAL_PCT_ATTR_ID, affixAtkSpeed],
     [MOD_CAST_SPEED_FINAL_PCT_ATTR_ID, affixCastSpeed],
   ] as const) {
     if (percent === 0) continue;
-    individualEffects.push({
+    affixStatRows.push({
       key: `affix-speed-${attrId}`,
-      name: affixEffectName,
-      desc: formatType1Effect(tg, [1, attrId, Math.round(percent * 100)]),
-      icon: '',
-      sortOrder: AFFIX_SORT_ORDER,
+      label: tg(`attributes.${attrId}`, { defaultValue: String(attrId) }),
+      column: 'finalPct',
+      value: percent,
+      percent: true,
+    });
+  }
+  // クラス映痕(計算対象外): 全因子をまたいで同種をまとめ(映痕効果セクションと同じ集計)、
+  // 表の追加行として加算列に出す。
+  for (const affix of aggregatedAffixes) {
+    const group = getAffixGroup(affix.group);
+    if (!group || group.affixType === AFFIX_TYPE_STAT) continue;
+    const percent = group.unit === 'percent';
+    affixStatRows.push({
+      key: `affix-class-${affix.group}`,
+      label: affixRowLabel(tg, affix.group),
+      column: 'flat',
+      value: percent ? affix.value / 100 : affix.value,
+      percent,
     });
   }
 
@@ -316,7 +332,8 @@ export function computePhantomEffectTotals(
   const duplicatedGroups = getDuplicatedNonStackingGroups(activeFactors);
   const affixTypeOrder = (group: number) =>
     getAffixGroup(group)?.affixType === AFFIX_TYPE_STAT ? 0 : 1;
-  const affixEffects = aggregateAffixEffects(allAffixes)
+  const affixEffects = aggregatedAffixes
+    .slice()
     .sort((a, b) => affixTypeOrder(a.group) - affixTypeOrder(b.group))
     .map((affix) => ({
       affix,
@@ -324,7 +341,12 @@ export function computePhantomEffectTotals(
       duplicated: duplicatedGroups.has(affix.group),
     }));
 
-  return { statDeltas: [...deltaMap.values()], individualEffects, affixEffects };
+  return {
+    statDeltas: [...deltaMap.values()],
+    affixStatRows,
+    individualEffects,
+    affixEffects,
+  };
 }
 
 export function formatPctDelta(rawValue: number): number {

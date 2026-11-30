@@ -200,6 +200,28 @@ export function affixLabel(tg: GameDataT, group: number): string {
     .trim();
 }
 
+// 映痕の値を含まない行ラベル(効果一覧の表の行見出し用)。属性直接の映痕は属性名、BuffId参照は
+// 説明文から値の部分(<style>+{p1}</style> 等)と文末の句点を除いたもの。
+// 例: 「「HP流失」の祈りダメージ<style="accent-gn">+{p1}</style>。」→「「HP流失」の祈りダメージ」
+export function affixRowLabel(tg: GameDataT, group: number): string {
+  const g = getAffixGroup(group);
+  if (!g) return String(group);
+  if (g.effectType === 1) {
+    return tg(`attributes.${g.effectId}`, { defaultValue: String(g.effectId) });
+  }
+  const desc = tg(`attrDescs.${g.effectId}`, { defaultValue: '' });
+  if (!desc) return String(group);
+  return stripMarkup(
+    desc
+      .replace(/<style[^>]*>[^<]*(\{p\d+}|\{\*Decision\.unmark\w+\(\d+\)\*})[^<]*<\/style>/g, '')
+      .replace(/\{p\d+}|\{\*Decision\.unmark\w+\(\d+\)\*}/g, ''),
+  )
+    .replace(/。/g, '')
+    .replace(/\s*\.(\s|$)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 // 映痕の効果説明(値込み)。例: 「会心 +267」「「刃影」の祈りダメージ+2.67%。」
 export function affixEffectText(tg: GameDataT, affix: PhantomAffixValue): string {
   return stripMarkup(affixEffectMarkup(tg, affix));

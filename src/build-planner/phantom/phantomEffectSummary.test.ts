@@ -9,10 +9,10 @@ const tg = ((key: string) => key) as unknown as GameDataT;
 // template 9: 因子ノード 250(lv5、因子 4001 = ストームブレイド専用)と 251(lv15、因子 4127)。
 // phantomLevel 20 は精錬ノード 1815(lv30)の手前。
 const totals = (slots: Record<number, PhantomFactorSlotValue | null>) =>
-  computePhantomEffectTotals(tg, 9, 20, {}, slots, 1, '映痕の効果');
+  computePhantomEffectTotals(tg, 9, 20, {}, slots, 1);
 
 describe('効果一覧の映痕', () => {
-  it('ステータス系の映痕を合計に加え、重複不可は全因子で最大値1つ、速度とクラス映痕は個別効果', () => {
+  it('ステータス系の映痕を合計に加え、重複不可は全因子で最大値1つ、クラス映痕は表の追加行', () => {
     const result = totals({
       250: {
         classKey: '4001',
@@ -35,9 +35,17 @@ describe('効果一覧の映痕', () => {
     const delta = (statId: string) => result.statDeltas.find((d) => d.statId === statId);
     expect(delta('crit')).toMatchObject({ flat: 567, pct: 467 });
     expect(delta('mastery')).toMatchObject({ pct: -600 });
-    const keys = result.individualEffects.map((e) => e.key);
-    expect(keys).toContain('factor-250-affix-101');
-    expect(keys.some((k) => k.startsWith('affix-speed-'))).toBe(false);
+    // クラス映痕は個別効果ではなく、合計の表の追加行(加算列、%表示)に出す。
+    expect(result.individualEffects.some((e) => e.key.includes('affix'))).toBe(false);
+    expect(result.affixStatRows).toEqual([
+      {
+        key: 'affix-class-101',
+        label: expect.any(String),
+        column: 'flat',
+        value: 1.39,
+        percent: true,
+      },
+    ]);
 
     // 映痕効果セクション: 全因子をまたいで同種をまとめ、ステータス → クラスの順。
     expect(
@@ -54,11 +62,29 @@ describe('効果一覧の映痕', () => {
     ]);
   });
 
-  it('映痕が無ければ映痕効果は空', () => {
-    expect(totals({ 250: { classKey: '4001', grade: 3 } }).affixEffects).toEqual([]);
+  it('同じクラス映痕は因子をまたいで合計して1行にまとめる', () => {
+    const result = totals({
+      250: {
+        classKey: '4001',
+        grade: 3,
+        affixes: [null, null, { group: 101, quality: 2, value: 139 }],
+      },
+      251: {
+        classKey: '4127',
+        grade: 1,
+        affixes: [null, { group: 101, quality: 2, value: 100 }],
+      },
+    });
+    expect(result.affixStatRows.map((r) => [r.key, r.value])).toEqual([['affix-class-101', 2.39]]);
   });
 
-  it('攻撃速度の映痕は個別効果として表示する', () => {
+  it('映痕が無ければ映痕効果は空', () => {
+    const result = totals({ 250: { classKey: '4001', grade: 3 } });
+    expect(result.affixEffects).toEqual([]);
+    expect(result.affixStatRows).toEqual([]);
+  });
+
+  it('攻撃速度の映痕は合計の表の最終%列に出す', () => {
     const result = totals({
       250: {
         classKey: '4001',
@@ -66,7 +92,14 @@ describe('効果一覧の映痕', () => {
         affixes: [{ group: 17, quality: 2, value: 71 }],
       },
     });
-    const speed = result.individualEffects.find((e) => e.key === 'affix-speed-11722');
-    expect(speed?.name).toBe('映痕の効果');
+    expect(result.affixStatRows).toEqual([
+      {
+        key: 'affix-speed-11722',
+        label: 'attributes.11722',
+        column: 'finalPct',
+        value: 0.71,
+        percent: true,
+      },
+    ]);
   });
 });

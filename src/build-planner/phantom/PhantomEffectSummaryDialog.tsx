@@ -94,17 +94,8 @@ export default function PhantomEffectSummaryDialog({
         phantomNodeSelections,
         phantomFactorSlots,
         professionId,
-        t('buildPlanner.phantom.affixEffect'),
       ),
-    [
-      tg,
-      t,
-      phantomTemplateId,
-      phantomLevel,
-      phantomNodeSelections,
-      phantomFactorSlots,
-      professionId,
-    ],
+    [tg, phantomTemplateId, phantomLevel, phantomNodeSelections, phantomFactorSlots, professionId],
   );
 
   const statRows = [
@@ -128,6 +119,17 @@ export default function PhantomEffectSummaryDialog({
         pct: d.pct !== 0 ? `${fmtSigned(formatPctDelta(d.pct))}%` : '',
         finalPct: d.finalPct !== 0 ? `${fmtSigned(formatPctDelta(d.finalPct))}%` : '',
       })),
+    // 映痕の攻撃速度/詠唱速度・クラス映痕(StatId を持たない分)。
+    ...totals.affixStatRows.map((r) => {
+      const text = `${fmtSigned(r.value)}${r.percent ? '%' : ''}`;
+      return {
+        key: r.key,
+        label: r.label,
+        flat: r.column === 'flat' ? text : '',
+        pct: '',
+        finalPct: r.column === 'finalPct' ? text : '',
+      };
+    }),
   ];
 
   const ordinaryRows = useMemo(

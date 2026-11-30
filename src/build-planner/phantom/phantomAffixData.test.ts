@@ -8,6 +8,7 @@ import {
   affixWithQuality,
   affixEffectMarkup,
   affixEffectText,
+  affixRowLabel,
   aggregateAffixEffects,
   withAffixQualities,
   clampAffixValue,
@@ -282,5 +283,29 @@ describe('映痕のレアリティ一括変更', () => {
     expect(next.affixes?.[0]).toEqual({ group: 1, quality: 3, value: 1067 });
     expect(next.affixes?.[1]).toEqual(factor.affixes[1]);
     expect(withAffixQualities(next, 3).changed).toBe(0);
+  });
+});
+
+describe('映痕の行ラベル(効果一覧の表)', () => {
+  const tg = ((key: string, opts?: { defaultValue?: string }) => {
+    const [ns, id] = key.split('.');
+    if (ns === 'attrDescs') return attrDescs[id] ?? opts?.defaultValue ?? '';
+    return ns === 'attributes' && id ? '会心' : (opts?.defaultValue ?? key);
+  }) as unknown as Parameters<typeof affixRowLabel>[0];
+  const groupOf = (buffId: number) =>
+    (Object.values(affixes) as unknown as { group: number; effects: number[][] }[]).find(
+      (a) => a.effects[0][1] === buffId,
+    )!.group;
+
+  it('removes the value and the trailing period from a class affix description', () => {
+    expect(affixRowLabel(tg, groupOf(3053616))).toBe('「HP流失」の祈りダメージ');
+    expect(affixRowLabel(tg, groupOf(3057610))).toBe(
+      '「パッショネート」の祈りダメージ（「レイジパッショネート」は除く）',
+    );
+    expect(affixRowLabel(tg, groupOf(3054610))).toBe('「ホーリーガード」が付与する防御力が追加で');
+  });
+
+  it('uses the attribute name for a stat affix', () => {
+    expect(affixRowLabel(tg, CRIT.group)).toBe('会心');
   });
 });
