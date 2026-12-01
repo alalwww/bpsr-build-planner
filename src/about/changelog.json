@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "version": "0.15.1",
+      "date": "2026-12-01T03:32:18.281Z",
+      "summary": {
+        "ja": "装備・祈願パネルの操作性の改善と、装備レベル一括変更の追加",
+        "en": "Improve the usability of the equipment and Oath panels, and add bulk gear level changes"
+      },
+      "changes": {
+        "ja": [
+          "装備パネルへの装備レベル一括変更の追加（Lv320・Lv340・Lv360とLv340・Lv360のレイド装備から選ぶと、全部位を同じような効果の装備へまとめて入れ替え）",
+          "装備の変更時に、変更後の装備にも同じレアステータスがある場合の選択の持ち越し",
+          "装備選択ダイアログの装着効果のグレード（通常・精・極）と突破の選択の、ドロップダウンからトグルボタンへの変更",
+          "装備選択ダイアログの候補の詳細ツールチップの、マウス追従から候補一覧の横の固定位置での表示への変更",
+          "映痕の値の、ゲームの段階に沿った候補からの選択への変更（レアリティごとの区切り付きのドロップダウン）",
+          "祈願パネルの効果一覧の合計表への、クラス映痕の効果の表示",
+          "祈願パネルの効果一覧の左への「因子の設定」ボタンの追加",
+          "祈願レベルの上限解放スケジュールを表示するヘルプボタンの追加（日本語表示時のみ）",
+          "映痕のレアリティ一括変更の並び順の、不朽を先頭にした降順への変更",
+          "祈願パネルのノード効果の本文の文字サイズの、ツールチップと同じ大きさへの変更",
+          "祈願レベルの初期値が、シーズン開始時の上限（Lv50）ではなくLv30になっていた不具合の修正",
+          "数値入力欄のリストが、スクロールすると入力欄から離れて表示されていた不具合の修正",
+          "モバイル端末で、リストや小窓・ツールチップを外側のタップで閉じた際に、タップした位置のUIまで操作されていた不具合の修正",
+          "縦幅が狭い画面で、右端のバーのアイコン以外の場所をタップしても小窓が開閉していた不具合の修正"
+        ],
+        "en": [
+          "Add bulk gear level changes to the equipment panel (choose Lv320, Lv340, Lv360, or Lv340/Lv360 raid gear to switch every slot to similar gear at once)",
+          "Keep the selected rare stats when changing gear if the new gear offers the same ones",
+          "Replace the enchant grade (Normal / Refined / Perfect) and breakthrough dropdowns in the gear selection dialog with toggle buttons",
+          "Show the gear candidate details tooltip in the gear selection dialog at a fixed position next to the list instead of following the cursor",
+          "Choose imprint values from the game's value steps (in a dropdown grouped by rarity)",
+          "Show class imprint effects in the summary table of the Oath panel's Effect List",
+          "Add a Factor Settings button to the left of the Oath panel's Effect List button",
+          "Add a help button showing the Oath Level cap release schedule (Japanese only)",
+          "List rarities from Immortal down in the bulk imprint rarity change",
+          "Shrink the Oath panel's node effect text to the tooltip text size",
+          "Fix the default Oath Level being Lv30 instead of the season-start cap of Lv50",
+          "Fix numeric input lists drifting away from their input when scrolling",
+          "Fix taps that close a list, popup or tooltip on mobile devices also operating the UI under the tap",
+          "Fix taps anywhere on the right side bar, not just its icon, opening or closing its popup on short screens"
+        ]
+      }
+    },
+    {
       "version": "0.15.0",
       "date": "2026-11-28T23:14:38.975Z",
       "summary": {
