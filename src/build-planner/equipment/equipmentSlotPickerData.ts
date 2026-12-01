@@ -333,6 +333,19 @@ export function filterCandidates(
   );
 }
 
+// 候補一覧の並び順: 装備レベル降順 → レア度降順 → 名前昇順 → ID昇順。
+export function compareCandidates(
+  a: EquipmentItem,
+  b: EquipmentItem,
+  nameOf: (item: EquipmentItem) => string,
+): number {
+  if (b.equipGs !== a.equipGs) return b.equipGs - a.equipGs;
+  if (b.quality !== a.quality) return b.quality - a.quality;
+  const nc = nameOf(a).localeCompare(nameOf(b));
+  if (nc !== 0) return nc;
+  return a.id - b.id;
+}
+
 // EquipmentPanelのGS帯フィルター初期値。クライアントの現在日時に応じて、その時点で
 // 実質的に一番「旬」なGS帯を既定選択にする(ユーザーが毎回手動で切り替えずに済むように)。
 // GsScheduleTier('lv320'/'lv340'/'lv360')はCandidateGsFilterの部分集合のため、

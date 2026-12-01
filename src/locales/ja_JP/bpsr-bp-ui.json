@@ -151,6 +151,24 @@
     "equipLevel": "装備Lv.{{level}}",
     "perfectline": "完成度",
     "refineLevel": "精錬レベル",
+    "equipLevelBulk": {
+      "openButton": "装備レベル一括変更",
+      "title": "装備レベル一括変更",
+      "tierLabel": "一括変更先",
+      "tierPlaceholder": "選択してください",
+      "keep": "変更しない",
+      "reset": "変更しないに戻す",
+      "empty": "未装備",
+      "apply": "反映",
+      "confirmOverwrite": "選択済みの変更後の装備は上書きされます。よろしいですか？",
+      "tiers": {
+        "lv320": "Lv320",
+        "lv340": "Lv340",
+        "lv360": "Lv360",
+        "lv340raid": "Lv340 レイド",
+        "lv360raid": "Lv360 レイド"
+      }
+    },
     "refineBulk": {
       "openButton": "精錬Lv一括変更",
       "title": "精錬Lv一括変更",

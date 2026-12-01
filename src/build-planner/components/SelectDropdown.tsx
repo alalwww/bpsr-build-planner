@@ -9,6 +9,8 @@ import { useMediaQuery } from './useMediaQuery';
 export interface SelectOption<T> {
   value: T;
   label: ReactNode;
+  /** 選択中のトリガーにだけ使うラベル(省略時は label)。選択肢では見出し等で分かる補足を添える用途。 */
+  selectedLabel?: ReactNode;
   /** 選択肢(と選択中のトリガー表示)の文字色。品質色など。 */
   color?: string;
   /** ラベルの左に表示するアイコン画像のURL。 */
@@ -43,6 +45,11 @@ interface SelectDropdownProps<T> {
   fitContent?: boolean;
   /** 値の同一性判定(既定は ===)。 */
   isEqual?: (a: T, b: T) => boolean;
+  /**
+   * 選択肢にマウスを乗せた/外したときに呼ぶ(外した・選んだときは null)。呼び出し側で
+   * 独自の詳細ツールチップ(装備の内訳等)を表示する用途。
+   */
+  onOptionHover?: (value: T | null) => void;
 }
 
 // ブラウザ標準の <select> の代わりに使う、値と選択肢を渡すだけの選択UI。開閉・位置計算・
@@ -61,6 +68,7 @@ function SelectDropdown<T>({
   triggerColor,
   fitContent = true,
   isEqual = (a, b) => a === b,
+  onOptionHover,
 }: SelectDropdownProps<T>) {
   const [tooltip, setTooltip] = useState<{ opt: SelectOption<T>; x: number; y: number } | null>(
     null,
@@ -101,7 +109,7 @@ function SelectDropdown<T>({
                 <img className="select-dropdown__icon" src={selected.icon} alt="" />
               )}
               <span className={labelClass(selected)}>
-                {selected ? selected.label : placeholder}
+                {selected ? (selected.selectedLabel ?? selected.label) : placeholder}
               </span>
               {selected?.sublabel && (
                 <span className="select-dropdown__sublabel">{selected.sublabel}</span>
@@ -130,15 +138,20 @@ function SelectDropdown<T>({
                     onClick={() => {
                       onChange(opt.value);
                       setTooltip(null);
+                      onOptionHover?.(null);
                       close();
                     }}
                     onMouseEnter={(e) => {
+                      if (!touch) onOptionHover?.(opt.value);
                       if (opt.description == null || touch) return;
                       const rect = e.currentTarget.getBoundingClientRect();
                       // リストの右側(画面右端に近く潰れやすい)ではなく左側に表示する。
                       setTooltip({ opt, x: rect.left - 6, y: rect.top });
                     }}
-                    onMouseLeave={() => setTooltip(null)}
+                    onMouseLeave={() => {
+                      setTooltip(null);
+                      onOptionHover?.(null);
+                    }}
                   >
                     {opt.icon && <img className="select-dropdown__icon" src={opt.icon} alt="" />}
                     {touch && opt.description != null ? (

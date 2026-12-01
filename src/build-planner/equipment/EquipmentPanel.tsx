@@ -6,9 +6,9 @@ import {
   ALL_EQUIPMENT_SLOTS,
   EQUIPMENT_BOTTOM_SLOTS,
   EQUIPMENT_TOP_SLOTS,
-  getGearType,
   getItemsBySlot,
 } from './equipmentData';
+import { isItemForProfession } from './equipLevelBulk';
 import type { Profession, ProfessionTypeKey } from '../profession';
 import { useAnchorTooltip } from '../components/useAnchorTooltip';
 import { useBuildStore } from '../store/useBuildStore';
@@ -16,8 +16,10 @@ import EquipmentSlotPicker from './EquipmentSlotPicker';
 import EquipmentSlotButton from './EquipmentSlotButton';
 import EquipmentItemPopup from './EquipmentItemPopup';
 import RefineBulkDialog from './RefineBulkDialog';
+import EquipLevelBulkDialog from './EquipLevelBulkDialog';
 import SideDock from '../components/SideDock';
 import refineIconUrl from '../../assets/ui/com_icon_tab_216.png';
+import levelBulkIconUrl from '../../assets/ui/com_icon_tab_01.png';
 import type { CandidateGsFilter, CandidateKindFilter } from './equipmentSlotPickerData';
 import {
   getDefaultCandidateGsFilter,
@@ -147,6 +149,7 @@ function EquipmentPanel({ profession, professionTypeKey }: EquipmentPanelProps) 
   const onRefineLevel = useBuildStore((s) => s.setRefineLevel);
   const onRefineLevels = useBuildStore((s) => s.setRefineLevels);
   const [refineBulkOpen, setRefineBulkOpen] = useState(false);
+  const [levelBulkOpen, setLevelBulkOpen] = useState(false);
   const onPerfectline = useBuildStore((s) => s.setPerfectline);
   const onSetEvolutionStat = useBuildStore((s) => s.setEvolutionStat);
   const onSetLegendaryAffix = useBuildStore((s) => s.setLegendaryAffix);
@@ -220,7 +223,28 @@ function EquipmentPanel({ profession, professionTypeKey }: EquipmentPanelProps) 
 
   return (
     <section className="equipment-panel">
-      <SideDock inlineClassName="equipment-panel__toolbar" icon={refineIconUrl}>
+      <SideDock
+        inlineClassName="equipment-panel__toolbar"
+        actions={[
+          {
+            icon: levelBulkIconUrl,
+            label: t('buildPlanner.equipLevelBulk.openButton'),
+            onClick: () => setLevelBulkOpen(true),
+          },
+          {
+            icon: refineIconUrl,
+            label: t('buildPlanner.refineBulk.openButton'),
+            onClick: () => setRefineBulkOpen(true),
+          },
+        ]}
+      >
+        <button
+          type="button"
+          className="equipment-panel__toolbar-btn"
+          onClick={() => setLevelBulkOpen(true)}
+        >
+          {t('buildPlanner.equipLevelBulk.openButton')}
+        </button>
         <button
           type="button"
           className="equipment-panel__toolbar-btn"
@@ -240,6 +264,20 @@ function EquipmentPanel({ profession, professionTypeKey }: EquipmentPanelProps) 
           </div>
         </div>
       </div>
+      {levelBulkOpen && (
+        <EquipLevelBulkDialog
+          equipped={equipped}
+          profession={profession}
+          professionTypeKey={professionTypeKey}
+          onEquip={onEquip}
+          getSlotIcon={(slot) => getSlotIconUrl(slot, undefined)}
+          candidateGsFilter={candidateGsFilter}
+          onSetCandidateGsFilter={setCandidateGsFilter}
+          candidateKindFilter={candidateKindFilter}
+          onSetCandidateKindFilter={setCandidateKindFilter}
+          onClose={() => setLevelBulkOpen(false)}
+        />
+      )}
       {refineBulkOpen && (
         <RefineBulkDialog
           refineLevels={refineLevels}
@@ -253,11 +291,9 @@ function EquipmentPanel({ profession, professionTypeKey }: EquipmentPanelProps) 
         <EquipmentSlotPicker
           slot={openSlot}
           slotLabel={t(`buildPlanner.slots.${openSlot}`)}
-          candidates={getItemsBySlot(openSlot).filter((item) => {
-            if (openSlot === 'weapon') return item.weaponProfessionId === profession.professionId;
-            const gearType = getGearType(item);
-            return gearType === null || gearType === profession.mainStat;
-          })}
+          candidates={getItemsBySlot(openSlot).filter((item) =>
+            isItemForProfession(item, profession),
+          )}
           equippedId={equipped[openSlot]?.id}
           equippedItems={equipped}
           refineLevel={refineLevels[openSlot]}

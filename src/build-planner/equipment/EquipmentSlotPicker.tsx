@@ -55,6 +55,7 @@ import {
   getQualityColor,
   getSuitInfo,
   CANDIDATE_KIND_FILTERS,
+  compareCandidates,
   filterCandidates,
   compareEnchantItems,
   REFINE_LEVEL_MILESTONES,
@@ -245,15 +246,8 @@ function EquipmentSlotPicker({
   const sortedCandidates = useMemo(
     () =>
       filterCandidates(candidates, candidateGsFilter, candidateKindFilter, equippedId).sort(
-        (a, b) => {
-          if (b.equipGs !== a.equipGs) return b.equipGs - a.equipGs;
-          if (b.quality !== a.quality) return b.quality - a.quality;
-          const na = t(`items.${a.id}.name`, { ns: 'game-data' });
-          const nb = t(`items.${b.id}.name`, { ns: 'game-data' });
-          const nc = na.localeCompare(nb);
-          if (nc !== 0) return nc;
-          return a.id - b.id;
-        },
+        (a, b) =>
+          compareCandidates(a, b, (item) => t(`items.${item.id}.name`, { ns: 'game-data' })),
       ),
     [candidates, candidateGsFilter, candidateKindFilter, equippedId, t],
   );

@@ -151,6 +151,24 @@
     "equipLevel": "装备Lv.{{level}}",
     "perfectline": "完成度",
     "refineLevel": "精炼等级",
+    "equipLevelBulk": {
+      "openButton": "装备等级批量修改",
+      "title": "装备等级批量修改",
+      "tierLabel": "批量修改为",
+      "tierPlaceholder": "请选择",
+      "keep": "不修改",
+      "reset": "恢复为不修改",
+      "empty": "未装备",
+      "apply": "应用",
+      "confirmOverwrite": "已选择的修改后装备将被覆盖。确定吗？",
+      "tiers": {
+        "lv320": "Lv320",
+        "lv340": "Lv340",
+        "lv360": "Lv360",
+        "lv340raid": "Lv340 团本",
+        "lv360raid": "Lv360 团本"
+      }
+    },
     "refineBulk": {
       "openButton": "精炼等级批量修改",
       "title": "精炼等级批量修改",

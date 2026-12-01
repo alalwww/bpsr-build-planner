@@ -2,11 +2,24 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useIsShortHeight } from './useMediaQuery';
 
+export interface SideDockAction {
+  /** Dockに表示するアイコン。 */
+  icon: string;
+  /** アイコンのツールチップ・読み上げ名。 */
+  label: string;
+  onClick: () => void;
+}
+
 interface SideDockProps {
   /** 通常時(縦幅に余裕がある場合)に操作行として使うクラス。Dock表示中は付けない。 */
   inlineClassName?: string;
-  /** Dockの開閉ボタンに表示するアイコン(中身の操作を表す画像)。 */
-  icon: string;
+  /** Dockの開閉ボタンに表示するアイコン(中身の操作を表す画像)。actions 指定時は不要。 */
+  icon?: string;
+  /**
+   * 指定時、Dock表示中は開閉ボタンの代わりに操作ごとのアイコンボタンを縦に並べ、タップで直接
+   * 実行する(中身がダイアログを開くボタンだけの操作行向け)。通常時は children を描画する。
+   */
+  actions?: SideDockAction[];
   children: ReactNode;
 }
 
@@ -17,7 +30,7 @@ interface SideDockProps {
 // 子の状態(開いている保存ダイアログ等)が作り直されて失われないようにするため)。
 // 親パネルは position: relative を持ち、Dock表示中はバーの幅だけ右に余白を確保すること
 // (components.css の :has(> .side-dock--docked) 参照)。
-function SideDock({ inlineClassName, icon, children }: SideDockProps) {
+function SideDock({ inlineClassName, icon, actions, children }: SideDockProps) {
   const { t } = useTranslation();
   const docked = useIsShortHeight();
   const [open, setOpen] = useState(false);
@@ -33,6 +46,29 @@ function SideDock({ inlineClassName, icon, children }: SideDockProps) {
     document.addEventListener('pointerdown', handlePointerDown);
     return () => document.removeEventListener('pointerdown', handlePointerDown);
   }, [docked, open]);
+
+  if (docked && actions) {
+    return (
+      <div className="side-dock side-dock--docked">
+        <div className="side-dock__actions">
+          {actions.map((action) => (
+            <button
+              key={action.label}
+              type="button"
+              className="side-dock__action"
+              onClick={action.onClick}
+              title={action.label}
+              aria-label={action.label}
+            >
+              <span className="side-dock__toggle-icon">
+                <img src={action.icon} alt="" />
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   const className = docked
     ? `side-dock side-dock--docked${open ? ' side-dock--open' : ''}`
@@ -50,9 +86,7 @@ function SideDock({ inlineClassName, icon, children }: SideDockProps) {
           aria-label={label}
           aria-expanded={open}
         >
-          <span className="side-dock__toggle-icon">
-            <img src={icon} alt="" />
-          </span>
+          <span className="side-dock__toggle-icon">{icon && <img src={icon} alt="" />}</span>
         </button>
       ) : null}
       <div className="side-dock__panel">{children}</div>

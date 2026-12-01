@@ -151,6 +151,24 @@
     "equipLevel": "장비 Lv.{{level}}",
     "perfectline": "완성도",
     "refineLevel": "정련 레벨",
+    "equipLevelBulk": {
+      "openButton": "장비 레벨 일괄 변경",
+      "title": "장비 레벨 일괄 변경",
+      "tierLabel": "일괄 변경 대상",
+      "tierPlaceholder": "선택하세요",
+      "keep": "변경 안 함",
+      "reset": "변경 안 함으로 되돌리기",
+      "empty": "미장착",
+      "apply": "적용",
+      "confirmOverwrite": "이미 선택한 변경 후 장비가 덮어써집니다. 계속하시겠습니까?",
+      "tiers": {
+        "lv320": "Lv320",
+        "lv340": "Lv340",
+        "lv360": "Lv360",
+        "lv340raid": "Lv340 레이드",
+        "lv360raid": "Lv360 레이드"
+      }
+    },
     "refineBulk": {
       "openButton": "정련 Lv 일괄 변경",
       "title": "정련 Lv 일괄 변경",

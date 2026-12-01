@@ -151,6 +151,24 @@
     "equipLevel": "Equip Lv.{{level}}",
     "perfectline": "Perfection",
     "refineLevel": "Refine Lv",
+    "equipLevelBulk": {
+      "openButton": "Bulk Gear Level",
+      "title": "Bulk Gear Level",
+      "tierLabel": "Bulk change to",
+      "tierPlaceholder": "Select",
+      "keep": "No change",
+      "reset": "Reset to no change",
+      "empty": "Empty",
+      "apply": "Apply",
+      "confirmOverwrite": "The gear already selected will be overwritten. Continue?",
+      "tiers": {
+        "lv320": "Lv320",
+        "lv340": "Lv340",
+        "lv360": "Lv360",
+        "lv340raid": "Lv340 Raid",
+        "lv360raid": "Lv360 Raid"
+      }
+    },
     "refineBulk": {
       "openButton": "Bulk Refine Lv",
       "title": "Bulk Refine Lv",

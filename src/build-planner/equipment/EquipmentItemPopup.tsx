@@ -40,6 +40,8 @@ interface EquipmentItemPopupProps {
   mouseY: number;
   /** 'right'(既定): カーソルの右側に表示。'left': 右側に部位が寄っている場合に左側へ表示。 */
   align?: 'right' | 'left';
+  /** 基準座標とポップアップの間の余白(px)。既定はカーソル追従用の余白。 */
+  gap?: number;
   slot: EquipmentSlotId;
   item: EquipmentItem;
   equippedItems: EquippedItems;
@@ -79,6 +81,7 @@ function EquipmentItemPopup({
   mouseX,
   mouseY,
   align = 'right',
+  gap = CURSOR_GAP,
   slot,
   item,
   equippedItems,
@@ -95,7 +98,7 @@ function EquipmentItemPopup({
   showRareStatsDetail = true,
 }: EquipmentItemPopupProps) {
   const { t } = useTranslation();
-  const x = align === 'left' ? mouseX - CURSOR_GAP : mouseX + CURSOR_GAP;
+  const x = align === 'left' ? mouseX - gap : mouseX + gap;
 
   const refineTypeData = getRefineForSlot(slot, profession);
   const cumulativeEffects =

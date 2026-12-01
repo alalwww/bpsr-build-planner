@@ -195,6 +195,7 @@
 .equipment-panel__toolbar {
   display: flex;
   justify-content: flex-end;
+  gap: 8px;
   flex-shrink: 0;
 }
 
@@ -1445,4 +1446,142 @@
   min-width: 0;
   font-size: 13px;
   color: #c8c6d1;
+}
+
+/* ---- 装備レベル一括変更ダイアログ ---- */
+
+.draggable-dialog.equip-level-bulk-dialog {
+  width: min(640px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+/* 絞り込み(折りたたみ)。一括変更先の下に、左端を変更後のドロップダウンの列に揃えて置く。 */
+.equip-level-bulk-dialog__filters {
+  grid-column: 4;
+  min-width: 0;
+  margin-bottom: 6px;
+}
+
+/* 部位アイコン | 現在の装備 | → | 変更後 の4列。一括変更先は変更後の列の上に置く。 */
+.equip-level-bulk-dialog__grid {
+  display: grid;
+  grid-template-columns: 28px 220px auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.equip-level-bulk-dialog__tier-label {
+  grid-column: 1 / 4;
+  justify-self: end;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #c8c6d1;
+}
+
+.equip-level-bulk-dialog__tier {
+  grid-column: 4;
+  margin-bottom: 6px;
+}
+
+.equip-level-bulk-dialog__row {
+  display: contents;
+}
+
+.equip-level-bulk-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.refine-bulk-dialog__apply:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.equip-level-bulk-dialog__slot-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.equip-level-bulk-dialog__slot-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 現在の装備名: 編集できない入力欄のような枠。全部位で同じ幅にし、はみ出た分は省略表示。 */
+.equip-level-bulk-dialog__current {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 5px 8px;
+  background: #1a1a22;
+  border: 1px solid #33333d;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #8a8a99;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 変更後を「変更しない」に戻すボタン(→)。 */
+.equip-level-bulk-dialog__reset {
+  padding: 2px 6px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #8a8a99;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.equip-level-bulk-dialog__reset:hover:not(:disabled) {
+  border-color: #f4a13a;
+  color: #f4a13a;
+}
+
+.equip-level-bulk-dialog__reset:disabled {
+  color: #4a4a56;
+  cursor: default;
+}
+
+.equip-level-bulk-dialog__target {
+  min-width: 0;
+}
+
+.equip-level-bulk-dialog__target-list {
+  font-size: 13px;
+}
+
+/* 装備名の前に添える装備Lv。 */
+.equip-level-bulk-dialog__lv {
+  margin-right: 6px;
+  color: #9a9aab;
+  font-size: 12px;
+}
+
+/* Lvの区切り(選択不可)は小さめにし、区切り以降の選択肢を字下げして区別する
+   (区切りより前の「変更しない」は字下げしない)。 */
+.equip-level-bulk-dialog__target-list .select-dropdown__group,
+.dropdown-sheet .dropdown-sheet__list.equip-level-bulk-dialog__target-list .select-dropdown__group {
+  font-size: 0.82em;
+}
+
+.equip-level-bulk-dialog__target-list .select-dropdown__group ~ .select-dropdown__option {
+  padding-left: 22px;
+}
+
+.dropdown-sheet
+  .dropdown-sheet__list.equip-level-bulk-dialog__target-list
+  .select-dropdown__group
+  ~ .select-dropdown__option {
+  padding-left: 28px;
+}
+
+@media (max-width: 600px) {
+  .equip-level-bulk-dialog__grid {
+    grid-template-columns: 28px 140px auto minmax(0, 1fr);
+  }
 }
