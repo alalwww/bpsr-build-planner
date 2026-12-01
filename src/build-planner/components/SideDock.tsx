@@ -35,17 +35,19 @@ function SideDock({ inlineClassName, icon, actions, children }: SideDockProps) {
   const { t } = useTranslation();
   const docked = useIsShortHeight();
   const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
-  // 開いたままDockの外を操作したら閉じる。子の確認ダイアログ等はDOM上Dockの内側にあるため、
-  // そこでの操作では閉じない。
+  // 開いたまま中身(オーバーレイ)の外を操作したら閉じる。バーの背景(開閉ボタン以外)も外側として
+  // 扱う。子の確認ダイアログ等はDOM上オーバーレイの内側にあるため、そこでの操作では閉じない。
+  // 開閉ボタン自体はボタン側のクリックで閉じる。
   useEffect(() => {
     if (!docked || !open) return;
     const handlePointerDown = (e: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
-        setOpen(false);
-        swallowClickAfterOutsideClose();
-      }
+      const target = e.target as Node;
+      if (panelRef.current?.contains(target) || toggleRef.current?.contains(target)) return;
+      setOpen(false);
+      swallowClickAfterOutsideClose();
     };
     document.addEventListener('pointerdown', handlePointerDown);
     return () => document.removeEventListener('pointerdown', handlePointerDown);
@@ -80,20 +82,27 @@ function SideDock({ inlineClassName, icon, actions, children }: SideDockProps) {
   const label = t(open ? 'buildPlanner.sideDock.collapse' : 'buildPlanner.sideDock.expand');
 
   return (
-    <div className={className} ref={rootRef}>
+    <div className={className}>
       {docked ? (
-        <button
-          type="button"
-          className="side-dock__toggle"
-          onClick={() => setOpen((v) => !v)}
-          title={label}
-          aria-label={label}
-          aria-expanded={open}
-        >
-          <span className="side-dock__toggle-icon">{icon && <img src={icon} alt="" />}</span>
-        </button>
+        // バーは背景のみで、タップできるのはアイコンのボタンだけにする(バーの余白のタップで
+        // 意図せず開閉しないように)。見た目は actions 指定時のバーと揃える。
+        <div className="side-dock__actions">
+          <button
+            ref={toggleRef}
+            type="button"
+            className="side-dock__action"
+            onClick={() => setOpen((v) => !v)}
+            title={label}
+            aria-label={label}
+            aria-expanded={open}
+          >
+            <span className="side-dock__toggle-icon">{icon && <img src={icon} alt="" />}</span>
+          </button>
+        </div>
       ) : null}
-      <div className="side-dock__panel">{children}</div>
+      <div className="side-dock__panel" ref={panelRef}>
+        {children}
+      </div>
     </div>
   );
 }

@@ -1173,23 +1173,6 @@ div.draggable-dialog.draggable-dialog--fullscreen {
   z-index: 30;
 }
 
-/* バー全体を開閉ボタンにする(上端の記号だけでなく縦一列どこでもタップできる)。 */
-.side-dock__toggle {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  width: 100%;
-  height: 100%;
-  padding: 8px 0 0;
-  background: #1f1f28;
-  border: none;
-  border-left: 1px solid #2a2a33;
-  /* 親パネル(border-radius: 8px、border: 1px)の内側の角に合わせる */
-  border-radius: 0 7px 7px 0;
-  color: #a8a8b6;
-  cursor: pointer;
-}
-
 /* 枠の見た目は心相投影の詳細ペインの開閉ボタン(.phantom-right__collapse-toggle)に揃え、
    中にはDockの中身を表すアイコン(精錬・保存等)を表示する。 */
 .side-dock__toggle-icon {
@@ -1216,22 +1199,22 @@ div.draggable-dialog.draggable-dialog--fullscreen {
   transition: opacity 0.15s;
 }
 
-.side-dock__toggle:hover .side-dock__toggle-icon,
 .side-dock--open .side-dock__toggle-icon {
   border-color: #f4a13a;
 }
 
-.side-dock__toggle:hover .side-dock__toggle-icon img,
 .side-dock--open .side-dock__toggle-icon img {
   opacity: 1;
 }
 
-/* 操作ごとのアイコンボタンを並べるDock(actions指定時)。バーの見た目は開閉ボタンに揃える。 */
+/* Dockのバー。背景のみで、タップできるのは中のアイコンボタン(開閉ボタン、または
+   actions指定時の操作ごとのボタン)だけ。 */
 .side-dock__actions {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  box-sizing: border-box;
   height: 100%;
   padding: 8px 0 0;
   background: #1f1f28;

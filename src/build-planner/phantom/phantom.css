@@ -386,7 +386,7 @@
 }
 
 /* 縦幅が足りない画面でヘッダーの代わりに置く右端のバー(PhantomPanel.tsxのsideBar)。
-   装備・モジュールパネルのDock(components.cssの.side-dock__toggle)と同じ背景色・区切り線にし、
+   装備・モジュールパネルのDock(components.cssの.side-dock__actions)と同じ背景色・区切り線にし、
    PhantomDockのボタン群の下に右ペインの開閉ボタンを並べる。
    バー自体には z-index を付けない(右ペイン(オーバーレイ、z-index: 20)の中に表示される
    因子設定ダイアログ等より、バーが手前に描かれてしまうため)。右ペインより手前に描く必要が
