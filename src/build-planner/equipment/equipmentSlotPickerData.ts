@@ -121,6 +121,14 @@ export function resolveEnchantSelection(
   return { base, grade, data };
 }
 
+export const ENCHANT_GRADES: EnchantGrade[] = ['base', 'refined', 'perfect'];
+
+export const ENCHANT_GRADE_LABEL_KEYS: Record<EnchantGrade, string> = {
+  base: 'buildPlanner.enchantGradeBase',
+  refined: 'buildPlanner.enchantGradeRefined',
+  perfect: 'buildPlanner.enchantGradePerfect',
+};
+
 export interface EnchantGradeView {
   /** 要求したグレードのバリアントが存在しない場合は 'base' にフォールバックした結果を返す。 */
   grade: EnchantGrade;
@@ -241,6 +249,14 @@ export function getItemNameColor(item: EquipmentItem): string {
   if (isSeaBreezeSeries(item)) return SEA_BREEZE_NAME_COLOR; // 蒼海・暁光シリーズ
   return getQualityColor(item.quality);
 }
+
+// 装着効果のグレードの文字色: 通常=青系(蒼海シリーズの名前色)、精=紫系、極=黄系(装備の
+// レアリティ色 quality 3/4)。
+export const ENCHANT_GRADE_COLORS: Record<EnchantGrade, string> = {
+  base: SEA_BREEZE_NAME_COLOR,
+  refined: getQualityColor(3),
+  perfect: getQualityColor(4),
+};
 
 export const REFINE_LEVEL_MILESTONES = [5, 10, 15, 20, 25, 30] as const;
 export const EVOLUTION_STAT_IDS: EvolutionStatId[] = [

@@ -56,6 +56,9 @@ import {
   getSuitInfo,
   CANDIDATE_KIND_FILTERS,
   compareCandidates,
+  ENCHANT_GRADE_COLORS,
+  ENCHANT_GRADE_LABEL_KEYS,
+  ENCHANT_GRADES,
   filterCandidates,
   compareEnchantItems,
   REFINE_LEVEL_MILESTONES,
@@ -990,27 +993,6 @@ function EquipmentSlotPicker({
                 <h3 className="equip-details-section__heading">
                   {t('buildPlanner.equippedEffects')}
                 </h3>
-                {/* 装着効果の希望グレード: 装備中のみ表示し、候補一覧のホバー/選択に自動適用する。
-                    未装備時は選択しても意味がないため表示しない。 */}
-                {equippedItem && (
-                  <div className="equip-bt-selector">
-                    <SelectDropdown<EnchantGrade>
-                      className="equip-bt-selector__select"
-                      value={enchantGradePreference}
-                      options={[
-                        { value: 'base', label: t('buildPlanner.enchantGradeBase') },
-                        { value: 'refined', label: t('buildPlanner.enchantGradeRefined') },
-                        { value: 'perfect', label: t('buildPlanner.enchantGradePerfect') },
-                      ]}
-                      onChange={(grade) => {
-                        setEnchantGradePreference(grade);
-                        if (baseEnchantItem) {
-                          onSetEnchant(resolveEnchantGradeView(baseEnchantItem, grade).id);
-                        }
-                      }}
-                    />
-                  </div>
-                )}
               </div>
               {enchantsList.length > 0 ? (
                 <div className="equip-enchant-section">
@@ -1100,6 +1082,25 @@ function EquipmentSlotPicker({
                       </>
                     )}
                   </Dropdown>
+                  {/* 装着効果の希望グレード: 装備中のみ表示し、候補一覧のホバー/選択に自動適用する。
+                      未装備時は選択しても意味がないため表示しない。 */}
+                  {equippedItem && (
+                    <ToggleButtonGroup<EnchantGrade>
+                      className="equip-enchant-grade"
+                      options={ENCHANT_GRADES}
+                      value={enchantGradePreference}
+                      required
+                      getLabel={(grade) => t(ENCHANT_GRADE_LABEL_KEYS[grade])}
+                      getColor={(grade) => ENCHANT_GRADE_COLORS[grade]}
+                      onChange={(grade) => {
+                        if (!grade) return;
+                        setEnchantGradePreference(grade);
+                        if (baseEnchantItem) {
+                          onSetEnchant(resolveEnchantGradeView(baseEnchantItem, grade).id);
+                        }
+                      }}
+                    />
+                  )}
                   {/* 選択中エンチャントの効果・コスト */}
                   {selectedEnchantData && (
                     <div className="equip-enchant-details">

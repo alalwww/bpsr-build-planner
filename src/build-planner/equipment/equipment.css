@@ -1585,3 +1585,13 @@
     grid-template-columns: 28px 140px auto minmax(0, 1fr);
   }
 }
+
+/* 装着効果のグレード(通常/精/極)のトグル。右寄せで、3つのボタンを同じ幅に揃える。 */
+.equip-enchant-grade {
+  justify-content: flex-end;
+}
+
+.equip-enchant-grade .toggle-chip {
+  min-width: 44px;
+  text-align: center;
+}

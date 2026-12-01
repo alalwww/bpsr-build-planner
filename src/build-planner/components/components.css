@@ -736,6 +736,14 @@ div.draggable-dialog.draggable-dialog--fullscreen {
   font-weight: normal;
 }
 
+/* 未選択に戻せないグループ(required)では、選択中のホバーで「解除できそう」な見た目にしない。 */
+.toggle-btn-group--required .toggle-chip--selected:hover {
+  background: #3a2f1a;
+  border-color: #f4a13a;
+  font-weight: 600;
+  cursor: default;
+}
+
 .toggle-chip:focus-visible {
   outline: 1px solid #f4a13a;
   outline-offset: 1px;
