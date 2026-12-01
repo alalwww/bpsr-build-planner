@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useLayoutEffect, useRef } from 'react';
+import { swallowClickAfterOutsideClose } from './swallowClickAfterOutsideClose';
 
 interface FloatingTooltipProps {
   x: number;
@@ -67,6 +68,7 @@ function FloatingTooltip({
     const handler = (e: MouseEvent) => {
       if (ref.current?.contains(e.target as Node)) return;
       onRequestClose();
+      swallowClickAfterOutsideClose();
     };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);

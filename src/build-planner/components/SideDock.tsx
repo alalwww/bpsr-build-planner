@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useIsShortHeight } from './useMediaQuery';
+import { swallowClickAfterOutsideClose } from './swallowClickAfterOutsideClose';
 
 export interface SideDockAction {
   /** Dockに表示するアイコン。 */
@@ -41,7 +42,10 @@ function SideDock({ inlineClassName, icon, actions, children }: SideDockProps) {
   useEffect(() => {
     if (!docked || !open) return;
     const handlePointerDown = (e: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
+        setOpen(false);
+        swallowClickAfterOutsideClose();
+      }
     };
     document.addEventListener('pointerdown', handlePointerDown);
     return () => document.removeEventListener('pointerdown', handlePointerDown);

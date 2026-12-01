@@ -11,6 +11,7 @@ import { useDelayedUnmount } from './useDelayedUnmount';
 import { useIsMobile } from './useMediaQuery';
 import { computeDropdownPlacement } from './useDropdownPlacement';
 import { useDropdownKeyboardNav } from './useDropdownKeyboardNav';
+import { swallowClickAfterOutsideClose } from './swallowClickAfterOutsideClose';
 
 const CLOSE_ANIM_MS = 150;
 
@@ -89,6 +90,7 @@ function Dropdown({
   } | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
   const shouldRender = useDelayedUnmount(isOpen, CLOSE_ANIM_MS);
   // スマホ相当の画面(狭い画面・横向きで高さが低い画面)では、トリガー直下に開く小さなパネルの
   // 代わりに、画面下から出る大きめのシート(ボトムシート)で選択肢を表示する(タップしやすく、
@@ -141,12 +143,15 @@ function Dropdown({
   useEffect(() => {
     if (!isOpen) return;
     // マウス・タッチ・ペンのいずれでも外側の操作で閉じられるよう pointerdown で判定する。
+    // ボトムシート表示中の背景は除く(背景のタップは click で閉じる。下記参照)。
     const handler = (e: PointerEvent) => {
       if (
         !triggerRef.current?.contains(e.target as Node) &&
-        !panelRef.current?.contains(e.target as Node)
+        !panelRef.current?.contains(e.target as Node) &&
+        !sheetRef.current?.contains(e.target as Node)
       ) {
         close();
+        swallowClickAfterOutsideClose();
       }
     };
     document.addEventListener('pointerdown', handler);
@@ -212,8 +217,14 @@ function Dropdown({
       {shouldRender &&
         sheet &&
         createPortal(
-          <div className={`dropdown-sheet${isOpen ? '' : ' dropdown-sheet--closing'}`}>
-            <div className="dropdown-sheet__backdrop" />
+          <div
+            ref={sheetRef}
+            className={`dropdown-sheet${isOpen ? '' : ' dropdown-sheet--closing'}`}
+          >
+            {/* 背景のタップで閉じる。pointerdown で閉じると、閉じ始めたシート(閉じる間は
+                pointer-events: none)を突き抜けて、指を離した位置の背後のUIに click が届いて
+                しまうため、背景自身の click(=タップの完了)で閉じてタップを背景で受け止める。 */}
+            <div className="dropdown-sheet__backdrop" onClick={close} />
             <div
               ref={panelRef}
               className="dropdown-sheet__panel"

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Chevron from './Chevron';
 import { useDelayedUnmount } from './useDelayedUnmount';
+import { swallowClickAfterOutsideClose } from './swallowClickAfterOutsideClose';
 
 const CLOSE_ANIM_MS = 150;
 
@@ -101,6 +102,7 @@ function Stepper({
         !panelRef.current?.contains(e.target as Node)
       ) {
         setIsOpen(false);
+        swallowClickAfterOutsideClose();
       }
     };
     document.addEventListener('mousedown', handler);

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import factorIconUrl from '../../assets/ui/com_icon_tab_343.png';
+import { swallowClickAfterOutsideClose } from '../components/swallowClickAfterOutsideClose';
 
 interface PhantomDockProps {
   level: number;
@@ -53,6 +54,7 @@ function PhantomDock({
       if (rootRef.current?.contains(target)) return;
       if (target.closest?.(PORTALED_POPUP_SELECTOR)) return;
       setPopover(null);
+      swallowClickAfterOutsideClose();
     };
     document.addEventListener('pointerdown', handlePointerDown);
     return () => document.removeEventListener('pointerdown', handlePointerDown);
