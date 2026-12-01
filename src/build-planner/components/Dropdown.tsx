@@ -156,14 +156,20 @@ function Dropdown({
 
   // 開いている間、外側UIのスクロール/リサイズでトリガーの位置が変わったらパネルを追従させる。
   // scrollイベントはバブリングしないため、任意の祖先スクロールコンテナを検知できるよう
-  // キャプチャフェーズで監視する。
+  // キャプチャフェーズで監視する。スマホのピンチ拡大中の移動やソフトウェアキーボードの表示では
+  // window の scroll/resize が来ないことがあるため、visualViewport も監視する。
   useEffect(() => {
     if (!isOpen || sheet) return;
+    const viewport = window.visualViewport;
     window.addEventListener('scroll', updatePos, true);
     window.addEventListener('resize', updatePos);
+    viewport?.addEventListener('scroll', updatePos);
+    viewport?.addEventListener('resize', updatePos);
     return () => {
       window.removeEventListener('scroll', updatePos, true);
       window.removeEventListener('resize', updatePos);
+      viewport?.removeEventListener('scroll', updatePos);
+      viewport?.removeEventListener('resize', updatePos);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, sheet]);
