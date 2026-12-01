@@ -269,18 +269,23 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
 
   // ヘッダーの各操作部品。縦幅が足りない画面で右ペインを折りたたんでいる間は、右端のバー
   // (PhantomDock)からも同じ部品を開いて操作できるようにするため、個別に組み立てておく。
-  // 祈願レベルの入力欄と、右端の上限解放スケジュールの「?」ボタン(日本語表示のときのみ)。
+  // 祈願レベルの入力欄と、上限解放スケジュールの「?」ボタン(日本語表示のときのみ)。
+  // ヘッダーでは入力欄の右端、右端のバーのポップオーバーではラベルの右に置く。
+  const levelInput = (
+    <Stepper
+      className="stepper-inline"
+      layout="inline"
+      value={phantomLevel}
+      min={1}
+      max={100}
+      onChange={onPhantomLevelChange}
+    />
+  );
+  const levelHelp = <PhantomLevelScheduleHelp />;
   const levelStepper = (
     <>
-      <Stepper
-        className="stepper-inline"
-        layout="inline"
-        value={phantomLevel}
-        min={1}
-        max={100}
-        onChange={onPhantomLevelChange}
-      />
-      <PhantomLevelScheduleHelp />
+      {levelInput}
+      {levelHelp}
     </>
   );
   const templateDropdown = (
@@ -489,7 +494,8 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
               level={phantomLevel}
               templateIcon={currentTemplateIcon}
               enabled={phantomEnabled}
-              levelControl={levelStepper}
+              levelControl={levelInput}
+              levelLabelExtra={levelHelp}
               templateControl={templateDropdown}
               enabledControl={enabledSwitch}
               onOpenEffectSummary={

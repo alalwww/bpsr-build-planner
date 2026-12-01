@@ -9,6 +9,8 @@ interface PhantomDockProps {
   enabled: boolean;
   /** 祈願レベルの入力部品(ヘッダーと同じもの)。 */
   levelControl: ReactNode;
+  /** 祈願レベルのポップオーバーで、ラベルの右に添える部品(上限解放スケジュールのボタン等)。 */
+  levelLabelExtra?: ReactNode;
   /** 心相投影の選択ドロップダウン(ヘッダーと同じもの)。 */
   templateControl: ReactNode;
   /** 有効/無効の切り替えスイッチ(ヘッダーと同じもの)。 */
@@ -34,6 +36,7 @@ function PhantomDock({
   templateIcon,
   enabled,
   levelControl,
+  levelLabelExtra,
   templateControl,
   enabledControl,
   onOpenEffectSummary,
@@ -80,7 +83,10 @@ function PhantomDock({
         </button>
         {popover === 'level' && (
           <div className="phantom-dock__popover">
-            <span className="phantom-dock__popover-label">{levelLabel}</span>
+            <span className="phantom-dock__popover-label-row">
+              <span className="phantom-dock__popover-label">{levelLabel}</span>
+              {levelLabelExtra}
+            </span>
             {levelControl}
           </div>
         )}
