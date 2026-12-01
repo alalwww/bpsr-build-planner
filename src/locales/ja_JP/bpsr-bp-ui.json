@@ -436,6 +436,13 @@
       "collapsePane": "詳細ペインを折りたたむ",
       "expandPane": "詳細ペインを展開",
       "level": "祈願レベル",
+      "levelSchedule": {
+        "button": "祈願レベルの上限解放スケジュール",
+        "title": "祈願レベルの上限解放スケジュール",
+        "seasonStart": "シーズン開始時",
+        "current": "現在",
+        "note": "日時は日本時間です。"
+      },
       "template": "心相投影",
       "templatePlaceholder": "未選択",
       "templateSelectPrompt": "心相投影を選択してください",

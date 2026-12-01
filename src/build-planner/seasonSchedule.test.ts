@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { getDefaultPhantomLevel, getGsScheduleTier } from './seasonSchedule';
+import {
+  getDefaultPhantomLevel,
+  getGsScheduleTier,
+  getPhantomLevelCapSchedule,
+} from './seasonSchedule';
 
 const jst = (s: string) => new Date(`${s}+09:00`);
 
@@ -24,5 +28,16 @@ describe('getDefaultPhantomLevel', () => {
     expect(getDefaultPhantomLevel(jst('2027-02-01T04:59:59'))).toBe(90);
     expect(getDefaultPhantomLevel(jst('2027-02-01T05:00:00'))).toBe(100);
     expect(getDefaultPhantomLevel(jst('2030-01-01T00:00:00'))).toBe(100);
+  });
+});
+
+describe('getPhantomLevelCapSchedule', () => {
+  it('lists the season start cap followed by each release (same steps as the default level)', () => {
+    const schedule = getPhantomLevelCapSchedule();
+    expect(schedule.map((s) => s.level)).toEqual([50, 65, 80, 90, 100]);
+    expect(schedule[0].since).toBeNull();
+    for (const step of schedule.slice(1)) {
+      expect(getDefaultPhantomLevel(new Date(step.since!))).toBe(step.level);
+    }
   });
 });

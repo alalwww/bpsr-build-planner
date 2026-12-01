@@ -21,9 +21,9 @@ interface PhantomDockProps {
 
 type PopoverKind = 'level' | 'template';
 
-// 本体側(body直下)へportalされるドロップダウン・ボトムシートの中の操作は、DOM上はDockの外に
+// 本体側(body直下)へportalされるドロップダウン・ボトムシート・ツールチップの中の操作は、DOM上はDockの外に
 // なるが、Dock内の部品の操作の続きなので「外側の操作」とはみなさない。
-const PORTALED_POPUP_SELECTOR = '.dropdown-panel-anim, .dropdown-sheet';
+const PORTALED_POPUP_SELECTOR = '.dropdown-panel-anim, .dropdown-sheet, .floating-tooltip';
 
 // 縦幅が足りない画面で心相投影パネルの右端に置くバーの、右ペインの開閉ボタンの上に並べる
 // ボタン群(ヘッダーの代わり)。祈願レベル・心相投影(+有効/無効)はタップでバーの左側にポップオーバーを

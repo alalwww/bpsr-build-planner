@@ -33,6 +33,79 @@
   gap: 8px;
 }
 
+/* 祈願レベルの右端の上限解放スケジュールの「?」ボタン(日本語表示のときのみ) */
+.phantom-level-help {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+.phantom-level-help img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.phantom-level-help:hover,
+.phantom-level-help--pinned {
+  opacity: 1;
+}
+
+.phantom-level-schedule {
+  font-size: 13px;
+}
+
+.phantom-level-schedule__title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.phantom-level-schedule__table {
+  border-collapse: collapse;
+}
+
+.phantom-level-schedule__table td {
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+.phantom-level-schedule__table td:first-child {
+  padding-left: 0;
+}
+
+.phantom-level-schedule__level {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.phantom-level-schedule__row--past {
+  color: #6a6a7a;
+}
+
+.phantom-level-schedule__row--current {
+  color: #f4a13a;
+}
+
+.phantom-level-schedule__badge {
+  font-size: 11px;
+}
+
+.phantom-level-schedule__note {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #8a8a9a;
+}
+
 .phantom-header-label {
   font-size: 13px;
   color: #9090a8;

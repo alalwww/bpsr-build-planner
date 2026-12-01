@@ -28,6 +28,17 @@ const PHANTOM_LEVEL_SCHEDULE: { since: number; level: number }[] = [
 /** スケジュールの最初の日時より前の既定値。 */
 const PHANTOM_LEVEL_INITIAL = 50;
 
+/** 祈願Lvの上限解放スケジュールの1段階。since が null はシーズン開始時点。 */
+export interface PhantomLevelCapStep {
+  since: number | null;
+  level: number;
+}
+
+// 祈願Lvの上限解放スケジュール(祈願パネルの「?」ツールチップ用)。既定値の段階と同じ定数を使う。
+export function getPhantomLevelCapSchedule(): PhantomLevelCapStep[] {
+  return [{ since: null, level: PHANTOM_LEVEL_INITIAL }, ...PHANTOM_LEVEL_SCHEDULE];
+}
+
 export function getDefaultPhantomLevel(now: Date = new Date()): number {
   const t = now.getTime();
   let level = PHANTOM_LEVEL_INITIAL;

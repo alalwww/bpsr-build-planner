@@ -27,6 +27,7 @@ import { useDragScroll } from '../components/useDragScroll';
 import { MOBILE_QUERY, SHORT_HEIGHT_QUERY, useIsShortHeight } from '../components/useMediaQuery';
 import CustomDropdown, { type DropdownOption } from './CustomDropdown';
 import PhantomEffectSummaryDialog from './PhantomEffectSummaryDialog';
+import PhantomLevelScheduleHelp from './PhantomLevelScheduleHelp';
 import PhantomDock from './PhantomDock';
 import PhantomNodeConfig from './PhantomNodeConfig';
 import PhantomNodeEffect from './PhantomNodeEffect';
@@ -268,15 +269,19 @@ export default function PhantomPanel({ professionKey }: PhantomPanelProps) {
 
   // ヘッダーの各操作部品。縦幅が足りない画面で右ペインを折りたたんでいる間は、右端のバー
   // (PhantomDock)からも同じ部品を開いて操作できるようにするため、個別に組み立てておく。
+  // 祈願レベルの入力欄と、右端の上限解放スケジュールの「?」ボタン(日本語表示のときのみ)。
   const levelStepper = (
-    <Stepper
-      className="stepper-inline"
-      layout="inline"
-      value={phantomLevel}
-      min={1}
-      max={100}
-      onChange={onPhantomLevelChange}
-    />
+    <>
+      <Stepper
+        className="stepper-inline"
+        layout="inline"
+        value={phantomLevel}
+        min={1}
+        max={100}
+        onChange={onPhantomLevelChange}
+      />
+      <PhantomLevelScheduleHelp />
+    </>
   );
   const templateDropdown = (
     <CustomDropdown
