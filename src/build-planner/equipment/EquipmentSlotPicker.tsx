@@ -209,8 +209,11 @@ function EquipmentSlotPicker({
   };
 
   // 候補一覧の項目ホバー時に、同名で能力値が異なる装備を判別できるよう詳細ポップアップを表示する。
+  // カーソルには追従させず、候補一覧(パネル)の右隣・上端揃えの固定位置に出す。
   const showCandidateTooltip = (item: EquipmentItem, e: React.MouseEvent<HTMLElement>) => {
-    setCandidateTooltip({ item, x: e.clientX, y: e.clientY });
+    const anchor = e.currentTarget.closest('.equipment-dialog__select-list') ?? e.currentTarget;
+    const rect = anchor.getBoundingClientRect();
+    setCandidateTooltip({ item, x: rect.right, y: rect.top });
   };
   const hideCandidateTooltip = () => setCandidateTooltip(null);
 
@@ -508,6 +511,7 @@ function EquipmentSlotPicker({
         <EquipmentItemPopup
           mouseX={candidateTooltip.x}
           mouseY={candidateTooltip.y}
+          gap={6}
           slot={slot}
           item={candidateTooltip.item}
           equippedItems={equippedItems}
@@ -634,7 +638,7 @@ function EquipmentSlotPicker({
                             hideCandidateTooltip();
                             close();
                           }}
-                          onMouseMove={(e) => showCandidateTooltip(candidate, e)}
+                          onMouseEnter={(e) => showCandidateTooltip(candidate, e)}
                           onMouseLeave={hideCandidateTooltip}
                         >
                           {`${candidate.equipGs} ${name}`}
