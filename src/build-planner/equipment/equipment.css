@@ -970,29 +970,6 @@
   margin: 0 0 2px 0;
 }
 
-.equip-bt-selector {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.equip-bt-selector__label {
-  font-size: 11px;
-  color: #8a8a96;
-  white-space: nowrap;
-}
-
-.equip-bt-selector__select {
-  background: #1e1e28;
-  color: #e8e6e1;
-  border: 1px solid #3a3a4a;
-  border-radius: 4px;
-  font-size: 11px;
-  padding: 2px 4px;
-  cursor: pointer;
-}
-
 .equip-details-section__placeholder {
   font-size: 12px;
   margin: 0;

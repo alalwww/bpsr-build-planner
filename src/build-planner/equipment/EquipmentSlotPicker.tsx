@@ -10,7 +10,6 @@ import { useAnchorTooltip } from '../components/useAnchorTooltip';
 import { useSessionState } from '../components/useSessionState';
 import DraggableDialog from '../components/DraggableDialog';
 import Dropdown from '../components/Dropdown';
-import SelectDropdown from '../components/SelectDropdown';
 import FloatingTooltip from '../components/FloatingTooltip';
 import { useArrowKeySelect } from '../components/useArrowKeySelect';
 import StatRow from '../components/StatRow';
@@ -358,12 +357,12 @@ function EquipmentSlotPicker({
         (slotIdx === 2 || !evolutionStats.some((s, i) => i !== slotIdx && i !== 2 && s === statId)),
     );
 
-  // BT グループ: 同 btGroupId のバリアントを equipGs 降順で並べる。
+  // BT グループ: 同 btGroupId のバリアントを突破段階の昇順(突破なし → 突破1 → …)で並べる。
   const btGroup =
     equippedItem?.btGroupId != null
       ? candidates
           .filter((c) => c.btGroupId === equippedItem.btGroupId)
-          .sort((a, b) => (b.btTime ?? 0) - (a.btTime ?? 0))
+          .sort((a, b) => (a.btTime ?? 0) - (b.btTime ?? 0))
       : null;
   const showBtSelector = btGroup !== null && btGroup.length > 1;
 
@@ -708,8 +707,28 @@ function EquipmentSlotPicker({
             </section>
           </div>
 
-          {/* 中列: 基礎ステータス / 進化ステータス / 装着効果(エンチャント) */}
+          {/* 中列: 突破 / 基礎ステータス / 進化ステータス / 装着効果(エンチャント) */}
           <div className="equipment-dialog__col-center">
+            {/* 突破: 突破段階のある装備(蒼海・暁光武器、レイド防具)のみ、装備Lvのトグルで切り替える。 */}
+            {showBtSelector && (
+              <section className="equip-details-section">
+                <h3 className="equip-details-section__heading">{t('buildPlanner.breakthrough')}</h3>
+                <ToggleButtonGroup
+                  className="equip-bt-toggle"
+                  options={btGroup!.map((item) => String(item.id))}
+                  value={equippedId !== undefined ? String(equippedId) : null}
+                  required
+                  getLabel={(id) =>
+                    `Lv.${btGroup!.find((item) => String(item.id) === id)?.equipGs ?? ''}`
+                  }
+                  onChange={(id) => {
+                    const selected = candidates.find((c) => String(c.id) === id);
+                    if (selected) onSelect(selected);
+                  }}
+                />
+              </section>
+            )}
+
             {/* 基礎ステータス */}
             <section className="equip-details-section">
               <h3 className="equip-details-section__heading">{t('buildPlanner.baseStats')}</h3>
@@ -743,31 +762,7 @@ function EquipmentSlotPicker({
 
             {/* 進化ステータス */}
             <section className="equip-details-section">
-              {/* 見出し行: 「進化ステータス」 + 突破Lv切り替えプルダウン */}
-              <div className="equip-details-section__heading-row">
-                <h3 className="equip-details-section__heading">
-                  {t('buildPlanner.evolutionStats')}
-                </h3>
-                {showBtSelector && (
-                  <div className="equip-bt-selector">
-                    <span className="equip-bt-selector__label">
-                      {t('buildPlanner.breakthrough')}
-                    </span>
-                    <SelectDropdown
-                      className="equip-bt-selector__select"
-                      value={equippedId}
-                      options={btGroup!.map((item) => ({
-                        value: item.id,
-                        label: `Lv.${item.equipGs}`,
-                      }))}
-                      onChange={(id) => {
-                        const selected = candidates.find((c) => c.id === id);
-                        if (selected) onSelect(selected);
-                      }}
-                    />
-                  </div>
-                )}
-              </div>
+              <h3 className="equip-details-section__heading">{t('buildPlanner.evolutionStats')}</h3>
 
               {!equippedItem ? (
                 // 未装備: 選択しても意味がないためドロップダウンは表示しない。
