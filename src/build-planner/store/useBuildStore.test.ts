@@ -16,7 +16,7 @@ beforeEach(() => {
 });
 
 describe('equipmentSlice', () => {
-  it('equip: 装備時にperfectlineを最大値にリセットし、伝説刻印を消去する', () => {
+  it('equip: 装備時にperfectlineを最大値にリセットし、変更後の装備に無い伝説刻印を消去する', () => {
     const weapon = getItemsBySlot('weapon')[0];
     useBuildStore.getState().setLegendaryAffix('weapon', { attrId: 1, value: 100 });
 
@@ -25,6 +25,20 @@ describe('equipmentSlice', () => {
     const state = useBuildStore.getState();
     expect(state.equipped.weapon).toEqual(weapon);
     expect(state.legendaryAffixState.weapon).toBeUndefined();
+  });
+
+  it('equip: 変更後の装備にも同じレアステータスがあれば選択を持ち越す', () => {
+    const find = (id: number) => getItemsBySlot('weapon').find((i) => i.id === id)!;
+    // [極]断雷(Lv340) → [極]絶雷(Lv360)。どちらもレアステータス 11334 を持つ。
+    useBuildStore.getState().equip('weapon', find(2001813));
+    useBuildStore.getState().setLegendaryAffix('weapon', { attrId: 11334, value: 350 });
+
+    useBuildStore.getState().equip('weapon', find(2001913));
+
+    expect(useBuildStore.getState().legendaryAffixState.weapon).toEqual({
+      attrId: 11334,
+      value: 350,
+    });
   });
 
   it('unequip: 装備・進化ステータス・伝説刻印・エンチャントをまとめて削除する', () => {

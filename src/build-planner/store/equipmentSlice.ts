@@ -4,8 +4,14 @@ import {
   EQUIPMENT_BOTTOM_SLOTS,
   EQUIPMENT_TOP_SLOTS,
   getMaxPerfectline,
+  getTalentSchoolId,
   isFixedStatItem,
 } from '../equipment/equipmentData';
+import {
+  carryOverLegendaryAffix,
+  carryOverLegendaryAffixGroups,
+} from '../equipment/legendaryAffixCarryOver';
+import { PROFESSIONS } from '../profession';
 import { STATIC_AUTOSAVE_DEFAULTS } from '../plan/planDefaults';
 import type {
   EquipmentItem,
@@ -104,16 +110,35 @@ export const createEquipmentSlice: StateCreator<BuildStore, [], [], EquipmentSli
 
     equip: (slot, equipmentItem) =>
       set((state) => {
+        // レアステータスは、変更後の装備にも同じ効果の候補があれば選択を持ち越し、
+        // 無ければ未選択に戻す(legendaryAffixCarryOver)。
+        const previousItem = state.equipped[slot];
+        const talentSchoolId = getTalentSchoolId(
+          PROFESSIONS[state.professionKey],
+          state.professionTypeKey,
+        );
+        const carriedAffix = carryOverLegendaryAffix(
+          previousItem,
+          equipmentItem,
+          state.legendaryAffixState[slot],
+        );
+        const carriedAffixGroup = carryOverLegendaryAffixGroups(
+          previousItem,
+          equipmentItem,
+          state.legendaryAffixGroupState[slot],
+          talentSchoolId,
+        );
         const nextLegendaryAffixState = { ...state.legendaryAffixState };
-        delete nextLegendaryAffixState[slot];
+        if (carriedAffix) nextLegendaryAffixState[slot] = carriedAffix;
+        else delete nextLegendaryAffixState[slot];
         const nextLegendaryAffixGroupState = { ...state.legendaryAffixGroupState };
-        delete nextLegendaryAffixGroupState[slot];
+        if (carriedAffixGroup) nextLegendaryAffixGroupState[slot] = carriedAffixGroup;
+        else delete nextLegendaryAffixGroupState[slot];
 
         // 完成度は、変更前後どちらの装備も完成度という概念を持つ(isFixedStatでない)場合のみ
         // 引き継ぐ(新しい上限でクランプ)。どちらかが完成度を持たない場合(装備なし/固定
         // ステータス装備からの切り替え)は、新しい装備の上限をそのまま初期値にする。
         const newMax = getMaxPerfectline(equipmentItem);
-        const previousItem = state.equipped[slot];
         const carriesOverPerfectline =
           !isFixedStatItem(equipmentItem) &&
           previousItem !== undefined &&
