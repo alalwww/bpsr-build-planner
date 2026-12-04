@@ -1603,6 +1603,25 @@ describe('calculateRawStats', () => {
       expect(result.rawStats.critDamageBonus).toBe(BASE_STATS.critDamageBonus + 728);
     });
 
+    // イマジン「ガトグリフ」(id 3971)のbufPassiveEffects: [[3200038, [600,800],[780,1040],...,[1500,2000]]]。
+    // 「現在の型の筋力/知力/敏捷+{p1}、回復量+{p2}」(2026-12-04不具合報告: BuffId参照のため
+    // 未対応で無視されていた)。rank5 → [1500,2000]。stormBlade.mainStat === 'agility'。
+    it('routes ガトグリフ (buffId 3200038) to main stat % and healingPower', () => {
+      const input: CalculateRawStatsInput = {
+        ...baseInput(),
+        battleImagines: [3971, null],
+        imagineRanks: [5, 5],
+      };
+
+      const result = calculateRawStats(input);
+
+      // BASE_STATS.agility(15) * 1.15 = 17.25 → 整数切り捨てで17。他のメインステータスは対象外。
+      expect(result.rawStats.agility).toBe(17);
+      expect(result.rawStats.strength).toBe(BASE_STATS.strength);
+      expect(result.rawStats.intellect).toBe(BASE_STATS.intellect);
+      expect(result.rawStats.healingPower).toBe(BASE_STATS.healingPower + 2000);
+    });
+
     // 2026-08-12不具合報告: 会心ダメージ以外の"raw/100=%"系パッシブ(バリア強度/ブレイク効率/
     // 属性ボーナス/回復力/被回復量増加)がIMAGINE_PCT_BASE・IMAGINE_FLAT_STATのいずれにも
     // マッチせず、rawStatsへ全く反映されていなかった(ツールチップ上の表示だけは正しかったため

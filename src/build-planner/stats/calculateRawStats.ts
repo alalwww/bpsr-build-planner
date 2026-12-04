@@ -46,6 +46,7 @@ import {
   FACTOR_SINGLE_STAT_PCT_BONUS,
   FINAL_PCT_STAT_IDS,
   IMAGINE_BUF_FLAT_STAT,
+  IMAGINE_BUF_MAIN_STAT_PCT,
   IMAGINE_BUF_PCT_PER_RATING,
   IMAGINE_BUF_SPEED,
   IMAGINE_FLAT_STAT,
@@ -748,6 +749,15 @@ export function calculateRawStats(input: CalculateRawStatsInput): CalculateRawSt
       if (bufFlat != null) {
         const value = rankParams[bufFlat.paramIndex];
         if (value != null) addStat(bufFlat.stat, value);
+        continue;
+      }
+      const bufMainPct = IMAGINE_BUF_MAIN_STAT_PCT[buffId];
+      if (bufMainPct != null) {
+        const mainPct = rankParams[bufMainPct.mainStatParamIndex];
+        if (mainPct != null) addPctBonus(profession.mainStat, mainPct);
+        const healing =
+          bufMainPct.healingParamIndex != null ? rankParams[bufMainPct.healingParamIndex] : null;
+        if (healing != null) addStat('healingPower', healing);
         continue;
       }
       const bufSpeed = IMAGINE_BUF_SPEED[buffId];

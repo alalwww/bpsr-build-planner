@@ -670,6 +670,17 @@ export const IMAGINE_BUF_FLAT_STAT: Partial<Record<number, { stat: StatId; param
     3210180: { stat: 'critDamageBonus', paramIndex: 0 },
   };
 
+// バトルイマジン パッシブ(BuffId参照)のうち、「現在の型の筋力/知力/敏捷+{p}」=メインステータス
+// (profession.mainStat)への無条件の%乗算ボーナス(IMAGINE_PCT_BASEと同じaddPctBonus経路・単位
+// 1/10000)。healingParamIndexがあれば、そのパラメータを回復力(healingPower、"raw/100=%")へ加算する。
+// 3200038(ガトグリフ, id 3971): 「現在の型の筋力/知力/敏捷+{p1}、回復量+{p2}」(2026-12-04不具合報告で
+// 対応漏れが発覚)。
+export const IMAGINE_BUF_MAIN_STAT_PCT: Partial<
+  Record<number, { mainStatParamIndex: number; healingParamIndex?: number }>
+> = {
+  3200038: { mainStatParamIndex: 0, healingParamIndex: 1 },
+};
+
 // バトルイマジン パッシブ(BuffId参照)のうち、攻撃速度/詠唱速度への無条件の直接加算。
 // 攻撃速度/詠唱速度%はDerivedStats側の値(StatIdに存在しない)のため、IMAGINE_BUF_FLAT_STATでは
 // 表現できず、atkSpeedFinalPctAddend/castSpeedFinalPctAddendへ個別に集計する(単位はモジュール
