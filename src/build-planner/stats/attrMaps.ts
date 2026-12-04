@@ -672,15 +672,24 @@ export const IMAGINE_BUF_FLAT_STAT: Partial<Record<number, { stat: StatId; param
     3210180: { stat: 'critDamageBonus', paramIndex: 0 },
   };
 
-// バトルイマジン パッシブ(BuffId参照)のうち、「現在の型の筋力/知力/敏捷+{p}」=メインステータス
-// (profession.mainStat)への無条件の%乗算ボーナス(IMAGINE_PCT_BASEと同じaddPctBonus経路・単位
-// 1/10000)。healingParamIndexがあれば、そのパラメータを回復力(healingPower、"raw/100=%")へ加算する。
+// バトルイマジン パッシブ(BuffId参照)のうち、筋力/知力/敏捷への無条件の%乗算ボーナス
+// (IMAGINE_PCT_BASEと同じaddPctBonus経路・単位1/10000)。scope='current'は「現在の型の
+// 筋力/知力/敏捷」=メインステータス(profession.mainStat)のみ、scope='all'は筋力・知力・敏捷の
+// 3ステータスすべてに加算する。healingParamIndexがあれば、そのパラメータを回復力(healingPower、
+// "raw/100=%")へ加算する。
 // 3200038(ガトグリフ, id 3971): 「現在の型の筋力/知力/敏捷+{p1}、回復量+{p2}」(2026-12-04不具合報告で
 // 対応漏れが発覚)。
+// 3210130(天才甘藍大王, id 3955): 「筋力/知力/敏捷+{p1}」+戦闘中10秒ごとのランダム効果。常時効果の
+// p1のみを扱う(ランダム効果は戦闘中のみのため対象外)。実測で3ステータスすべてに掛かることを確認
+// (2026-12-04)。
 export const IMAGINE_BUF_MAIN_STAT_PCT: Partial<
-  Record<number, { mainStatParamIndex: number; healingParamIndex?: number }>
+  Record<
+    number,
+    { scope: 'current' | 'all'; mainStatParamIndex: number; healingParamIndex?: number }
+  >
 > = {
-  3200038: { mainStatParamIndex: 0, healingParamIndex: 1 },
+  3200038: { scope: 'current', mainStatParamIndex: 0, healingParamIndex: 1 },
+  3210130: { scope: 'all', mainStatParamIndex: 0 },
 };
 
 // バトルイマジン パッシブ(BuffId参照)のうち、攻撃速度/詠唱速度への無条件の直接加算。

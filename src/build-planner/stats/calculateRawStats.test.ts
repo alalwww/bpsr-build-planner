@@ -1686,6 +1686,24 @@ describe('calculateRawStats', () => {
       expect(result.rawStats.healingPower).toBe(BASE_STATS.healingPower + 2000);
     });
 
+    // イマジン「天才甘藍大王」(id 3955)のbufPassiveEffects: [[3210130, [300,...],...,[750,750,560,...]]]。
+    // 常時効果「筋力/知力/敏捷+{p1}」はメインステータスだけでなく3ステータスすべてに掛かる
+    // (2026-12-04実測)。rank5 → p1=750(+7.5%)。戦闘中のランダム効果は対象外。
+    it('routes 天才甘藍大王 (buffId 3210130) to all three main stats %', () => {
+      const input: CalculateRawStatsInput = {
+        ...baseInput(),
+        battleImagines: [3955, null],
+        imagineRanks: [5, 5],
+      };
+
+      const result = calculateRawStats(input);
+
+      expect(result.rawStats.strength).toBe(Math.trunc(BASE_STATS.strength * 1.075));
+      expect(result.rawStats.intellect).toBe(Math.trunc(BASE_STATS.intellect * 1.075));
+      expect(result.rawStats.agility).toBe(Math.trunc(BASE_STATS.agility * 1.075));
+      expect(result.rawStats.healingPower).toBe(BASE_STATS.healingPower);
+    });
+
     // 2026-08-12不具合報告: 会心ダメージ以外の"raw/100=%"系パッシブ(バリア強度/ブレイク効率/
     // 属性ボーナス/回復力/被回復量増加)がIMAGINE_PCT_BASE・IMAGINE_FLAT_STATのいずれにも
     // マッチせず、rawStatsへ全く反映されていなかった(ツールチップ上の表示だけは正しかったため

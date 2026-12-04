@@ -778,7 +778,13 @@ export function calculateRawStats(input: CalculateRawStatsInput): CalculateRawSt
       const bufMainPct = IMAGINE_BUF_MAIN_STAT_PCT[buffId];
       if (bufMainPct != null) {
         const mainPct = rankParams[bufMainPct.mainStatParamIndex];
-        if (mainPct != null) addPctBonus(profession.mainStat, mainPct);
+        if (mainPct != null) {
+          const targets: StatId[] =
+            bufMainPct.scope === 'all'
+              ? ['strength', 'intellect', 'agility']
+              : [profession.mainStat];
+          for (const stat of targets) addPctBonus(stat, mainPct);
+        }
         const healing =
           bufMainPct.healingParamIndex != null ? rankParams[bufMainPct.healingParamIndex] : null;
         if (healing != null) addStat('healingPower', healing);
