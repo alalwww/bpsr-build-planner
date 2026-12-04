@@ -119,9 +119,16 @@ export interface MasteryFinalPctStatEffect {
 // クラス×型ごとの「器用さ→実数値ステータスへの%ボーナス」固有効果。MASTERY_STAT_EFFECTSの
 // 対象(属性ボーナス/バリア強度/回復力等)はいずれもそれ自体が"%"で表現されるステータスのため
 // rawStatsへのflat加算(実数値/100=%)で表現できるが、atk/matk等は実数値そのもの(damage値)の
-// ステータスのため、器用さ%由来のボーナスは最終値への乗算(imagFinalPct/ipct('atk')と同じ仕組み)
-// として適用する必要がある。現状ツインストライカー双炎型の「器用さ1%につき物理攻撃力+0.2%」
-// (MasteryDes[0]の後半)のみ該当。
+// ステータスのため、器用さ%由来のボーナスは最終値への%乗算として適用する必要がある。現状
+// ツインストライカー双炎型の「器用さ1%につき物理攻撃力+0.2%」(MasteryDes[0]の後半)のみ該当。
+// 2026-12-04 実測(R1/R2双炎型、筋力315・物攻はメインステータス変換分189のみの構成):
+// - 器用さ6% → 物攻191(189×1.012=191.268)、器用さ21.19% → 物攻196(189×1.042=196.938。
+//   端数を切り捨てない+4.238%だと197になり不一致)のため、ボーナス%は端数切り捨て。
+// - ムークスカウトのアクティブ効果(攻撃力+30%)発動中は物攻253(189×1.342=253.638)で、
+//   189×1.3×1.042=256.0194とは一致しないため、他の攻撃力%補正と加算してから一度だけ乗算する
+//   (imagFinalPct/phantomFinalPctと同じ最終%バケツ)。
+// 切り捨ての単位は実測からは特定できない(1/10000単位・0.1%単位・器用さ整数%単位のいずれも
+// 上記と一致する)ため、ゲーム内部の%値の単位である1/10000で切り捨てている。
 export const MASTERY_FINAL_PCT_EFFECTS: Partial<
   Record<ProfessionKey, Partial<Record<ProfessionTypeKey, MasteryFinalPctStatEffect[]>>>
 > = {
@@ -131,17 +138,20 @@ export const MASTERY_FINAL_PCT_EFFECTS: Partial<
   },
 };
 
-// 器用さ%から、クラス×型固有の最終値乗算ボーナスを算出する。戻り値のmultiplierは
-// そのままstats[statId]に掛け合わせる係数(器用さ0または対象効果なしなら空配列)。
+// 器用さ%から、クラス×型固有の最終値%ボーナスを算出する。戻り値のbonusは最終%バケツ
+// (phantomFinalPct)と同じ単位(1/10000、端数切り捨て)で、呼び出し側でそこへ加算する
+// (器用さ0または対象効果なしなら空配列)。
 export function calculateMasteryFinalPctEffects(
   professionKey: ProfessionKey,
   professionTypeKey: ProfessionTypeKey,
   finalMasteryPercent: number,
-): { statId: StatId; multiplier: number }[] {
+): { statId: StatId; bonus: number }[] {
   const effects = MASTERY_FINAL_PCT_EFFECTS[professionKey]?.[professionTypeKey];
   if (!effects || finalMasteryPercent <= 0) return [];
   return effects.map(({ statId, percentPerPoint }) => ({
     statId,
-    multiplier: 1 + (finalMasteryPercent * percentPerPoint) / 100,
+    // 浮動小数点誤差(例: 6*0.2*100=120.00000000000001 / 119.99999999999999)で1単位ずれないよう
+    // 微小値を足してから切り捨てる。
+    bonus: Math.floor(finalMasteryPercent * percentPerPoint * 100 + 1e-9),
   }));
 }

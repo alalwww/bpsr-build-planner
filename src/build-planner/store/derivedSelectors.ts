@@ -116,10 +116,6 @@ const selectHighestOfFiveRawStats = memoize1(
   }),
 );
 
-export const selectFinalStatsResult = memoize1(
-  (...args: Parameters<typeof applyFinalStatModifiers>) => applyFinalStatModifiers(...args),
-);
-
 // 最終ファスト%(finalPctAddend/イマジン最終%乗算/料理バフ等すべて確定済みのstats.haste)を
 // 使った攻撃速度%/詠唱速度%の再計算。deriveStats内の初期計算(rawStats由来のhastePercentのみ
 // 見る中間値)はこれらの後付け加算を反映していないため、後段で上書きする(不具合報告
@@ -170,10 +166,6 @@ const selectDerivedStatsWithFinalAdjustments = memoize1(
   },
 );
 
-export const selectCookingAdjustments = memoize1(
-  (...args: Parameters<typeof computeCookingAdjustments>) => computeCookingAdjustments(...args),
-);
-
 // 器用さ→ステータス(クラス×型固有効果)を適用したrawStats。1スロットメモ化しないと
 // (効果が1件以上ある場合)毎回新規オブジェクトを返してしまい、useShallowでの参照比較が
 // 常に「変化あり」判定になって無限再レンダリングを引き起こす。
@@ -198,70 +190,85 @@ const selectRawStatsWithMasteryBonus = memoize1(
   },
 );
 
-// 器用さ→実数値ステータス(atk/matk等)への最終値乗算ボーナス。selectRawStatsWithMasteryBonus
-// と同じ理由(器用さ0以外の効果がある場合、毎回新規オブジェクトになるのを防ぐ)で1スロット
-// メモ化する。stats(料理バフ等すべて適用済みの最終値)を受け取り、対象ステータスにのみ
-// 乗算するため、selectRawStatsWithMasteryBonus(flat加算)とは適用対象・タイミングが異なる。
-const selectStatsWithMasteryFinalPctBonus = memoize1(
+// applyFinalStatModifiers → 料理バフ等の調整 → stats/breakdown の最終段。ツインストライカー
+// 双炎型の器用さ→攻撃力%ボーナスは、器用さ%(この段の出力)が確定してから最終%バケツ
+// (phantomFinalPct)へ加えてこの段をもう一度通す必要がある(calculateMasteryFinalPctEffects参照)。
+// memoize1は1スロットのため、1回目と2回目で同じインスタンスを使うと毎回キャッシュが外れて
+// 参照が変わり続け、useShallowでの無限再レンダリングを招く。そのため段ごとに別インスタンスを作る。
+function createFinalStageSelectors() {
+  return {
+    finalStatsResult: memoize1((...args: Parameters<typeof applyFinalStatModifiers>) =>
+      applyFinalStatModifiers(...args),
+    ),
+    cookingAdjustments: memoize1((...args: Parameters<typeof computeCookingAdjustments>) =>
+      computeCookingAdjustments(...args),
+    ),
+    statsWithCooking: memoize1(
+      (
+        finalStats: Record<StatId, number>,
+        cookingAdjustments: ReturnType<typeof computeCookingAdjustments>,
+      ) => {
+        if (cookingAdjustments.length === 0) return finalStats;
+        const result = { ...finalStats };
+        for (const { statId, multiplier, addend, finalMultiplierAddend } of cookingAdjustments) {
+          if (multiplier !== undefined) result[statId] = result[statId] * multiplier;
+          if (addend !== undefined) result[statId] = result[statId] + addend;
+          if (finalMultiplierAddend !== undefined) {
+            result[statId] = result[statId] + finalMultiplierAddend;
+          }
+        }
+        return result;
+      },
+    ),
+    breakdownWithCooking: memoize1(
+      (
+        finalBreakdown: ReturnType<typeof applyFinalStatModifiers>['breakdown'],
+        cookingAdjustments: ReturnType<typeof computeCookingAdjustments>,
+      ) => {
+        if (cookingAdjustments.length === 0) return finalBreakdown;
+        const merged = { ...finalBreakdown };
+        for (const { statId, multiplier, addend, finalMultiplierAddend } of cookingAdjustments) {
+          const entry = merged[statId];
+          merged[statId] = {
+            ...entry,
+            ...(multiplier !== undefined ? { multiplier: entry.multiplier * multiplier } : {}),
+            ...(addend !== undefined ? { cookingBonus: (entry.cookingBonus ?? 0) + addend } : {}),
+            ...(finalMultiplierAddend !== undefined
+              ? {
+                  finalMultiplierBonus: (entry.finalMultiplierBonus ?? 0) + finalMultiplierAddend,
+                }
+              : {}),
+          };
+        }
+        return merged;
+      },
+    ),
+  };
+}
+
+const baseFinalStage = createFinalStageSelectors();
+const masteryFinalStage = createFinalStageSelectors();
+
+// 器用さ→攻撃力%ボーナス(calculateMasteryFinalPctEffects)を加えたphantomFinalPct。
+// 効果が無い場合は元の参照をそのまま返し、ある場合も入力が同じ間は同一参照を返す。
+const selectPhantomFinalPctWithMastery = memoize1(
   (
-    stats: Record<StatId, number>,
+    phantomFinalPct: Partial<Record<string, number>>,
     professionKey: BuildStore['professionKey'],
     professionTypeKey: BuildStore['professionTypeKey'],
     finalMasteryPercent: number,
-  ): Record<StatId, number> => {
+  ): Partial<Record<string, number>> => {
     const effects = calculateMasteryFinalPctEffects(
       professionKey,
       professionTypeKey,
       finalMasteryPercent,
     );
-    if (effects.length === 0) return stats;
-    const result = { ...stats };
-    for (const { statId, multiplier } of effects) {
-      result[statId] = result[statId] * multiplier;
+    if (effects.length === 0) return phantomFinalPct;
+    const result = { ...phantomFinalPct };
+    for (const { statId, bonus } of effects) {
+      result[statId] = (result[statId] ?? 0) + bonus;
     }
     return result;
-  },
-);
-
-const selectStatsWithCooking = memoize1(
-  (
-    finalStats: Record<StatId, number>,
-    cookingAdjustments: ReturnType<typeof computeCookingAdjustments>,
-  ) => {
-    if (cookingAdjustments.length === 0) return finalStats;
-    const result = { ...finalStats };
-    for (const { statId, multiplier, addend, finalMultiplierAddend } of cookingAdjustments) {
-      if (multiplier !== undefined) result[statId] = result[statId] * multiplier;
-      if (addend !== undefined) result[statId] = result[statId] + addend;
-      if (finalMultiplierAddend !== undefined) {
-        result[statId] = result[statId] + finalMultiplierAddend;
-      }
-    }
-    return result;
-  },
-);
-
-const selectBreakdownWithCooking = memoize1(
-  (
-    finalBreakdown: ReturnType<typeof applyFinalStatModifiers>['breakdown'],
-    cookingAdjustments: ReturnType<typeof computeCookingAdjustments>,
-  ) => {
-    if (cookingAdjustments.length === 0) return finalBreakdown;
-    const merged = { ...finalBreakdown };
-    for (const { statId, multiplier, addend, finalMultiplierAddend } of cookingAdjustments) {
-      const entry = merged[statId];
-      merged[statId] = {
-        ...entry,
-        ...(multiplier !== undefined ? { multiplier: entry.multiplier * multiplier } : {}),
-        ...(addend !== undefined ? { cookingBonus: (entry.cookingBonus ?? 0) + addend } : {}),
-        ...(finalMultiplierAddend !== undefined
-          ? {
-              finalMultiplierBonus: (entry.finalMultiplierBonus ?? 0) + finalMultiplierAddend,
-            }
-          : {}),
-      };
-    }
-    return merged;
   },
 );
 
@@ -363,46 +370,65 @@ export function computeStatsBundle(state: BuildStore): StatsBundle {
     rawStatsResult.hasteRealAdjusted,
   );
 
-  const finalStatsResult = selectFinalStatsResult(
-    rawStats,
-    rawStatsResult.breakdown,
-    derivedStats,
-    state.legendaryAffixState,
-    state.battleImagines,
-    state.imagineRanks,
-    rawStatsResult.phantomFinalPct,
-    rawStatsResult.finalPctAddend,
-    state.legendaryAffixGroupState,
-  );
-
   const cookingAtkStatId: StatId = profession.attackType === 'physical' ? 'atk' : 'matk';
   const { inspirationPercentBonus, lifeWaveBonus, agileAtkMultPercent } = getCookingModifiers(
     state.cookingBuff,
     state.moduleSlots,
   );
+  const highestOfFiveRawStats = selectHighestOfFiveRawStats(rawStats, derivedStats.hasteReal);
+  const statCorrections = state.cookingBuff.statCorrectionEnabled
+    ? state.cookingBuff.statCorrections
+    : EMPTY_STAT_CORRECTIONS;
 
-  const cookingAdjustments = selectCookingAdjustments(
-    finalStatsResult.stats,
-    cookingAtkStatId,
-    cookingResult.atkBonus,
-    inspirationPercentBonus,
-    rawStatsResult.highestStatFinalPctBonus,
-    lifeWaveBonus,
-    agileAtkMultPercent,
-    selectHighestOfFiveRawStats(rawStats, derivedStats.hasteReal),
-    state.cookingBuff.statCorrectionEnabled
-      ? state.cookingBuff.statCorrections
-      : EMPTY_STAT_CORRECTIONS,
-    cookingResult.damageBonus,
-    rawStatsResult.finalPctMultiplierBonus,
-    rawStatsResult.hasteExcessAtkBonuses,
-  );
+  const runFinalStage = (
+    stage: ReturnType<typeof createFinalStageSelectors>,
+    phantomFinalPct: Partial<Record<string, number>>,
+  ) => {
+    const finalStatsResult = stage.finalStatsResult(
+      rawStats,
+      rawStatsResult.breakdown,
+      derivedStats,
+      state.legendaryAffixState,
+      state.battleImagines,
+      state.imagineRanks,
+      phantomFinalPct,
+      rawStatsResult.finalPctAddend,
+      state.legendaryAffixGroupState,
+    );
+    const cookingAdjustments = stage.cookingAdjustments(
+      finalStatsResult.stats,
+      cookingAtkStatId,
+      cookingResult.atkBonus,
+      inspirationPercentBonus,
+      rawStatsResult.highestStatFinalPctBonus,
+      lifeWaveBonus,
+      agileAtkMultPercent,
+      highestOfFiveRawStats,
+      statCorrections,
+      cookingResult.damageBonus,
+      rawStatsResult.finalPctMultiplierBonus,
+      rawStatsResult.hasteExcessAtkBonuses,
+    );
+    return {
+      stats: stage.statsWithCooking(finalStatsResult.stats, cookingAdjustments),
+      breakdown: stage.breakdownWithCooking(finalStatsResult.breakdown, cookingAdjustments),
+    };
+  };
 
-  const stats = selectStatsWithCooking(finalStatsResult.stats, cookingAdjustments);
-  const rawStatsBreakdown = selectBreakdownWithCooking(
-    finalStatsResult.breakdown,
-    cookingAdjustments,
+  // 1回目: 器用さ%を確定させる。2回目: 器用さ→攻撃力%ボーナス(ツインストライカー双炎型)を
+  // 最終%バケツに加えて攻撃力を再計算する(器用さ%自体は攻撃力に依存しないため2回で収束する)。
+  // 対象外のクラス/型では1回目の結果をそのまま使う。
+  const baseResult = runFinalStage(baseFinalStage, rawStatsResult.phantomFinalPct);
+  const phantomFinalPctWithMastery = selectPhantomFinalPctWithMastery(
+    rawStatsResult.phantomFinalPct,
+    state.professionKey,
+    state.professionTypeKey,
+    baseResult.stats.mastery,
   );
+  const { stats, breakdown: rawStatsBreakdown } =
+    phantomFinalPctWithMastery === rawStatsResult.phantomFinalPct
+      ? baseResult
+      : runFinalStage(masteryFinalStage, phantomFinalPctWithMastery);
 
   // 最終ファスト%(stats.haste)を使って攻撃速度%/詠唱速度%を再計算し、レイドセット効果のうち
   // 現在の攻撃速度%を閾値とする条件付き効果(例: S2セット ストームブレイド月影型「攻撃速度が
@@ -450,15 +476,6 @@ export function computeStatsBundle(state: BuildStore): StatsBundle {
     stats.mastery,
   );
 
-  // 器用さ→実数値ステータス(atk/matk等)への最終値乗算ボーナス(例: ツインストライカー
-  // 双炎型の物理攻撃力+0.2%/pt)。上と同じくstats.mastery確定後にのみ計算できる。
-  const statsWithMasteryFinalPctBonus = selectStatsWithMasteryFinalPctBonus(
-    stats,
-    state.professionKey,
-    state.professionTypeKey,
-    stats.mastery,
-  );
-
   const abilityScore = selectAbilityScore({
     equipped: state.equipped,
     perfectlines: state.perfectlines,
@@ -494,7 +511,7 @@ export function computeStatsBundle(state: BuildStore): StatsBundle {
     rawStats: rawStatsWithMasteryBonus,
     rawStatsBreakdown,
     derivedStats: derivedStatsFinal,
-    stats: statsWithMasteryFinalPctBonus,
+    stats,
     abilityScore,
     roleSkills,
     talentNodesById,

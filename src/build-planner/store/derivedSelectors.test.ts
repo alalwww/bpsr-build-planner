@@ -45,4 +45,26 @@ describe('computeStatsBundle', () => {
     expect(second.stats).toBe(first.stats);
     expect(second.rawStatsBreakdown).toBe(first.rawStatsBreakdown);
   });
+
+  // ツインストライカー双炎型の器用さ→物理攻撃力%は、器用さ%確定後に最終%バケツへ加えて最終段を
+  // もう一度通す(2段目は別のmemoインスタンス)。2026-12-04 実測で、他の攻撃力%補正と加算してから
+  // 一度だけ乗算し、ボーナス%の端数は切り捨てることを確認済み。
+  it('ツインストライカー双炎型: 器用さ→物攻%を最終%バケツで反映し、参照も安定している', () => {
+    useBuildStore.setState({ professionKey: 'twinStriker', professionTypeKey: 'type1' });
+    // 直前のテストで有効にした料理バフ(物攻への平坦加算)を外し、器用さ補正だけを見る。
+    useBuildStore.getState().setCookingBuff({ cookingEnabled: false });
+    const state = useBuildStore.getState();
+
+    const first = computeStatsBundle(state);
+    const second = computeStatsBundle(state);
+
+    expect(second.stats).toBe(first.stats);
+    expect(second.rawStatsBreakdown).toBe(first.rawStatsBreakdown);
+
+    const bonus = Math.floor(first.stats.mastery * 0.2 * 100 + 1e-9);
+    expect(bonus).toBeGreaterThan(0);
+    expect(first.stats.atk).toBe(
+      Math.trunc(first.derivedStats.physicalAtk * (1 + bonus / 10000) + 1e-9),
+    );
+  });
 });

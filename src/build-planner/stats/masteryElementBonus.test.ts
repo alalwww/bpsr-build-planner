@@ -89,12 +89,18 @@ describe('calculateMasteryFinalPctEffects', () => {
     expect(calculateMasteryFinalPctEffects('twinStriker', 'type1', 0)).toEqual([]);
   });
 
-  it('applies the atk multiplier for ツインストライカー双炎型 (0.2%/pt)', () => {
+  it('returns the atk % bonus for ツインストライカー双炎型 (0.2%/pt, unit 1/10000)', () => {
     const [result] = calculateMasteryFinalPctEffects('twinStriker', 'type1', 10);
 
     expect(result.statId).toBe('atk');
-    // 10% * 0.2 = 2% → ×1.02
-    expect(result.multiplier).toBeCloseTo(1.02);
+    // 10% * 0.2 = 2% → 200
+    expect(result.bonus).toBe(200);
+  });
+
+  // 2026-12-04 実測: 器用さ6% → +1.2%、器用さ21.19% → +4.238%ではなく切り捨て(物攻196で一致)。
+  it('truncates the fraction of the bonus (measured: 6% → 120, 21.19% → 423)', () => {
+    expect(calculateMasteryFinalPctEffects('twinStriker', 'type1', 6)[0].bonus).toBe(120);
+    expect(calculateMasteryFinalPctEffects('twinStriker', 'type1', 21.19)[0].bonus).toBe(423);
   });
 
   it('returns no effects for ツインストライカー炎舞型 (火属性ボーナスのみ、flat加算側で対応済み)', () => {
