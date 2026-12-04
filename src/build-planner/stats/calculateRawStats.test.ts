@@ -1092,6 +1092,61 @@ describe('calculateRawStats', () => {
     expect(result.rawStats.thunderBonus).toBe(800);
   });
 
+  // 蒼海武器等の4枠選択式レアステータス(legendaryAffixGroups)。2026-12-04 PR #1との照合で、
+  // 最大HP%/物理防御力%/詠唱速度%/魔法軽減を選択しても黙って無視されていたことが発覚。
+  describe('legendaryAffixGroups (蒼海武器の4枠選択式レアステータス)', () => {
+    const inputWithGroups = (selections: { attrId: number; value: number }[]) => {
+      const group = selections.map(({ attrId, value }) => [
+        { effectType: 1, attrId, isPercent: true, values: [value], fightValues: [0] },
+      ]);
+      return {
+        ...baseInput(),
+        profession: PROFESSIONS.galeLancer,
+        professionTypeKey: 'type2' as const, // talentSchoolIds[1] = 108 (乱風型)
+        equipped: {
+          weapon: makeEquipmentItem({
+            slot: 'weapon',
+            part: 200,
+            legendaryAffixGroups: { '108': group },
+          }),
+        },
+        legendaryAffixGroupState: { weapon: selections },
+      } satisfies CalculateRawStatsInput;
+    };
+
+    it('routes 最大HP%/物理防御力% (11324/11354) to the final multiplier bucket', () => {
+      const result = calculateRawStats(
+        inputWithGroups([
+          { attrId: 11324, value: 1500 },
+          { attrId: 11354, value: 1500 },
+        ]),
+      );
+
+      expect(result.phantomFinalPct.maxHp).toBe(1500);
+      expect(result.phantomFinalPct.physicalDef).toBe(1500);
+      expect(result.rawStats.maxHp).toBe(BASE_STATS.maxHp);
+      expect(result.rawStats.physicalDef).toBe(BASE_STATS.physicalDef);
+    });
+
+    it('leaves 物理攻撃力% (11334) to applyFinalStatModifiers instead of phantomFinalPct', () => {
+      const result = calculateRawStats(inputWithGroups([{ attrId: 11334, value: 800 }]));
+
+      expect(result.phantomFinalPct.atk).toBeUndefined();
+    });
+
+    it('adds 詠唱速度% (11732) to castSpeedFinalPctAddend', () => {
+      const result = calculateRawStats(inputWithGroups([{ attrId: 11732, value: 1000 }]));
+
+      expect(result.castSpeedFinalPctAddend).toBeCloseTo(10);
+    });
+
+    it('adds 魔法軽減 (12582) to rawStats.magicalReductionBonus', () => {
+      const result = calculateRawStats(inputWithGroups([{ attrId: 12582, value: 600 }]));
+
+      expect(result.rawStats.magicalReductionBonus).toBe(BASE_STATS.magicalReductionBonus + 600);
+    });
+  });
+
   it('routes a type=1 effect with a "%final" attrId to phantomFinalPct, not a flat addend (heavyGuardian "癒しの砂", talentId 912)', () => {
     // src/data/talent-tree.json: nodes["912"].effects = [[1, 11324, 1000]] (stage:0 = R1)
     // attrId 11324 is maxHp's IMAGINE_PCT_FINAL variant (unit 1/10000) -> +10% final, not +1000 flat.

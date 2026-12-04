@@ -535,6 +535,8 @@ export const EVO_PCT_ATTR_TO_STAT: Partial<Record<number, StatId>> = {
   11792: 'healingPower',
   11832: 'breakEfficiency',
   12632: 'bossDamageBonus',
+  // 魔法軽減(蒼海武器4枠選択式レアステータス)。MOD_ATTR_TO_STATと同じrawStats項目・単位(100=1%)。
+  12582: 'magicalReductionBonus',
   // 属性ボーナス%への直接加算(蒼海武器4枠選択式レアステータス・一部固定進化ステータス)。
   13112: 'fireBonus',
   13122: 'iceBonus',

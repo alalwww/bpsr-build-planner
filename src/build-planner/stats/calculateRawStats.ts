@@ -452,6 +452,21 @@ export function calculateRawStats(input: CalculateRawStatsInput): CalculateRawSt
           addPctBonus(pctBaseStatId, sel.value);
           continue;
         }
+        // 最大HP%/物理防御力%(11324/11354)は耐久力・メインステータス変換後の値に一度だけ
+        // 乗算する最終%バケツ(phantomFinalPct)へ振り分ける。物理/魔法攻撃力%(11334/11344)は
+        // AFFIX_STAT_EFFECTS経由でapplyFinalStatModifiers側が処理するため除外する。
+        // 詠唱速度%(11732)はモジュールの「集中・詠唱」と同じ最終%への直接加算(100=1%)。
+        // 2026-12-04 PR #1との照合で、これらと魔法軽減(12582、EVO_PCT_ATTR_TO_STAT側で対応)が
+        // 選択しても黙って無視されていたことが発覚。
+        const finalPctStatId = IMAGINE_PCT_FINAL[sel.attrId as ImagineFinalStatId];
+        if (finalPctStatId !== undefined && AFFIX_STAT_EFFECTS[sel.attrId] === undefined) {
+          phantomFinalPct[finalPctStatId] = (phantomFinalPct[finalPctStatId] ?? 0) + sel.value;
+          continue;
+        }
+        if (sel.attrId === MOD_CAST_SPEED_FINAL_PCT_ATTR_ID) {
+          castSpeedFinalPctAddend += sel.value / 100;
+          continue;
+        }
         selectedEffects.push([
           entry.effectType,
           sel.attrId,
