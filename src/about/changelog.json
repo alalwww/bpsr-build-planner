@@ -1,6 +1,26 @@
 {
   "entries": [
     {
+      "version": "0.15.2",
+      "date": "2026-12-04T10:20:36.797Z",
+      "summary": {
+        "ja": "ステータス計算で一部の効果が反映されていなかった不具合の修正",
+        "en": "Fix some effects not being reflected in the stat calculation"
+      },
+      "changes": {
+        "ja": [
+          "バトルイマジン「ガトグリフ」のパッシブ効果（現在の型の筋力/知力/敏捷%・回復量%）が反映されていなかった不具合の修正",
+          "蒼海武器のレアステータスで、最大HP%・物理防御力%・詠唱速度%・魔法軽減を選択しても反映されていなかった不具合の修正",
+          "モジュール効果「魔法耐性」の最大HP%が反映されず、効果説明でも%表示になっていなかった不具合の修正"
+        ],
+        "en": [
+          "Fix the passive effect of the Battle Imagine Gatogriff (current spec's Strength/Intellect/Agility % and Healing %) not being applied",
+          "Fix the max HP %, physical defense %, cast speed % and magic reduction rare stats of Azure Sea weapons not being applied when selected",
+          "Fix the max HP % of the Magic Resistance module effect not being applied and not shown as a percentage in its description"
+        ]
+      }
+    },
+    {
       "version": "0.15.1",
       "date": "2026-12-01T03:32:18.281Z",
       "summary": {
