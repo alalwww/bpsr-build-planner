@@ -684,6 +684,15 @@ export function calculateRawStats(input: CalculateRawStatsInput): CalculateRawSt
       ) {
         // 詠唱速度の%finalバリアント(「集中・詠唱」等)。単位は攻撃速度側と同じ100=1%。
         castSpeedFinalPctAddend += value / 100;
+      } else if (
+        effectType === MOD_EFFECT_TYPE_STAT &&
+        IMAGINE_PCT_FINAL[attrId as ImagineFinalStatId] !== undefined
+      ) {
+        // 最大HP%等の"%final"バリアント(「魔法耐性」の最大HP+%、attrId 11324)。耐久力変換後の
+        // 値に一度だけ乗算する最終%バケツ(phantomFinalPct、単位1/10000)へ振り分ける
+        // (2026-12-04 PR #1との照合で未対応と判明)。
+        const finalStatId = IMAGINE_PCT_FINAL[attrId as ImagineFinalStatId];
+        phantomFinalPct[finalStatId] = (phantomFinalPct[finalStatId] ?? 0) + value;
       } else if (effectType === MOD_EFFECT_TYPE_STAT) {
         const statId = MOD_ATTR_TO_STAT[attrId];
         if (statId !== undefined) addStat(statId, value);

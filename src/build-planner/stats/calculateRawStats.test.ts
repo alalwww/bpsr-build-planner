@@ -1614,6 +1614,15 @@ describe('calculateRawStats', () => {
       expect(result.rawStats.magicalReductionBonus).toBe(BASE_STATS.magicalReductionBonus + 600);
     });
 
+    // effectId 1307(「魔法耐性」)のlv6 config includes [1,11324,400]: 最大HP+4%(単位1/10000)。
+    // 2026-12-04 PR #1との照合で、平坦加算にも%乗算にも振り分けられず無視されていたと判明。
+    it('routes 最大HP% (attrId 11324) to the final multiplier bucket, not a flat addend', () => {
+      const result = calculateRawStats(twoSlotModuleInput(5500303, 1307));
+
+      expect(result.phantomFinalPct.maxHp).toBe(400);
+      expect(result.rawStats.maxHp).toBe(BASE_STATS.maxHp);
+    });
+
     // effectId 1110(「筋力強化」、攻撃quality3=5500103)のlv6 config includes [1,11392,1880]:
     // 物理防御力無視(単位100=1%)。
     it('routes 物理防御力無視 (attrId 11392) to rawStats.physicalDefIgnoreBonus', () => {

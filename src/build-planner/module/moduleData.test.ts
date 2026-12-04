@@ -53,6 +53,12 @@ describe('formatEffectDesc', () => {
     ]);
   });
 
+  it('formats 最大HP% (attrId 11324, 「魔法耐性」) as a percentage (400 -> 4.00%)', () => {
+    expect(formatEffectDesc([[1, 11324, 400]], [], tgAttrDesc, tgAttr, tStat)).toEqual([
+      '11324 +4.00%',
+    ]);
+  });
+
   it('still formats a normal mapped stat (maxHp) as a raw number, not a percent', () => {
     expect(formatEffectDesc([[1, 11322, 900]], [], tgAttrDesc, tgAttr, tStat)).toEqual([
       'maxHp +900',
