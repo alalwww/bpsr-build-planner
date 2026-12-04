@@ -1,6 +1,24 @@
 {
   "entries": [
     {
+      "version": "0.15.3",
+      "date": "2026-12-04T14:22:10.670Z",
+      "summary": {
+        "ja": "ステータス計算で一部の効果が正しく反映されていなかった不具合の修正",
+        "en": "Fix some effects not being correctly reflected in the stat calculation"
+      },
+      "changes": {
+        "ja": [
+          "ツインストライカー双炎型の「器用さ1%につき物攻+0.2%」の計算方法が実際のゲームと異なっていた不具合の修正（端数の切り捨て、他の攻撃力%効果との合算）",
+          "バトルイマジン「天才甘藍大王」のパッシブ効果（筋力/知力/敏捷%）が反映されていなかった不具合の修正"
+        ],
+        "en": [
+          "Fix the Twin Striker Formless Spec's \"+0.2% physical attack per 1% Mastery\" being calculated differently from the game (truncate the bonus and add it together with other attack % effects)",
+          "Fix the passive effect of the Battle Imagine Cabbage Kingpin (Strength/Intellect/Agility %) not being applied"
+        ]
+      }
+    },
+    {
       "version": "0.15.2",
       "date": "2026-12-04T10:20:36.797Z",
       "summary": {
