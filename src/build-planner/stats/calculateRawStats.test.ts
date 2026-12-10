@@ -2121,6 +2121,7 @@ function zeroDerivedStats(): DerivedStats {
     castSpeedPercent: 0,
     luckPercent: 15,
     luckyHitDamageMultiplierPercent: 40,
+    luckyHitDamageLuckConversionPercent: 0,
     luckyHitBoostPercent: 15,
     masteryPercent: 5,
     versatilityPercent: 0,
@@ -2134,6 +2135,7 @@ function zeroDerivedStats(): DerivedStats {
     physicalReductionPercent: 0,
     magicalReductionPercent: 0,
     luckyHitRecoveryMultiplierPercent: 0,
+    luckyHitRecoveryLuckConversionPercent: 0,
     physicalDefIgnorePercent: 0,
     staminaRegenPerSecond: 0,
   };

@@ -366,4 +366,11 @@ describe('recalculateLuckyHitMultipliers', () => {
     expect(result.luckyHitDamageMultiplierPercent).toBeCloseTo(40 + 20 * 0.25 + 3);
     expect(result.luckyHitRecoveryMultiplierPercent).toBeCloseTo(40 + 20 * 0.25 + 1.5);
   });
+
+  it('exposes the luck%-derived portion actually used, excluding the base 40% and flat bonuses', () => {
+    const result = recalculateLuckyHitMultipliers(20, 0.5, 300, 150);
+
+    expect(result.luckyHitDamageLuckConversionPercent).toBeCloseTo(20 * 0.75);
+    expect(result.luckyHitRecoveryLuckConversionPercent).toBeCloseTo(20 * 0.25);
+  });
 });

@@ -63,6 +63,9 @@ export interface DerivedStats {
   luckPercent: number;
   // 幸運の一撃が発生した際、攻撃力に乗算するダメージ倍率(%)
   luckyHitDamageMultiplierPercent: number;
+  // luckyHitDamageMultiplierPercentのうち、幸運%から変換された分((0.25+変換率ボーナス)×幸運%)。
+  // ステータス詳細の「加算」列表示用(最終倍率からの差し引きで逆算しないこと)
+  luckyHitDamageLuckConversionPercent: number;
   // 幸運増強(幸運の一撃を含むすべての幸運効果に乗る与ダメージ増加バフ。幸運%と同値)
   luckyHitBoostPercent: number;
 
@@ -93,6 +96,9 @@ export interface DerivedStats {
   // 「集中・幸運」等由来の加算。幸運会心の幸運ダメージ加算(luckyHitDamageBonus)はダメージ
   // 倍率側専用で乗らない)
   luckyHitRecoveryMultiplierPercent: number;
+  // luckyHitRecoveryMultiplierPercentのうち、幸運%から変換された分(0.25×幸運%)。
+  // ステータス詳細の「加算」列表示用(最終倍率からの差し引きで逆算しないこと)
+  luckyHitRecoveryLuckConversionPercent: number;
 
   // 物理防御力無視(基礎値0% + モジュール「筋力強化」等由来の加算)
   physicalDefIgnorePercent: number;
@@ -146,20 +152,35 @@ export function recalculateSpeedPercents(
 // computeSpeedPercentsと同じ理由(ファスト%→攻撃速度%と同型の後付け加算取りこぼし問題)で、
 // deriveStats内の初期計算(rawStats由来のluckPercentのみ見る中間値)と、finalPctAddend/
 // イマジン最終%乗算/料理バフ等すべてが確定した後の最終幸運%(stats.luck)を使った再計算
-// (recalculateLuckyHitMultipliers)の双方から呼ぶ。
+// (recalculateLuckyHitMultipliers)の双方から呼ぶ。幸運%由来の変換分も、表示側で最終倍率から
+// 逆算せずに済むよう、計算に使った値をそのまま返す。
+export type LuckyHitMultipliers = Pick<
+  DerivedStats,
+  | 'luckyHitDamageMultiplierPercent'
+  | 'luckyHitDamageLuckConversionPercent'
+  | 'luckyHitRecoveryMultiplierPercent'
+  | 'luckyHitRecoveryLuckConversionPercent'
+>;
+
 function computeLuckyHitMultipliers(
   luckPercent: number,
   luckyHitDamageRatioBonus: number,
   luckyHitDamageBonus: number,
   luckyHitRecoveryBonus: number,
-): { luckyHitDamageMultiplierPercent: number; luckyHitRecoveryMultiplierPercent: number } {
+): LuckyHitMultipliers {
+  const luckyHitDamageLuckConversionPercent = (0.25 + luckyHitDamageRatioBonus) * luckPercent;
+  const luckyHitRecoveryLuckConversionPercent = 0.25 * luckPercent;
   return {
     luckyHitDamageMultiplierPercent:
       FIXED_BASE_PERCENT.luckyHitBase +
-      (0.25 + luckyHitDamageRatioBonus) * luckPercent +
+      luckyHitDamageLuckConversionPercent +
       luckyHitDamageBonus / 100,
+    luckyHitDamageLuckConversionPercent,
     luckyHitRecoveryMultiplierPercent:
-      FIXED_BASE_PERCENT.luckyHitBase + 0.25 * luckPercent + luckyHitRecoveryBonus / 100,
+      FIXED_BASE_PERCENT.luckyHitBase +
+      luckyHitRecoveryLuckConversionPercent +
+      luckyHitRecoveryBonus / 100,
+    luckyHitRecoveryLuckConversionPercent,
   };
 }
 
@@ -172,7 +193,7 @@ export function recalculateLuckyHitMultipliers(
   luckyHitDamageRatioBonus: number,
   luckyHitDamageBonus: number,
   luckyHitRecoveryBonus: number,
-): { luckyHitDamageMultiplierPercent: number; luckyHitRecoveryMultiplierPercent: number } {
+): LuckyHitMultipliers {
   return computeLuckyHitMultipliers(
     luckFinalPercent,
     luckyHitDamageRatioBonus,

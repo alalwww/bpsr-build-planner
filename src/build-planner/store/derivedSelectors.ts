@@ -32,7 +32,7 @@ import {
   recalculateLuckyHitMultipliers,
   recalculateSpeedPercents,
 } from '../stats/deriveStats';
-import type { DerivedStats } from '../stats/deriveStats';
+import type { DerivedStats, LuckyHitMultipliers } from '../stats/deriveStats';
 import {
   calculateMasteryFinalPctEffects,
   calculateMasteryStatEffects,
@@ -136,8 +136,8 @@ export const selectFinalLuckyHitMultipliers = memoize1(
     recalculateLuckyHitMultipliers(...args),
 );
 
-// derivedStatsのatkSpeedPercent/castSpeedPercent/luckyHitDamageMultiplierPercent/
-// luckyHitRecoveryMultiplierPercentを、上記の再計算結果で上書きする。値が変化しない場合は
+// derivedStatsのatkSpeedPercent/castSpeedPercent/幸運の一撃ダメージ・回復倍率(と、その幸運%由来の
+// 変換分)を、上記の再計算結果で上書きする。値が変化しない場合は
 // 元の参照をそのまま返す(useShallowでの不要な再レンダリング防止、selectStatsWithMasteryFinalPctBonus
 // 等と同じ理由)。
 const selectDerivedStatsWithFinalAdjustments = memoize1(
@@ -145,14 +145,14 @@ const selectDerivedStatsWithFinalAdjustments = memoize1(
     derivedStats: DerivedStats,
     atkSpeedPercent: number,
     castSpeedPercent: number,
-    luckyHitDamageMultiplierPercent: number,
-    luckyHitRecoveryMultiplierPercent: number,
+    luckyHitMultipliers: LuckyHitMultipliers,
   ): DerivedStats => {
     if (
       atkSpeedPercent === derivedStats.atkSpeedPercent &&
       castSpeedPercent === derivedStats.castSpeedPercent &&
-      luckyHitDamageMultiplierPercent === derivedStats.luckyHitDamageMultiplierPercent &&
-      luckyHitRecoveryMultiplierPercent === derivedStats.luckyHitRecoveryMultiplierPercent
+      (Object.keys(luckyHitMultipliers) as (keyof LuckyHitMultipliers)[]).every(
+        (key) => luckyHitMultipliers[key] === derivedStats[key],
+      )
     ) {
       return derivedStats;
     }
@@ -160,8 +160,7 @@ const selectDerivedStatsWithFinalAdjustments = memoize1(
       ...derivedStats,
       atkSpeedPercent,
       castSpeedPercent,
-      luckyHitDamageMultiplierPercent,
-      luckyHitRecoveryMultiplierPercent,
+      ...luckyHitMultipliers,
     };
   },
 );
@@ -459,8 +458,7 @@ export function computeStatsBundle(state: BuildStore): StatsBundle {
     derivedStats,
     finalSpeedPercents.atkSpeedPercent + suitAtkSpeedBonus,
     finalSpeedPercents.castSpeedPercent,
-    finalLuckyHitMultipliers.luckyHitDamageMultiplierPercent,
-    finalLuckyHitMultipliers.luckyHitRecoveryMultiplierPercent,
+    finalLuckyHitMultipliers,
   );
 
   // 器用さ→ステータス(クラス×型固有効果。属性ボーナス/バリア強度/回復力)。実際に

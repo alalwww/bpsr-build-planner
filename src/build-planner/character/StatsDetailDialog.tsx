@@ -224,21 +224,13 @@ export default function StatsDetailDialog({ onClose, windowed = false }: StatsDe
   };
 
   // 幸運の一撃ダメージ/回復倍率のうち、幸運確率(最終%値)を元に加算される分(raw/100=%単位)。
-  // derivedStatsの最終値から、基礎40%とrawStats側の平坦加算(通常の加算列)を差し引いた残り。
+  // 最終倍率からの差し引きで逆算せず、deriveStatsが計算に使った変換分をそのまま表示する。
   const luckyConversionFor = (statId: StatId): number => {
     if (statId === 'luckyHitDamageBonus') {
-      return (
-        derivedStats.luckyHitDamageMultiplierPercent * 100 -
-        FIXED_BASE_PERCENT.luckyHitBase * 100 -
-        rawStats.luckyHitDamageBonus
-      );
+      return derivedStats.luckyHitDamageLuckConversionPercent * 100;
     }
     if (statId === 'luckyHitRecoveryBonus') {
-      return (
-        derivedStats.luckyHitRecoveryMultiplierPercent * 100 -
-        FIXED_BASE_PERCENT.luckyHitBase * 100 -
-        rawStats.luckyHitRecoveryBonus
-      );
+      return derivedStats.luckyHitRecoveryLuckConversionPercent * 100;
     }
     return 0;
   };
