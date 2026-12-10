@@ -35,8 +35,9 @@ function isBasePercentStat(id: StatId): id is keyof typeof STAT_BASE_PERCENT {
 
 // 最大HP/攻撃力/主要ステータス/耐久力の内訳ポップアップ設定。conversionSourceStatIdを持つもの
 // (maxHp/atk/matk)は変換元ステータス(耐久力、またはクラス依存のメインステータス)の生値と
-// 「変換定数」(変換元1ポイントあたりの寄与量。conversionValueを変換元の生値で割って逆算する
-// ことで、能力共鳴由来の変換率ボーナス等が乗っていても常に実際の計算と整合する)の2行を追加する。
+// 「変換定数」(変換元1ポイントあたりの寄与量。クラス固定係数+R1アビリティ等の変換率ボーナスを
+// deriveStatsから受け取る。変換後の値÷変換元で逆算すると、ゲーム内の端数切り捨てにより
+// 0.6が0.59と表示されるなど固定値と食い違うため逆算はしない)の2行を追加する。
 // hasAdditionalBuffを持つもの(atk/matk/主要ステータス)は「追加バフ」(料理・能力共鳴等、
 // calculateRawStats/cookingAdjustmentsでbreakdown.cookingBonusに合流する最終加算)の行を
 // 追加する。いずれもstatId自体には依存しない汎用のbreakdown内訳(base/additive/multiplier/
@@ -48,7 +49,7 @@ const BREAKDOWN_STAT_CONFIG: Partial<
     StatId,
     {
       conversionSourceStatId?: StatId | 'mainStat';
-      conversionValue?: (d: DerivedStats) => number;
+      conversionRate?: (d: DerivedStats) => number;
       hasAdditionalBuff: boolean;
       showBaseValue?: boolean;
     }
@@ -56,19 +57,19 @@ const BREAKDOWN_STAT_CONFIG: Partial<
 > = {
   maxHp: {
     conversionSourceStatId: 'endurance',
-    conversionValue: (d) => d.enduranceMaxHpBonus,
+    conversionRate: (d) => d.enduranceMaxHpRate,
     hasAdditionalBuff: false,
     showBaseValue: false,
   },
   atk: {
     conversionSourceStatId: 'mainStat',
-    conversionValue: (d) => d.physicalAtkMainStatBonus,
+    conversionRate: (d) => d.mainStatAtkRate,
     hasAdditionalBuff: true,
     showBaseValue: false,
   },
   matk: {
     conversionSourceStatId: 'mainStat',
-    conversionValue: (d) => d.magicalAtkMainStatBonus,
+    conversionRate: (d) => d.mainStatAtkRate,
     hasAdditionalBuff: true,
     showBaseValue: false,
   },
@@ -123,21 +124,13 @@ function StatTooltip({
     breakdownConfig?.conversionSourceStatId === 'mainStat'
       ? mainStatId
       : breakdownConfig?.conversionSourceStatId;
-  const conversionValue = breakdownConfig?.conversionValue?.(derivedStats);
   const conversionSourceValue = conversionSourceStatId
     ? rawStats[conversionSourceStatId]
     : undefined;
   const conversionSourceLabel = conversionSourceStatId
     ? t(`buildPlanner.stats.${conversionSourceStatId}`)
     : undefined;
-  // 変換定数は「変換元の生値 × 変換定数 = conversionValue」となるよう逆算する。能力共鳴等の
-  // 変換率ボーナスがconversionValueに乗っていても、この方式なら常に実際の計算と一致する。
-  const conversionRate =
-    conversionSourceValue !== undefined &&
-    conversionValue !== undefined &&
-    conversionSourceValue !== 0
-      ? conversionValue / conversionSourceValue
-      : undefined;
+  const conversionRate = breakdownConfig?.conversionRate?.(derivedStats);
   const additionalBuff = breakdownConfig?.hasAdditionalBuff
     ? (breakdownEntry?.cookingBonus ?? 0) + (breakdownEntry?.finalMultiplierBonus ?? 0)
     : undefined;

@@ -35,6 +35,12 @@ export interface DerivedStats {
   // ステータス詳細のバフ効果表示用)
   physicalAtkMainStatBonus: number;
   magicalAtkMainStatBonus: number;
+  // 耐久力1ptあたりのmaxHp変換定数(クラス固定係数。ステータスツールチップの「変換定数」表示用)
+  enduranceMaxHpRate: number;
+  // メインステータス1ptあたりの攻撃力変換定数(クラス基礎係数+R1アビリティ等の変換率ボーナス。
+  // 実際の変換は基礎分/ボーナス分を別々に切り捨てるため、変換後の値÷変換元の逆算とは一致しない。
+  // ステータスツールチップの「変換定数」表示用)
+  mainStatAtkRate: number;
   physicalDef: number;
   // 筋力からphysicalDefへ変換された分(ステータス詳細のバフ効果表示用)
   physicalDefStrengthBonus: number;
@@ -216,6 +222,8 @@ export function deriveStats(
     profession.atkPerMainStatPoint,
     conversionRateBonus[atkTargetStat] ?? 0,
   );
+  const mainStatAtkRate =
+    profession.atkPerMainStatPoint + (conversionRateBonus[atkTargetStat] ?? 0);
   const physicalAtkMainStatBonus = profession.attackType === 'physical' ? mainStatBonus : 0;
   const magicalAtkMainStatBonus = profession.attackType === 'magical' ? mainStatBonus : 0;
   const physicalAtk = raw.atk + physicalAtkMainStatBonus;
@@ -295,6 +303,8 @@ export function deriveStats(
     magicalAtk,
     physicalAtkMainStatBonus,
     magicalAtkMainStatBonus,
+    enduranceMaxHpRate: profession.hpPerEndurancePoint,
+    mainStatAtkRate,
     physicalDef,
     physicalDefStrengthBonus,
     magicalDef,

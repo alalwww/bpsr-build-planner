@@ -2106,6 +2106,8 @@ function zeroDerivedStats(): DerivedStats {
     magicalAtk: 0,
     physicalAtkMainStatBonus: 0,
     magicalAtkMainStatBonus: 0,
+    enduranceMaxHpRate: 0,
+    mainStatAtkRate: 0,
     physicalDef: 0,
     physicalDefStrengthBonus: 0,
     magicalDef: 0,
