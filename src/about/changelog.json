@@ -1,6 +1,24 @@
 {
   "entries": [
     {
+      "version": "0.15.4",
+      "date": "2026-12-10T05:29:34.533Z",
+      "summary": {
+        "ja": "ステータスの詳細情報で表示が誤っていた不具合の修正",
+        "en": "Fix incorrect values shown in the detailed stat information"
+      },
+      "changes": {
+        "ja": [
+          "ステータスのツールチップで、最大HP・攻撃力の変換定数が実際の値より小さく表示される場合があった不具合の修正（例: 0.6が0.59と表示）",
+          "ステータス詳細の幸運の一撃のダメージ倍率・回復倍率で、幸運確率による加算分の算出方法の修正"
+        ],
+        "en": [
+          "Fix the conversion rate in the max HP and attack stat tooltips sometimes being shown lower than the actual value (e.g. 0.59 instead of 0.6)",
+          "Fix how the luck-based bonus is calculated for the lucky hit damage and recovery multipliers in the stat details"
+        ]
+      }
+    },
+    {
       "version": "0.15.3",
       "date": "2026-12-04T14:22:10.670Z",
       "summary": {
