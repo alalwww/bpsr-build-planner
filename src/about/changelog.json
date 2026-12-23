@@ -1,6 +1,26 @@
 {
   "entries": [
     {
+      "version": "0.16.0",
+      "date": "2026-12-23T18:23:47.445Z",
+      "summary": {
+        "ja": "コラボバトルイマジン「リムル」「暴風竜ヴェルドラ」の追加と、ゲームデータの更新",
+        "en": "Add the collab Battle Imagines Rimuru and Storm Dragon Veldora, and update the game data"
+      },
+      "changes": {
+        "ja": [
+          "コラボのバトルイマジン「リムル」「暴風竜ヴェルドラ」の追加（ヴェルドラのパッシブ効果で選択するステータスの上昇は、ステータス計算に未対応）",
+          "バトルイマジン「渓谷の闘技者」「ゴブリンセージ」の能力スコアが実際より低く計算されていた不具合の修正",
+          "一部のアビリティ・効果の説明文の、最新のゲームデータへの更新（日本語表示時のみ）"
+        ],
+        "en": [
+          "Add the collab Battle Imagines Rimuru and Storm Dragon Veldora (the attribute bonus selected through Veldora's passive is not yet included in the stat calculation)",
+          "Fix the ability score of the Battle Imagines Valley Brawler and Goblin Sage being calculated lower than the actual value",
+          "Update some talent and effect descriptions to the latest game data (Japanese only)"
+        ]
+      }
+    },
+    {
       "version": "0.15.4",
       "date": "2026-12-10T05:29:34.533Z",
       "summary": {
