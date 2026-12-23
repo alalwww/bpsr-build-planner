@@ -56749,6 +56749,34 @@
         "共鸣技能"
       ]
     },
+    "2701": {
+      "name": "场地标记01",
+      "description": "场地标记01",
+      "skillLabel": [
+        "共鸣技能"
+      ]
+    },
+    "2704": {
+      "name": "场地标记01",
+      "description": "场地标记01",
+      "skillLabel": [
+        "共鸣技能"
+      ]
+    },
+    "2705": {
+      "name": "场地标记01",
+      "description": "场地标记01",
+      "skillLabel": [
+        "共鸣技能"
+      ]
+    },
+    "2706": {
+      "name": "场地标记01",
+      "description": "场地标记01",
+      "skillLabel": [
+        "共鸣技能"
+      ]
+    },
     "3011": {
       "name": "强制受击",
       "description": "<linktext=1092><style=\"ItemQuality_5\">嘲讽</style></linktext>当前目标，且持续时间内大幅提升自身对目标的仇恨值，持续<style=\"accent-gn\">5</style>秒。<br><br><style=\"accent-gn\">技能不受冷却效果影响</style>",
@@ -57425,6 +57453,14 @@
         "提升暴击伤害",
         "提升暴击伤害"
       ]
+    },
+    "16": {
+      "name": "利姆鲁",
+      "intro": "擅长<color=#fcbe03>远距离</color>作战，拥有出色的攻击能力。<br>可以在远处以高频攻击打击大范围的敌人。追求<color=#fcbe03>刻印几率加成</color>提高触发频率。<br>也可以在近处<color=#fcbe03>蓄力</color>，打出极高的爆发伤害。追求<color=#fcbe03>暴击几率</color>带来的强大收益。",
+      "masteryDes": [
+        "提升黑炎突进斩和炎光贯流元素伤害",
+        "提升黑炎突进斩和炎光贯流元素伤害"
+      ]
     }
   },
   "parts": {
@@ -57971,7 +58007,7 @@
     },
     "147": {
       "name": "雷霆之压",
-      "description": "每次施放<linktext=1584><style=\"ItemQuality_5\">坠龙闪</style></linktext>、<linktext=1585><style=\"ItemQuality_5\">神影斩</style></linktext>叠加<style=\"accent-gn\">4</style>层<style=\"accent-gn\">雷压</style>，<style=\"accent-gn\">雷压</style>最多可叠加<style=\"accent-gn\">8</style>层。<br>雷切施放速度大幅提升。"
+      "description": "强化<style=\"accent-gn\">拔刀真空波</style>，每次施放<linktext=1584><style=\"ItemQuality_5\">坠龙闪</style></linktext>、<linktext=1585><style=\"ItemQuality_5\">神影斩</style></linktext>时，可叠加的<style=\"accent-gn\">雷压</style>提升至<style=\"accent-gn\">4</style>层，<style=\"accent-gn\">雷压</style>最多可叠加<style=\"accent-gn\">8</style>层。<br>雷切施放速度大幅提升。"
     },
     "148": {
       "name": "超高出力精进",
@@ -60732,6 +60768,211 @@
     }
   },
   "battleImagines": {
+    "3894": {
+      "name": "暴风龙维鲁德拉",
+      "dialogue": "风暴……来临！",
+      "activeSkillName": "奥义！龙威解放",
+      "description": "<style=\"accent-gn\">召唤</style>暴风龙维鲁德拉·特恩佩斯特，造成<style=\"magic\">魔法伤害</style>。<br>技能释放后，一段时间内你<style=\"accent-gn\">当前选择的属性</style>获得提升。",
+      "passiveBufDescriptions": [
+        [
+          "可选择暴击、急速、幸运、精通、全能中任意一个属性值+<style=\"accent-gn\">35840</style>。<br>技能装载时默认选中暴击，非战斗状态下，每次释放当前共鸣技能，将依次切换急速、幸运、精通、全能；释放其他技能5秒内或进入战斗状态后，则无法再进行属性切换。",
+          "可选择暴击、急速、幸运、精通、全能中任意一个属性值+<style=\"accent-gn\">46592</style>。<br>技能装载时默认选中暴击，非战斗状态下，每次释放当前共鸣技能，将依次切换急速、幸运、精通、全能；释放其他技能5秒内或进入战斗状态后，则无法再进行属性切换。",
+          "可选择暴击、急速、幸运、精通、全能中任意一个属性值+<style=\"accent-gn\">57344</style>。<br>技能装载时默认选中暴击，非战斗状态下，每次释放当前共鸣技能，将依次切换急速、幸运、精通、全能；释放其他技能5秒内或进入战斗状态后，则无法再进行属性切换。",
+          "可选择暴击、急速、幸运、精通、全能中任意一个属性值+<style=\"accent-gn\">68096</style>。<br>技能装载时默认选中暴击，非战斗状态下，每次释放当前共鸣技能，将依次切换急速、幸运、精通、全能；释放其他技能5秒内或进入战斗状态后，则无法再进行属性切换。",
+          "可选择暴击、急速、幸运、精通、全能中任意一个属性值+<style=\"accent-gn\">78848</style>。<br>技能装载时默认选中暴击，非战斗状态下，每次释放当前共鸣技能，将依次切换急速、幸运、精通、全能；释放其他技能5秒内或进入战斗状态后，则无法再进行属性切换。",
+          "可选择暴击、急速、幸运、精通、全能中任意一个属性值+<style=\"accent-gn\">89600</style>。<br>技能装载时默认选中暴击，非战斗状态下，每次释放当前共鸣技能，将依次切换急速、幸运、精通、全能；释放其他技能5秒内或进入战斗状态后，则无法再进行属性切换。"
+        ]
+      ],
+      "activeEffectParams": [
+        [
+          "总伤害",
+          [
+            "1050%物/魔攻击力+105 (破韧值:98)",
+            "1207.5%物/魔攻击力+105 (破韧值:98)",
+            "1365%物/魔攻击力+105 (破韧值:98)",
+            "1522.5%物/魔攻击力+105 (破韧值:98)",
+            "1680%物/魔攻击力+105 (破韧值:98)",
+            "1837.5%物/魔攻击力+105 (破韧值:98)"
+          ]
+        ],
+        [
+          "选中属性提升",
+          [
+            "10%",
+            "12%",
+            "14%",
+            "16%",
+            "18%",
+            "20%"
+          ]
+        ],
+        [
+          "持续时间",
+          [
+            "20秒",
+            "20秒",
+            "20秒",
+            "20秒",
+            "20秒",
+            "20秒"
+          ]
+        ],
+        [
+          "冷却时间",
+          [
+            "120秒",
+            "120秒",
+            "120秒",
+            "100秒",
+            "100秒",
+            "80秒"
+          ]
+        ]
+      ],
+      "skillLabel": [
+        "共鸣技能",
+        "魔法",
+        "直接伤害",
+        "暴击",
+        "幸运",
+        "急速",
+        "精通",
+        "全能"
+      ]
+    },
+    "3896": {
+      "name": "利姆鲁",
+      "dialogue": "魔王利姆鲁！参上",
+      "activeSkillName": "奥义！利姆鲁之姿",
+      "description": "<style=\"accent-gn\">变身为</style>利姆鲁，替换全新的技能模组的同时，获得<linktext=1230><style=\"ItemQuality_5\">能力重构</style></linktext>。<br>被动·魔素回流：拥有<style=\"accent-gn\">6</style>枚魔素核，初始均为蓝核。<br>被动·灵魂挚友：变身利姆鲁时，若同时装载<style=\"accent-gn\">奥义！龙威解放</style>，则允许变身状态下同时携带该战斗幻想。<br><style=\"accent-gn\">魔钢剑术</style>：朝前方斩击造成<style=\"physical\">物理伤害</style>，技能共<style=\"accent-gn\">3</style>段，第<style=\"accent-gn\">3</style>段伤害释放后可将至多<style=\"accent-gn\">2</style>枚黑核恢复为蓝核。<br>①<style=\"accent-gn\">黑炎突进斩</style>：需要消耗<style=\"accent-gn\">2</style>枚蓝核并将其转化为等量黑核，前冲挥刀攻击冲向目标造成<style=\"physical\">物理伤害</style>。累计将<style=\"accent-gn\">8</style>枚蓝核转化为黑核后，获得额外派生技<style=\"accent-gn\">炎光贯流</style>。<br><style=\"accent-gn\">炎光贯流</style>：需要消耗<style=\"accent-gn\">4</style>枚蓝核并将其转化为等量黑核，造成高额<style=\"physical\">物理伤害</style>。本技能造成的蓝核转化不计入派生进度。<br>②<style=\"accent-gn\">分身体</style>：在敌方目标附近召唤1个分身体，最多持续<style=\"accent-gn\">16</style>秒，并获得<style=\"accent-gn\">魔素共鸣</style>。分身体存续期间，仅会跟随本体同步释放普通攻击、黑炎突进斩及其额外派生技炎光贯流，分身体消失时，将清除未使用的<style=\"accent-gn\">魔素共鸣</style>。<br><style=\"accent-gn\">魔素共鸣</style>：可抉择下一次释放<style=\"accent-gn\">魔钢剑术</style>引发的魔素核变化会额外生效一次或下一次释放<style=\"accent-gn\">黑炎突进斩</style>时获得1层充能，持续<style=\"accent-gn\">12</style>秒。<br>③<style=\"accent-gn\">神之怒</style>：在空中凝聚水体形成透镜，汇聚太阳光， 并将集中的光束倾射至指定区域，对范围内的敌方目标持续造成大量<style=\"physical\">物理伤害</style>，并将所有黑核恢复为蓝核。若释放时拥有<style=\"accent-gn\">6</style>枚黑核，则返还一定比例基础冷却时间。",
+      "activeEffectParams": [
+        [
+          "变身冷却时间",
+          [
+            "20秒",
+            "20秒",
+            "20秒",
+            "20秒",
+            "20秒",
+            "20秒"
+          ]
+        ],
+        [
+          "「普通攻击」<br>普通攻击一段",
+          [
+            "400%物/魔攻击力+20",
+            "543.9%物/魔攻击力+20",
+            "688%物/魔攻击力+20",
+            "832%物/魔攻击力+20",
+            "976%物/魔攻击力+20",
+            "1120%物/魔攻击力+20"
+          ]
+        ],
+        [
+          "普通攻击二段",
+          [
+            "480%物/魔攻击力+24",
+            "652.7%物/魔攻击力+24",
+            "825.6%物/魔攻击力+24",
+            "998.4%物/魔攻击力+24",
+            "1171.2%物/魔攻击力+24",
+            "1344%物/魔攻击力+24"
+          ]
+        ],
+        [
+          "普通攻击三段",
+          [
+            "720%物/魔攻击力+36",
+            "979.1%物/魔攻击力+36",
+            "1238.4%物/魔攻击力+36",
+            "1497.6%物/魔攻击力+36",
+            "1756.8%物/魔攻击力+36",
+            "2016%物/魔攻击力+36"
+          ]
+        ],
+        [
+          "「黑炎突进斩」<br>黑炎突进斩伤害",
+          [
+            "3800%物/魔攻击力+190",
+            "5167.9%物/魔攻击力+190",
+            "6536%物/魔攻击力+190",
+            "7904%物/魔攻击力+190",
+            "9272%物/魔攻击力+190",
+            "10640%物/魔攻击力+190"
+          ]
+        ],
+        [
+          "黑炎突进斩可充能2层<br>黑炎突进斩充能时间",
+          [
+            "6秒",
+            "6秒",
+            "6秒",
+            "6秒",
+            "6秒",
+            "6秒"
+          ]
+        ],
+        [
+          "炎光贯流单次伤害",
+          [
+            "1300%物/魔攻击力+65",
+            "1767.9%物/魔攻击力+65",
+            "2236%物/魔攻击力+65",
+            "2704%物/魔攻击力+65",
+            "3172%物/魔攻击力+65",
+            "3640%物/魔攻击力+65"
+          ]
+        ],
+        [
+          "「分身体」<br>分身体冷却时间",
+          [
+            "30秒",
+            "30秒",
+            "30秒",
+            "30秒",
+            "30秒",
+            "30秒"
+          ]
+        ],
+        [
+          "「神之怒」<br>神之怒伤害",
+          [
+            "9000%物/魔攻击力+450",
+            "12239%物/魔攻击力+450",
+            "15480%物/魔攻击力+450",
+            "18720%物/魔攻击力+450",
+            "21960%物/魔攻击力+450",
+            "25199%物/魔攻击力+450"
+          ]
+        ],
+        [
+          "神之怒返还冷却时间",
+          [
+            "25%",
+            "30%",
+            "35%",
+            "40%",
+            "45%",
+            "50%"
+          ]
+        ],
+        [
+          "神之怒冷却时间",
+          [
+            "60秒",
+            "60秒",
+            "60秒",
+            "60秒",
+            "60秒",
+            "60秒"
+          ]
+        ]
+      ],
+      "skillLabel": [
+        "共鸣技能",
+        "物理"
+      ]
+    },
     "3898": {
       "name": "溪谷斗技者",
       "dialogue": "风如刀割！",
@@ -67020,6 +67261,18 @@
     "135": {
       "stageName": "职业一阶",
       "typeName": null
+    },
+    "136": {
+      "stageName": "职业一阶",
+      "typeName": null
+    },
+    "137": {
+      "stageName": "职业一阶",
+      "typeName": null
+    },
+    "138": {
+      "stageName": "职业一阶",
+      "typeName": null
     }
   },
   "moduleEffects": {
@@ -67306,6 +67559,8 @@
     "90259": "全子弹大小",
     "90260": "全子弹大小",
     "90261": "全子弹大小",
+    "90269": "全子弹大小",
+    "90270": "全子弹大小",
     "90300": "全子弹大小",
     "90301": "全子弹大小",
     "90302": "全子弹大小",
@@ -67496,6 +67751,7 @@
     "2033160": "效果：暗元素抗性<style=\"accent-gn\">+{*Decision.unmarknormal(2)*}</style> （持续<style=\"accent-gn\">10</style>分钟，重复使用可叠加时间，上限<style=\"accent-gn\">720</style>分钟）",
     "2033170": "效果：物理增效强度<style=\"accent-gn\">+{*Decision.unmarknormal(2)*}</style> （持续<style=\"accent-gn\">10</style>分钟，重复使用可叠加时间，上限<style=\"accent-gn\">720</style>分钟）",
     "2033180": "效果：魔法增效强度<style=\"accent-gn\">+{*Decision.unmarknormal(2)*}</style> （持续<style=\"accent-gn\">10</style>分钟，重复使用可叠加时间，上限<style=\"accent-gn\">720</style>分钟）",
+    "2110195": "可选择暴击、急速、幸运、精通、全能中任意一个属性值+<style=\"accent-gn\">{*Decision.unmarknormal(1)*}</style>。 技能装载时默认选中暴击，非战斗状态下，每次释放当前共鸣技能，将依次切换急速、幸运、精通、全能；释放其他技能5秒内或进入战斗状态后，则无法再进行属性切换。",
     "2200010": "敬请期待",
     "2200020": "施放<style=\"accent-gn\">专精技能</style>时可获得<style=\"accent-gn\">3</style>点<linktext=1167><style=\"ItemQuality_5\">刀意</style></linktext>。",
     "2200030": "每<style=\"accent-gn\">8</style>点<style=\"accent-gn\">敏捷</style>提供<style=\"accent-gn\">1</style>点物理攻击力。",
@@ -67541,7 +67797,7 @@
     "2200460": "以任何方式获取的暴击几率提升<style=\"accent-gn\">12%</style>，但是以任何方式获取的幸运几率都降低<style=\"accent-gn\">10%</style>。",
     "2200470": "<linktext=1167><style=\"ItemQuality_5\">刀意</style></linktext>大于等于<style=\"accent-gn\">100</style>时<linktext=1501><style=\"ItemQuality_5\">一闪</style></linktext>、<linktext=1554><style=\"ItemQuality_5\">飞雷神</style></linktext>及其强化技能（<linktext=1584><style=\"ItemQuality_5\">坠龙闪</style></linktext>、<linktext=1585><style=\"ItemQuality_5\">神影斩</style></linktext>）暴击+<style=\"accent-gn\">10%</style>、雷元素伤害+<style=\"accent-gn\">20%</style>。 当<linktext=1167><style=\"ItemQuality_5\">刀意</style></linktext>大于等于<style=\"accent-gn\">100</style>时，<linktext=1501><style=\"ItemQuality_5\">一闪</style></linktext>、<linktext=1554><style=\"ItemQuality_5\">飞雷神</style></linktext>的施放速度大幅提升。",
     "2200480": "<style=\"accent-gn\">专精技能</style>、<style=\"accent-gn\">特殊攻击</style>造成伤害时每多消耗<style=\"accent-gn\">1</style>枚<linktext=1104><style=\"ItemQuality_5\">雷之印</style></linktext>，获得<style=\"accent-gn\">1.5%</style>雷元素加成。",
-    "2200490": "每次施放<linktext=1584><style=\"ItemQuality_5\">坠龙闪</style></linktext>、<linktext=1585><style=\"ItemQuality_5\">神影斩</style></linktext>叠加<style=\"accent-gn\">4</style>层<style=\"accent-gn\">雷压</style>，<style=\"accent-gn\">雷压</style>最多可叠加<style=\"accent-gn\">8</style>层。 雷切施放速度大幅提升。",
+    "2200490": "强化<style=\"accent-gn\">拔刀真空波</style>，每次施放<linktext=1584><style=\"ItemQuality_5\">坠龙闪</style></linktext>、<linktext=1585><style=\"ItemQuality_5\">神影斩</style></linktext>时，可叠加的<style=\"accent-gn\">雷压</style>提升至<style=\"accent-gn\">4</style>层，<style=\"accent-gn\">雷压</style>最多可叠加<style=\"accent-gn\">8</style>层。 雷切施放速度大幅提升。",
     "2200500": "<linktext=1556><style=\"ItemQuality_5\">超高出力</style></linktext>冷却时间-<style=\"accent-gn\">30%</style>。",
     "2200510": "<linktext=1500><style=\"ItemQuality_5\">居合斩</style></linktext>造成暴击伤害时，当前<linktext=1167><style=\"ItemQuality_5\">刀意</style></linktext>如果大于<style=\"accent-gn\">20</style>点，触发<linktext=1100><style=\"ItemQuality_5\">雷击</style></linktext>（每次<linktext=1500><style=\"ItemQuality_5\">居合斩</style></linktext>最多触发一次）。",
     "2200520": "<linktext=1104><style=\"ItemQuality_5\">雷之印</style></linktext>上限+<style=\"accent-gn\">1</style>。",
@@ -70186,6 +70442,10 @@
     "1228": {
       "name": "幻灭冲击",
       "description": "造成<style=\"accent-gn\">4000%</style>*祈愿强度的固定伤害。"
+    },
+    "1230": {
+      "name": "能力重构",
+      "description": "每<style=\"accent-gn\">2</style>点力量、智力、敏捷，转化为<style=\"accent-gn\">1</style>点攻击力<br>每<style=\"accent-gn\">1</style>点耐力转化为<style=\"accent-gn\">8</style>点生命上限<br>每<style=\"accent-gn\">1%</style>急速转化为<style=\"accent-gn\">1%</style>攻击速度和<style=\"accent-gn\">1.5%</style>黑炎突进斩冷却速度<br>每<style=\"accent-gn\">1%</style>全能提高<style=\"accent-gn\">0.35%</style>造成伤害、治疗和施加护盾时的百分比加成，以及<style=\"accent-gn\">0.15%</style>受到伤害时的伤害减免<br>每<style=\"accent-gn\">1%</style>精通转化为<style=\"accent-gn\">1.85%</style>黑炎突进斩和炎光贯流元素伤害"
     },
     "1500": {
       "name": "居合斩",

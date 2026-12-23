@@ -56749,6 +56749,34 @@
         "Resonance Skill"
       ]
     },
+    "2701": {
+      "name": "场地标记01",
+      "description": "场地标记01",
+      "skillLabel": [
+        "Resonance Skill"
+      ]
+    },
+    "2704": {
+      "name": "场地标记01",
+      "description": "场地标记01",
+      "skillLabel": [
+        "Resonance Skill"
+      ]
+    },
+    "2705": {
+      "name": "场地标记01",
+      "description": "场地标记01",
+      "skillLabel": [
+        "Resonance Skill"
+      ]
+    },
+    "2706": {
+      "name": "场地标记01",
+      "description": "场地标记01",
+      "skillLabel": [
+        "Resonance Skill"
+      ]
+    },
     "3011": {
       "name": "Mocking Roar",
       "description": "<linktext=1092><style=\"ItemQuality_5\">Taunts</style></linktext> the target, greatly increasing Aggro against them for <style=\"accent-gn\">5</style>s.<br><br><style=\"accent-gn\">This skill is unaffected by CD effects</style>.",
@@ -57425,6 +57453,10 @@
         "Increases Crit DMG",
         "Increases Crit DMG"
       ]
+    },
+    "16": {
+      "name": "",
+      "intro": ""
     }
   },
   "parts": {
@@ -60732,6 +60764,211 @@
     }
   },
   "battleImagines": {
+    "3894": {
+      "name": "Storm Dragon Veldora",
+      "dialogue": "",
+      "activeSkillName": "Arcane! Dragon Unleashed",
+      "description": "<style=\"accent-gn\">Summons</style> Storm Dragon Veldora Tempest to deal <style=\"magic\">Magic DMG</style>.<br>After casting, temporarily increases your <style=\"accent-gn\">currently selected attribute</style>.",
+      "passiveBufDescriptions": [
+        [
+          "Choose one of Crit, Haste, Luck, Mastery, or Versatility to gain <style=\"accent-gn\">+35840</style>.<br>Crit is selected by default when the skill is equipped. Out of combat, each activation of the current Resonance Skill switches to the next attribute in order: Haste, Luck, Mastery, then Versatility. Attributes can no longer be switched within 5s of casting another skill or after entering combat.",
+          "Choose one of Crit, Haste, Luck, Mastery, or Versatility to gain <style=\"accent-gn\">+46592</style>.<br>Crit is selected by default when the skill is equipped. Out of combat, each activation of the current Resonance Skill switches to the next attribute in order: Haste, Luck, Mastery, then Versatility. Attributes can no longer be switched within 5s of casting another skill or after entering combat.",
+          "Choose one of Crit, Haste, Luck, Mastery, or Versatility to gain <style=\"accent-gn\">+57344</style>.<br>Crit is selected by default when the skill is equipped. Out of combat, each activation of the current Resonance Skill switches to the next attribute in order: Haste, Luck, Mastery, then Versatility. Attributes can no longer be switched within 5s of casting another skill or after entering combat.",
+          "Choose one of Crit, Haste, Luck, Mastery, or Versatility to gain <style=\"accent-gn\">+68096</style>.<br>Crit is selected by default when the skill is equipped. Out of combat, each activation of the current Resonance Skill switches to the next attribute in order: Haste, Luck, Mastery, then Versatility. Attributes can no longer be switched within 5s of casting another skill or after entering combat.",
+          "Choose one of Crit, Haste, Luck, Mastery, or Versatility to gain <style=\"accent-gn\">+78848</style>.<br>Crit is selected by default when the skill is equipped. Out of combat, each activation of the current Resonance Skill switches to the next attribute in order: Haste, Luck, Mastery, then Versatility. Attributes can no longer be switched within 5s of casting another skill or after entering combat.",
+          "Choose one of Crit, Haste, Luck, Mastery, or Versatility to gain <style=\"accent-gn\">+89600</style>.<br>Crit is selected by default when the skill is equipped. Out of combat, each activation of the current Resonance Skill switches to the next attribute in order: Haste, Luck, Mastery, then Versatility. Attributes can no longer be switched within 5s of casting another skill or after entering combat."
+        ]
+      ],
+      "activeEffectParams": [
+        [
+          "Total DMG",
+          [
+            "1050% ATK/MATK +105 (Resilience Break:98)",
+            "1207.5% ATK/MATK +105 (Resilience Break:98)",
+            "1365% ATK/MATK +105 (Resilience Break:98)",
+            "1522.5% ATK/MATK +105 (Resilience Break:98)",
+            "1680% ATK/MATK +105 (Resilience Break:98)",
+            "1837.5% ATK/MATK +105 (Resilience Break:98)"
+          ]
+        ],
+        [
+          "Selected Attribute Bonus",
+          [
+            "10%",
+            "12%",
+            "14%",
+            "16%",
+            "18%",
+            "20%"
+          ]
+        ],
+        [
+          "Duration",
+          [
+            "20s",
+            "20s",
+            "20s",
+            "20s",
+            "20s",
+            "20s"
+          ]
+        ],
+        [
+          "Cooldown",
+          [
+            "120s",
+            "120s",
+            "120s",
+            "100s",
+            "100s",
+            "80s"
+          ]
+        ]
+      ],
+      "skillLabel": [
+        "Resonance Skill",
+        "Magic",
+        "Direct DMG",
+        "Crit",
+        "Luck",
+        "Haste",
+        "Mastery",
+        "Versatility"
+      ]
+    },
+    "3896": {
+      "name": "Rimuru",
+      "dialogue": "",
+      "activeSkillName": "Arcane! Rimuru's Form",
+      "description": "<style=\"accent-gn\">Transforms into Rimuru</style>, replacing your skill set while gaining <linktext=1230><style=\"ItemQuality_5\">Ability Reconstruction</style></linktext>.<br>Passive - Magicule Reflux: Has <style=\"accent-gn\">6</style> Magicule Cores, all of which start as Blue Cores.<br>Passive - Soul Friend: When transformed into Rimuru, if <style=\"accent-gn\">Arcane! Dragon Unleashed</style> is also equipped, that Battle Imagine remains available while transformed.<br><style=\"accent-gn\">Magisteel Swordsmanship</style>: Slashes forward to deal <style=\"physical\">Attack DMG</style>. This skill has <style=\"accent-gn\">3</style> hits. After the third hit, restores up to <style=\"accent-gn\">2</style> Black Cores to Blue Cores.<br>① <style=\"accent-gn\">Blackflame Rush</style>: Consumes <style=\"accent-gn\">2</style> Blue Cores, converting them into an equal number of Black Cores. Rushes forward and slashes at the target to deal <style=\"physical\">Attack DMG</style>. After converting a total of <style=\"accent-gn\">8</style> Blue Cores into Black Cores, unlocks the additional follow-up skill, <style=\"accent-gn\">Solarshine Torrent</style>.<br><style=\"accent-gn\">Solarshine Torrent</style>: Consumes <style=\"accent-gn\">4</style> Blue Cores, converting them into an equal number of Black Cores, to deal massive <style=\"physical\">Attack DMG</style>. Blue Core conversions from this skill do not count toward follow-up skill progression.<br>② <style=\"accent-gn\">Body Double</style>: Summons a Body Double near an enemy target for up to <style=\"accent-gn\">16s</style> and gains <style=\"accent-gn\">Magicule Resonance</style>. While the Body Double remains, it only mirrors your Basic Attacks, Blackflame Rush, and its additional follow-up skill, Solarshine Torrent. Any unused <style=\"accent-gn\">Magicule Resonance</style> is removed when the Body Double disappears.<br><style=\"accent-gn\">Magicule Resonance</style>: Choose to either make the Magicule Core change triggered by your next <style=\"accent-gn\">Magisteel Swordsmanship</style> take effect one additional time, or gain 1 charge on your next <style=\"accent-gn\">Blackflame Rush</style>. Lasts <style=\"accent-gn\">12s</style>.<br>③ <style=\"accent-gn\">Megiddo</style>: Condenses water in the air to form a lens that focuses sunlight, directing the concentrated beam onto a designated area to continuously deal massive <style=\"physical\">Attack DMG</style> to enemies within range and restoring all Black Cores to Blue Cores. If you have <style=\"accent-gn\">6</style> Black Cores when casting this skill, a portion of its base CD is refunded.",
+      "activeEffectParams": [
+        [
+          "Transformation Cooldown",
+          [
+            "20s",
+            "20s",
+            "20s",
+            "20s",
+            "20s",
+            "20s"
+          ]
+        ],
+        [
+          "[Basic Attack]<br>Basic Attack I",
+          [
+            "400% ATK/MATK +20",
+            "543.9% ATK/MATK +20",
+            "688% ATK/MATK +20",
+            "832% ATK/MATK +20",
+            "976% ATK/MATK +20",
+            "1120% ATK/MATK +20"
+          ]
+        ],
+        [
+          "Basic Attack II",
+          [
+            "480% ATK/MATK +24",
+            "652.7% ATK/MATK +24",
+            "825.6% ATK/MATK +24",
+            "998.4% ATK/MATK +24",
+            "1171.2% ATK/MATK +24",
+            "1344% ATK/MATK +24"
+          ]
+        ],
+        [
+          "Basic Attack III",
+          [
+            "720% ATK/MATK +36",
+            "979.1% ATK/MATK +36",
+            "1238.4% ATK/MATK +36",
+            "1497.6% ATK/MATK +36",
+            "1756.8% ATK/MATK +36",
+            "2016% ATK/MATK +36"
+          ]
+        ],
+        [
+          "[Blackflame Rush]<br>Blackflame Rush DMG",
+          [
+            "3800% ATK/MATK +190",
+            "5167.9% ATK/MATK +190",
+            "6536% ATK/MATK +190",
+            "7904% ATK/MATK +190",
+            "9272% ATK/MATK +190",
+            "10640% ATK/MATK +190"
+          ]
+        ],
+        [
+          "Blackflame Rush holds 2 charges<br>Blackflame Rush Charge Time",
+          [
+            "6s",
+            "6s",
+            "6s",
+            "6s",
+            "6s",
+            "6s"
+          ]
+        ],
+        [
+          "Solarshine Torrent DMG per Hit",
+          [
+            "1300% ATK/MATK +65",
+            "1767.9% ATK/MATK +65",
+            "2236% ATK/MATK +65",
+            "2704% ATK/MATK +65",
+            "3172% ATK/MATK +65",
+            "3640% ATK/MATK +65"
+          ]
+        ],
+        [
+          "[Body Double]<br>Body Double Cooldown",
+          [
+            "30s",
+            "30s",
+            "30s",
+            "30s",
+            "30s",
+            "30s"
+          ]
+        ],
+        [
+          "[Megiddo]<br>Megiddo DMG",
+          [
+            "9000% ATK/MATK +450",
+            "12239% ATK/MATK +450",
+            "15480% ATK/MATK +450",
+            "18720% ATK/MATK +450",
+            "21960% ATK/MATK +450",
+            "25199% ATK/MATK +450"
+          ]
+        ],
+        [
+          "Megiddo CD Refund",
+          [
+            "25%",
+            "30%",
+            "35%",
+            "40%",
+            "45%",
+            "50%"
+          ]
+        ],
+        [
+          "Megiddo Cooldown",
+          [
+            "60s",
+            "60s",
+            "60s",
+            "60s",
+            "60s",
+            "60s"
+          ]
+        ]
+      ],
+      "skillLabel": [
+        "Resonance Skill",
+        "Physical"
+      ]
+    },
     "3898": {
       "name": "Valley Brawler",
       "dialogue": "The wind cuts like a blade!",
@@ -67020,6 +67257,18 @@
     "135": {
       "stageName": "Expertise I",
       "typeName": null
+    },
+    "136": {
+      "stageName": null,
+      "typeName": null
+    },
+    "137": {
+      "stageName": null,
+      "typeName": null
+    },
+    "138": {
+      "stageName": null,
+      "typeName": null
     }
   },
   "moduleEffects": {
@@ -67306,6 +67555,8 @@
     "90259": "全子弹大小",
     "90260": "全子弹大小",
     "90261": "全子弹大小",
+    "90269": "全子弹大小",
+    "90270": "全子弹大小",
     "90300": "全子弹大小",
     "90301": "全子弹大小",
     "90302": "全子弹大小",
@@ -70186,6 +70437,10 @@
     "1228": {
       "name": "Disillusion Impact",
       "description": "Deals fixed damage equal to <style=\"accent-gn\">4000%</style> × Oath Strength."
+    },
+    "1230": {
+      "name": "Ability Reconstruction",
+      "description": "Every <style=\"accent-gn\">2</style> STR/INT/AGI converts to <style=\"accent-gn\">1</style> ATK.<br>Every <style=\"accent-gn\">1</style> Endurance converts to <style=\"accent-gn\">8</style> Max HP.<br>Every <style=\"accent-gn\">1%</style> Haste converts to <style=\"accent-gn\">1%</style> Attack Speed and <style=\"accent-gn\">1.5%</style> Blackflame Rush cooldown speed.<br>Every <style=\"accent-gn\">1%</style> Versatility grants +<style=\"accent-gn\">0.35%</style> DMG dealt, healing, and shield bonus, and +<style=\"accent-gn\">0.15%</style> DMG Reduction.<br>Every <style=\"accent-gn\">1%</style> Mastery grants +<style=\"accent-gn\">1.85%</style> elemental DMG for Blackflame Rush and Solarshine Torrent."
     },
     "1500": {
       "name": "Iaido Slash",

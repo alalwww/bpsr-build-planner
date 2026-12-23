@@ -866,5 +866,61 @@
     ],
     "showTalentStage": [],
     "talentColor": "#db8787"
+  },
+  "16": {
+    "id": 16,
+    "element": 1,
+    "talent": 1,
+    "isOpen": false,
+    "attackShow": [
+      [
+        0,
+        11330
+      ],
+      [
+        1,
+        11330
+      ]
+    ],
+    "strOrIntOrDexShow": [
+      [
+        0,
+        11030
+      ],
+      [
+        1,
+        11030
+      ]
+    ],
+    "icon": "profession_horizontal_01",
+    "normalAttackSkill": [
+      2701
+    ],
+    "specialSkill": [
+      2704
+    ],
+    "ultimateSkill": [
+      2706
+    ],
+    "normalSkill": [
+      2705
+    ],
+    "talentSkill": [],
+    "roleSkill": [
+      3611,
+      3612,
+      3613,
+      3614,
+      3021,
+      3022,
+      3023,
+      3024,
+      3025,
+      3026,
+      3027,
+      3028
+    ],
+    "showTalentStage": [],
+    "talentColor": "#db8787"
   }
 }

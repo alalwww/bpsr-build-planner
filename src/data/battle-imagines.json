@@ -1,4 +1,93 @@
 {
+  "3894": {
+    "id": 3894,
+    "rarityType": 2,
+    "seasonId": 4,
+    "classification": 4,
+    "icon": "skill_aoyi_skill_icon_102",
+    "showSkillType": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "maxRank": 5,
+    "skillId": 1200,
+    "baseFv": 298,
+    "fightValues": [
+      89,
+      179,
+      328,
+      418,
+      597
+    ],
+    "bufPassiveEffects": [
+      [
+        2110195,
+        [
+          35840
+        ],
+        [
+          46592
+        ],
+        [
+          57344
+        ],
+        [
+          68096
+        ],
+        [
+          78848
+        ],
+        [
+          89600
+        ]
+      ]
+    ]
+  },
+  "3896": {
+    "id": 3896,
+    "rarityType": 2,
+    "seasonId": 4,
+    "classification": 4,
+    "icon": "skill_aoyi_skill_icon_101",
+    "showSkillType": [
+      9,
+      101
+    ],
+    "maxRank": 5,
+    "skillId": 1199,
+    "baseFv": 298,
+    "fightValues": [
+      89,
+      179,
+      328,
+      418,
+      597
+    ],
+    "passiveEffects": [
+      [
+        11334,
+        720,
+        936,
+        1152,
+        1368,
+        1584,
+        1800
+      ],
+      [
+        11344,
+        720,
+        936,
+        1152,
+        1368,
+        1584,
+        1800
+      ]
+    ]
+  },
   "3898": {
     "id": 3898,
     "rarityType": 1,
@@ -11,7 +100,7 @@
     ],
     "maxRank": 5,
     "skillId": 2962,
-    "baseFv": 0,
+    "baseFv": 149,
     "fightValues": [
       44,
       89,
@@ -61,7 +150,7 @@
     ],
     "maxRank": 5,
     "skillId": 2961,
-    "baseFv": 0,
+    "baseFv": 149,
     "fightValues": [
       44,
       89,
@@ -3729,7 +3818,7 @@
     "classification": 4,
     "icon": "skill_aoyi_skill_icon_086",
     "showSkillType": [
-      9,
+      10,
       101
     ],
     "maxRank": 5,
@@ -3779,11 +3868,11 @@
     "classification": 4,
     "icon": "skill_aoyi_skill_icon_085",
     "showSkillType": [
-      10,
+      9,
       101
     ],
     "maxRank": 5,
-    "skillId": 1202,
+    "skillId": 1201,
     "baseFv": 298,
     "fightValues": [
       89,

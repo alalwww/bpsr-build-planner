@@ -1043,6 +1043,30 @@
     "skillType": 1,
     "maxRank": 0
   },
+  "2701": {
+    "id": 2701,
+    "icon": "ui/textures/skill_ip008x01/ip008x01_skill_atk",
+    "skillType": 0,
+    "maxRank": 0
+  },
+  "2704": {
+    "id": 2704,
+    "icon": "ui/textures/skill_ip008x01/ip008x01_skill_skill01",
+    "skillType": 5,
+    "maxRank": 0
+  },
+  "2705": {
+    "id": 2705,
+    "icon": "ui/textures/skill_ip008x01/ip008x01_skill_skill02",
+    "skillType": 1,
+    "maxRank": 0
+  },
+  "2706": {
+    "id": 2706,
+    "icon": "ui/textures/skill_ip008x01/ip008x01_skill_ult",
+    "skillType": 1,
+    "maxRank": 0
+  },
   "3011": {
     "id": 3011,
     "icon": "ui/textures/dutyskill/skill_sc_02",

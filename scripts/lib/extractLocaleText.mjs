@@ -1,5 +1,6 @@
 import { basename } from 'node:path';
 import { readTable } from './read-table.mjs';
+import { TEXT_FALLBACKS } from './textFallbacks.mjs';
 
 // SkillAttrDes の formula 空欄行のうち、リキャスト系として扱うラベル(完全一致)。
 // PVECoolTime とランク別短縮ルールで値を解決する。
@@ -22,8 +23,10 @@ const COOLDOWN_ATTR_LABELS = new Set([
 
 // リキャスト短縮が適用されないイマジン(ゲーム内確認)。
 // 3910=虚蝕オーガ(60秒固定)、3949/3982/3983=変身型(変身リキャスト20秒固定)。
+// 3896(リムル)も同じ変身型でデータ上もリキャスト短縮の定義がないため対象外とする(グローバル版
+// パッチノートのG0も20秒。G3以降はゲーム内未確認)。
 // 英語版の変身型はラベルが plain な CD のため、ラベルでなく ID で除外する。
-const CD_REDUCTION_EXEMPT_AOYI_IDS = new Set([3910, 3949, 3982, 3983]);
+const CD_REDUCTION_EXEMPT_AOYI_IDS = new Set([3896, 3910, 3949, 3982, 3983]);
 
 // クールタイム表示の秒サフィックス(SkillAttrDes 内のリテラル表記に合わせる)。
 const SECONDS_SUFFIX = {
@@ -194,6 +197,10 @@ const IMAGINE_EFFECT_VALUE_MAP = {
   3994: { 1: ['attr', 'percent'] },
   3995: { 0: ['attr', 'percent'] },
   3996: { 3: ['attr', 'percent'] },
+  // --- コラボ(リムル/ヴェルドラ)。データからの推定で、ゲーム内表示とは未照合。
+  // 3896: cd2706 は「神之怒」(スキル2706)のリキャスト短縮。説明文に「一定割合」とあるため%とする。
+  3894: { 1: ['attrPer', 'percent'] },
+  3896: { 9: ['cd2706', 'percent'] },
 };
 
 // AttrDescription.json のテキストから表示名を抽出する。
@@ -1093,9 +1100,13 @@ export function extractLocaleText(
     }
   }
 
+  // 元データが空文字の項目だけを補う(textFallbacks.mjs 参照)
+  const textFallbacks = TEXT_FALLBACKS[basename(langDir)] ?? {};
+
   const battleImagines = {};
   for (const entry of Object.values(aoyiTable)) {
     const sk = skillTable[String(entry.Id)];
+    const fallback = textFallbacks.battleImagines?.[entry.Id];
     const r0Params = entry.BuffPar?.[0] ?? [];
     const rankBufPar = aoyiRankBufPar[entry.Id] ?? {};
 
@@ -1103,7 +1114,10 @@ export function extractLocaleText(
     const r0Type3 = (entry.TransformationType || []).filter(([t]) => t === 3);
     const passiveBufDescriptions = r0Type3
       .map(([, buffId]) => {
-        const template = attrDescTable[String(buffId)]?.Description || '';
+        const template =
+          attrDescTable[String(buffId)]?.Description ||
+          textFallbacks.attrDescriptions?.[buffId] ||
+          '';
         if (!template) return null;
         const rendered = [];
         for (let rank = 0; rank <= 5; rank++) {
@@ -1124,7 +1138,8 @@ export function extractLocaleText(
     if (effectEntry?.SkillAttrDes) {
       const secSuffix = SECONDS_SUFFIX[basename(langDir)] ?? '秒';
       const valueMap = IMAGINE_EFFECT_VALUE_MAP[entry.Id] ?? {};
-      effectEntry.SkillAttrDes.forEach(([label, formula], rowIdx) => {
+      effectEntry.SkillAttrDes.forEach((row, rowIdx) => {
+        const [label, formula] = row[0] ? row : (fallback?.skillAttrDes?.[rowIdx] ?? row);
         if (!label) return;
         const vals = [];
         if (formula) {
@@ -1149,11 +1164,14 @@ export function extractLocaleText(
 
     const imagineSkillLabel = resolveSkillLabel(sk?.EffectIDs);
 
+    const activeSkillName = sk?.Name || fallback?.activeSkillName;
+    const description = sk?.Desc || fallback?.description;
+
     battleImagines[entry.Id] = {
-      name: entry.ResonanceObject,
+      name: entry.ResonanceObject || fallback?.name || '',
       dialogue: entry.Dialogue || '',
-      ...(sk?.Name ? { activeSkillName: sk.Name } : {}),
-      ...(sk?.Desc ? { description: sk.Desc } : {}),
+      ...(activeSkillName ? { activeSkillName } : {}),
+      ...(description ? { description } : {}),
       ...(passiveBufDescriptions.length > 0 ? { passiveBufDescriptions } : {}),
       ...(activeEffectParams.length > 0 ? { activeEffectParams } : {}),
       ...(imagineSkillLabel.length > 0 ? { skillLabel: imagineSkillLabel } : {}),
@@ -1252,7 +1270,11 @@ export function extractLocaleText(
       if (!e.Id) continue;
       const description =
         e.Description || (e.Type === 2 && e.Par ? (skillTable[String(e.Par)]?.Desc ?? '') : '');
-      if (!description) continue;
+      if (!description) {
+        const fallback = textFallbacks.textDescriptions?.[e.Id];
+        if (fallback) textDescs[e.Id] = fallback;
+        continue;
+      }
       textDescs[e.Id] = { name: e.Text || '', description };
     }
   } catch (_) {}

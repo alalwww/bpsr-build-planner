@@ -224,7 +224,7 @@ function extractSkills(langDir, referencedSkillIds) {
 }
 
 // battle-imagines.json: SkillAoyiTable の全エントリ。
-//   id: エントリID (3901-3983)
+//   id: エントリID (S4以降は3900未満のIDも使われる)
 //   rarityType: 1=エリート(bg_on_1), 2=ボス/キャラ(bg_on_2)
 //   seasonId: SkillAoyiTable.SeasonId (1=S1, 2=S2, 3=S3)
 //   classification: SkillAoyiTable.Classification (1=紫品質, 2=通常橙品質,
@@ -242,9 +242,11 @@ function extractBattleImagines(langDir) {
   const skillFightLevelTable = readTable(langDir, 'SkillFightLevelTable');
 
   // SkillFightLevelTable から各SkillId の Level=1 FightValue をインデックス化 (= G0ベースFV)
+  // (イマジンのSkillIdはSkillAoyiTable.Idと同一。IDの範囲ではなく実際のエントリで絞る)
+  const aoyiIds = new Set(Object.values(aoyiTable).map((entry) => entry.Id));
   const baseFvBySkillId = {};
   for (const entry of Object.values(skillFightLevelTable)) {
-    if (entry.Level === 1 && entry.SkillId >= 3900) {
+    if (entry.Level === 1 && aoyiIds.has(entry.SkillId)) {
       baseFvBySkillId[entry.SkillId] = entry.FightValue ?? 0;
     }
   }

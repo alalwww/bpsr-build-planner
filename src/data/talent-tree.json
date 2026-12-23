@@ -20575,6 +20575,38 @@
         "recommendModEffectId": [],
         "mainAttrShow": []
       }
+    ],
+    "16": [
+      {
+        "id": 136,
+        "stage": 0,
+        "bdType": 0,
+        "rootId": 0,
+        "recommendTalent": [],
+        "factor": 3,
+        "recommendModEffectId": [],
+        "mainAttrShow": []
+      },
+      {
+        "id": 137,
+        "stage": 1,
+        "bdType": 0,
+        "rootId": 0,
+        "recommendTalent": [],
+        "factor": 3,
+        "recommendModEffectId": [],
+        "mainAttrShow": []
+      },
+      {
+        "id": 138,
+        "stage": 1,
+        "bdType": 1,
+        "rootId": 0,
+        "recommendTalent": [],
+        "factor": 3,
+        "recommendModEffectId": [],
+        "mainAttrShow": []
+      }
     ]
   },
   "treeNodesByWeaponType": {

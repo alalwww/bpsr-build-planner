@@ -50058,7 +50058,7 @@
     },
     "1922": {
       "name": "실드 배쉬",
-      "description": "<style=\"accent-gn\">분노</style>를 <style=\"accent-gn\">40pt</style> 소모해서 주위 적을 강타해 <style=\"physical\">물리 대미지</style>를 입힙니다. <style=\"accent-gn\">모래 결정</style>을 보유하고 있을 시, <style=\"accent-gn\">모래 결정</style>을 소모해 <style=\"accent-gn\">12</style></linktext>초 동안 모든 대미지를 흡수할 수 있는 <linktext=1035><style=\"ItemQuality_5\">실드</style>를 획득합니다. 소모한 <style=\"accent-gn\">모래 결정</style> <style=\"accent-gn\">1</style>개마다 획득 가능한 실드량이 증가합니다. 한 번에 최대 <style=\"accent-gn\">2</style>개의 <style=\"accent-gn\">모래 결정</style>을 소모할 수 있습니다(실드는 최대 체력의 <style=\"accent-gn\">150%</style>를 초과할 수 없습니다).<br><br><size=22><style=\"tipsYellow\">팁: 실드가 없을 시에 사용해서 실드 상태를 계속 유지하세요.</style></size>",
+      "description": "<style=\"accent-gn\">분노</style>를 <style=\"accent-gn\">40pt</style> 소모해서 주위 적을 강타해 <style=\"physical\">물리 대미지</style>를 입힙니다. <style=\"accent-gn\">모래 결정</style>을 보유하고 있을 시, <style=\"accent-gn\">모래 결정</style>을 소모해 <style=\"accent-gn\">12</style>초 동안 모든 대미지를 흡수할 수 있는 <linktext=1035><style=\"ItemQuality_5\">실드</style></linktext>를 획득합니다. 소모한 <style=\"accent-gn\">모래 결정</style> <style=\"accent-gn\">1</style>개마다 획득 가능한 실드량이 증가합니다. 한 번에 최대 <style=\"accent-gn\">2</style>개의 <style=\"accent-gn\">모래 결정</style>을 소모할 수 있습니다(실드는 최대 체력의 <style=\"accent-gn\">150%</style>를 초과할 수 없습니다).<br><br><size=22><style=\"tipsYellow\">팁: 실드가 없을 시에 사용해서 실드 상태를 계속 유지하세요.</style></size>",
       "skillLabel": [
         "특수 공격",
         "물리",
@@ -56522,7 +56522,7 @@
     },
     "2420": {
       "name": "결의의 빛",
-      "description": "승리를 결의한 뒤, 주위 <style=\"accent-gn\">10</style>m 내 적(가까운 적 우선)에게 <style=\"accent-gn\">5</style>개의 방패를 던져 <style=\"physical\">물리 대미지</style>를 입히고, 대상을 <linktext=1092><style=\"ItemQuality_5\">방해</style></linktext>합니다. 이후 <style=\"accent-gn\">2</style>초마다 방패를 <style=\"accent-gn\">1</style>회 투척하며 <style=\"accent-gn\">라이트 포스</style>를 <style=\"accent-gn\">10pt</style> 획득합니다. 또한 <style=\"accent-gn\">10</style>초 동안 받는 대미지를 감면합니다. 감면량은 자신의 최대 체력과 비례합니다. 지속 시간 동안 <style=\"accent-gn\">위험 스킬</style>에 자동 반격합니다.<br><br><size=22><style=\"tipsYellow\">팁: 시전 시 자원을 소모하지 않으며, 뛰어난 생존 능력을 가지고 있습니다. 일반적으로 전투 시작 시 가장 먼저 사용합니다.</style></size>",
+      "description": "승리를 결의한 뒤, 주위 <style=\"accent-gn\">10</style>m 내 적(가까운 적 우선)에게 <style=\"accent-gn\">5</style>개의 방패를 던져 <style=\"physical\">물리 대미지</style>를 입히고, 대상을 <linktext=3000><style=\"ItemQuality_5\">방해</style></linktext>합니다. 이후 <style=\"accent-gn\">2</style>초마다 방패를 <style=\"accent-gn\">1</style>회 투척하며 <style=\"accent-gn\">라이트 포스</style>를 <style=\"accent-gn\">10pt</style> 획득합니다. 또한 <style=\"accent-gn\">10</style>초 동안 받는 대미지를 감면합니다. 감면량은 자신의 최대 체력과 비례합니다. 지속 시간 동안 <style=\"accent-gn\">위험 스킬</style>에 자동 반격합니다.<br><br><size=22><style=\"tipsYellow\">팁: 시전 시 자원을 소모하지 않으며, 뛰어난 생존 능력을 가지고 있습니다. 일반적으로 전투 시작 시 가장 먼저 사용합니다.</style></size>",
       "skillLabel": [
         "마스터리 스킬",
         "방호"
@@ -56743,6 +56743,34 @@
       ]
     },
     "2606": {
+      "name": "场地标记01",
+      "description": "场地标记01",
+      "skillLabel": [
+        "공명 스킬"
+      ]
+    },
+    "2701": {
+      "name": "场地标记01",
+      "description": "场地标记01",
+      "skillLabel": [
+        "공명 스킬"
+      ]
+    },
+    "2704": {
+      "name": "场地标记01",
+      "description": "场地标记01",
+      "skillLabel": [
+        "공명 스킬"
+      ]
+    },
+    "2705": {
+      "name": "场地标记01",
+      "description": "场地标记01",
+      "skillLabel": [
+        "공명 스킬"
+      ]
+    },
+    "2706": {
       "name": "场地标记01",
       "description": "场地标记01",
       "skillLabel": [
@@ -57425,6 +57453,14 @@
         "치명타 대미지 증가",
         "치명타 대미지 증가"
       ]
+    },
+    "16": {
+      "name": "리무루",
+      "intro": "<color=#fcbe03>원거리</color> 전투에 능하며, 뛰어난 공격력을 지니고 있습니다.<br>멀리서 고빈도 공격으로 광범위의 적에게 타격을 줄 수 있습니다. <color=#fcbe03>각인 확률 보너스</color>를 높이면 발동 빈도가 증가합니다.<br>근거리에서 <color=#fcbe03>차징</color>해 강력한 폭발 대미지를 줄 수 있습니다. <color=#fcbe03>치명타 확률</color>을 높여 큰 수익을 얻을 수 있습니다.",
+      "masteryDes": [
+        "흑염 돌진참/염광 관류 원소 대미지 증가",
+        "흑염 돌진참/염광 관류 원소 대미지 증가"
+      ]
     }
   },
   "parts": {
@@ -57971,7 +58007,7 @@
     },
     "147": {
       "name": "뇌정의 위압",
-      "description": "<linktext=1584><style=\"ItemQuality_5\">용섬</style></linktext>, <linktext=1585><style=\"ItemQuality_5\">그림자 베기</style></linktext>를 시전할 때마다 <style=\"accent-gn\">뇌압</style>이 <style=\"accent-gn\">4</style>스택씩 중첩됩니다. <style=\"accent-gn\">뇌압</style>은 최대 <style=\"accent-gn\">8</style>스택까지 중첩 가능합니다.<br>뇌절의 시전 속도를 대폭 상승시킵니다."
+      "description": "<style=\"accent-gn\">발도 진공파</style>를 강화하여 <linktext=1584><style=\"ItemQuality_5\">용섬</style></linktext>, <linktext=1585><style=\"ItemQuality_5\">그림자 베기</style></linktext>를 시전할 때 중첩되는 <style=\"accent-gn\">뇌압</style>이 <style=\"accent-gn\">4</style>스택으로 증가합니다. <style=\"accent-gn\">뇌압</style>은 최대 <style=\"accent-gn\">8</style>스택까지 중첩됩니다.<br>뇌절의 시전 속도가 대폭 증가합니다."
     },
     "148": {
       "name": "초고출력 정진",
@@ -58551,7 +58587,7 @@
     },
     "350": {
       "name": "유성의 숙명",
-      "description": "<linktext=1630><style=\"ItemQuality_5\">유수화참</style></linktext>, <linktext=1627><style=\"ItemQuality_5\">해방된 유성</style></linktext> 및 강화 스킬(<linktext=1628><style=\"ItemQuality_5\">염마천락살</style></linktext>) 시전 시 <linktext=1211><style=\"ItemQuality_5\">업화의 연격</style></linktext>을 최대 <style=\"accent-gn\">2</style>스택 소모하여 소모한 스택당 해당 스킬에 불 원소 보너스를 <style=\"accent-gn\">10%</style> 부여합니다."
+      "description": "<linktext=1630><style=\"ItemQuality_5\">유수화참</style></linktext>, <linktext=1627><style=\"ItemQuality_5\">해방된 유성</style></linktext> 및 강화 스킬(<linktext=1628><style=\"ItemQuality_5\">염마천락살</style></linktext>) 시전 시 <linktext=1211><style=\"ItemQuality_5\">업화의 연격</style></linktext>을 최대 <style=\"accent-gn\">2</style>스택 소모하여, 소모한 <linktext=1211><style=\"ItemQuality_5\">업화의 연격</style></linktext> 스택당 해당 스킬에 불 원소 보너스를 <style=\"accent-gn\">10%</style> 부여합니다."
     },
     "351": {
       "name": "적홍 파참",
@@ -60732,6 +60768,211 @@
     }
   },
   "battleImagines": {
+    "3894": {
+      "name": "폭풍룡 베루도라",
+      "dialogue": "폭풍이… 몰려온다!",
+      "activeSkillName": "오의! 용의 오라 해방",
+      "description": "폭풍룡 베루도라・템페스트를 <style=\"accent-gn\">소환</style>해 <style=\"magic\">마법 대미지</style>를 줍니다.<br>스킬 사용 후 일정 시간 동안 <style=\"accent-gn\">선택한 능력치</style>가 증가합니다.",
+      "passiveBufDescriptions": [
+        [
+          "치명타, 속공, 행운, 숙련, 만능 중 원하는 능력치 하나를 선택해 <style=\"accent-gn\">35840</style> 증가시킬 수 있습니다.<br>스킬 장착 시 기본적으로 치명타가 선택되며, 비전투 상태에서 해당 공명 스킬을 사용할 때마다 속공, 행운, 숙련, 만능 순으로 전환됩니다. 다른 스킬을 사용하고 5초 이내 또는 전투 상태에 진입한 후에는 능력치를 전환할 수 없습니다.",
+          "치명타, 속공, 행운, 숙련, 만능 중 원하는 능력치 하나를 선택해 <style=\"accent-gn\">46592</style> 증가시킬 수 있습니다.<br>스킬 장착 시 기본적으로 치명타가 선택되며, 비전투 상태에서 해당 공명 스킬을 사용할 때마다 속공, 행운, 숙련, 만능 순으로 전환됩니다. 다른 스킬을 사용하고 5초 이내 또는 전투 상태에 진입한 후에는 능력치를 전환할 수 없습니다.",
+          "치명타, 속공, 행운, 숙련, 만능 중 원하는 능력치 하나를 선택해 <style=\"accent-gn\">57344</style> 증가시킬 수 있습니다.<br>스킬 장착 시 기본적으로 치명타가 선택되며, 비전투 상태에서 해당 공명 스킬을 사용할 때마다 속공, 행운, 숙련, 만능 순으로 전환됩니다. 다른 스킬을 사용하고 5초 이내 또는 전투 상태에 진입한 후에는 능력치를 전환할 수 없습니다.",
+          "치명타, 속공, 행운, 숙련, 만능 중 원하는 능력치 하나를 선택해 <style=\"accent-gn\">68096</style> 증가시킬 수 있습니다.<br>스킬 장착 시 기본적으로 치명타가 선택되며, 비전투 상태에서 해당 공명 스킬을 사용할 때마다 속공, 행운, 숙련, 만능 순으로 전환됩니다. 다른 스킬을 사용하고 5초 이내 또는 전투 상태에 진입한 후에는 능력치를 전환할 수 없습니다.",
+          "치명타, 속공, 행운, 숙련, 만능 중 원하는 능력치 하나를 선택해 <style=\"accent-gn\">78848</style> 증가시킬 수 있습니다.<br>스킬 장착 시 기본적으로 치명타가 선택되며, 비전투 상태에서 해당 공명 스킬을 사용할 때마다 속공, 행운, 숙련, 만능 순으로 전환됩니다. 다른 스킬을 사용하고 5초 이내 또는 전투 상태에 진입한 후에는 능력치를 전환할 수 없습니다.",
+          "치명타, 속공, 행운, 숙련, 만능 중 원하는 능력치 하나를 선택해 <style=\"accent-gn\">89600</style> 증가시킬 수 있습니다.<br>스킬 장착 시 기본적으로 치명타가 선택되며, 비전투 상태에서 해당 공명 스킬을 사용할 때마다 속공, 행운, 숙련, 만능 순으로 전환됩니다. 다른 스킬을 사용하고 5초 이내 또는 전투 상태에 진입한 후에는 능력치를 전환할 수 없습니다."
+        ]
+      ],
+      "activeEffectParams": [
+        [
+          "총 대미지",
+          [
+            "1050% 물리/마법 공격력 +105 (내성 파괴 수치: 98)",
+            "1207.5% 물리/마법 공격력 +105 (내성 파괴 수치: 98)",
+            "1365% 물리/마법 공격력 +105 (내성 파괴 수치: 98)",
+            "1522.5% 물리/마법 공격력 +105 (내성 파괴 수치: 98)",
+            "1680% 물리/마법 공격력 +105 (내성 파괴 수치: 98)",
+            "1837.5% 물리/마법 공격력 +105 (내성 파괴 수치: 98)"
+          ]
+        ],
+        [
+          "선택 능력치 상승",
+          [
+            "10%",
+            "12%",
+            "14%",
+            "16%",
+            "18%",
+            "20%"
+          ]
+        ],
+        [
+          "지속 시간",
+          [
+            "20초",
+            "20초",
+            "20초",
+            "20초",
+            "20초",
+            "20초"
+          ]
+        ],
+        [
+          "쿨타임",
+          [
+            "120초",
+            "120초",
+            "120초",
+            "100초",
+            "100초",
+            "80초"
+          ]
+        ]
+      ],
+      "skillLabel": [
+        "공명 스킬",
+        "마법",
+        "직접 대미지",
+        "치명타",
+        "행운",
+        "속공",
+        "숙련",
+        "만능"
+      ]
+    },
+    "3896": {
+      "name": "리무루",
+      "dialogue": "마왕 리무루, 등장!",
+      "activeSkillName": "오의! 리무루의 모습",
+      "description": "리무루로 <style=\"accent-gn\">변신해</style> 전용 스킬셋으로 교체되며, <linktext=1230><style=\"ItemQuality_5\">능력치 재구성</style></linktext> 효과를 획득합니다.<br>패시브・마소 환류: 마소 코어 <style=\"accent-gn\">6</style>개를 보유합니다. 초기에는 모두 청색 코어입니다.<br>패시브・마음의 벗: 리무루로 변신할 때 <style=\"accent-gn\">오의! 용의 오라 해방</style>을 함께 장착하고 있다면, 변신 상태에서도 해당 배틀 이매진을 휴대할 수 있습니다.<br><style=\"accent-gn\">마강 검술</style>: 전방을 베어 <style=\"physical\">물리 대미지</style>를 줍니다. 총 <style=\"accent-gn\">3</style>단 공격으로, <style=\"accent-gn\">3</style>단째 공격을 사용한 후 흑색 코어를 최대 <style=\"accent-gn\">2</style>개까지 청색 코어로 되돌립니다.<br>① <style=\"accent-gn\">흑염 돌진참</style>: 청색 코어 <style=\"accent-gn\">2</style>개를 소모해 같은 수량의 흑색 코어로 전환하고, 대상을 향해 돌진하며 검을 휘둘러 <style=\"physical\">물리 대미지</style>를 줍니다. 청색 코어를 흑색 코어로 누적 <style=\"accent-gn\">8</style>개 전환하면 추가 파생 스킬인 <style=\"accent-gn\">염광 관류</style>를 획득합니다.<br><style=\"accent-gn\">염광 관류</style>: 청색 코어 <style=\"accent-gn\">4</style>개를 소모해 같은 수량의 흑색 코어로 전환하고, 높은 <style=\"physical\">물리 대미지</style>를 줍니다. 이 스킬로 전환한 청색 코어는 파생 스킬 획득에 필요한 누적 수량에 포함되지 않습니다.<br>② <style=\"accent-gn\">분신체</style>: 적 대상 근처에 최대 <style=\"accent-gn\">16</style>초간 유지되는 분신체 1개를 소환하고 <style=\"accent-gn\">마소 공명</style>을 획득합니다. 분신체는 유지되는 동안 본체를 따라 일반 공격, 흑염 돌진참 및 추가 파생 스킬인 염광 관류를 함께 사용합니다. 분신체가 사라질 때 사용하지 않은 <style=\"accent-gn\">마소 공명</style>은 제거됩니다.<br><style=\"accent-gn\">마소 공명</style>: 다음 <style=\"accent-gn\">마강 검술</style> 사용 시 마소 코어 변화가 추가로 1회 적용되도록 하거나, 다음 <style=\"accent-gn\">흑염 돌진참</style> 사용 시 충전을 1스택 획득하도록 선택할 수 있습니다. 지속 시간 <style=\"accent-gn\">12</style>초.<br>③ <style=\"accent-gn\">메기도</style>: 공중에 물 렌즈를 생성해 태양광을 집속시켜, 지정 범위에 광선을 떨어뜨립니다. 범위 내 적 대상에게 지속적으로 높은 <style=\"physical\">물리 대미지</style>를 주고, 모든 흑색 코어를 청색 코어로 되돌립니다. 시전 시 흑색 코어를 <style=\"accent-gn\">6</style>개 보유하고 있다면 기본 쿨타임의 일정 비율이 반환됩니다.",
+      "activeEffectParams": [
+        [
+          "변신 쿨타임",
+          [
+            "20초",
+            "20초",
+            "20초",
+            "20초",
+            "20초",
+            "20초"
+          ]
+        ],
+        [
+          "「일반 공격」<br>일반 공격 1단",
+          [
+            "400% 물리/마법 공격력 +20",
+            "543.9% 물리/마법 공격력 +20",
+            "688% 물리/마법 공격력 +20",
+            "832% 물리/마법 공격력 +20",
+            "976% 물리/마법 공격력 +20",
+            "1120% 물리/마법 공격력 +20"
+          ]
+        ],
+        [
+          "일반 공격 2단",
+          [
+            "480% 물리/마법 공격력 +24",
+            "652.7% 물리/마법 공격력 +24",
+            "825.6% 물리/마법 공격력 +24",
+            "998.4% 물리/마법 공격력 +24",
+            "1171.2% 물리/마법 공격력 +24",
+            "1344% 물리/마법 공격력 +24"
+          ]
+        ],
+        [
+          "일반 공격 3단",
+          [
+            "720% 물리/마법 공격력 +36",
+            "979.1% 물리/마법 공격력 +36",
+            "1238.4% 물리/마법 공격력 +36",
+            "1497.6% 물리/마법 공격력 +36",
+            "1756.8% 물리/마법 공격력 +36",
+            "2016% 물리/마법 공격력 +36"
+          ]
+        ],
+        [
+          "「흑염 돌진참」<br>흑염 돌진참 대미지",
+          [
+            "3800% 물리/마법 공격력 +190",
+            "5167.9% 물리/마법 공격력 +190",
+            "6536% 물리/마법 공격력 +190",
+            "7904% 물리/마법 공격력 +190",
+            "9272% 물리/마법 공격력 +190",
+            "10640% 물리/마법 공격력 +190"
+          ]
+        ],
+        [
+          "흑염 돌진참 2스택까지 충전 가능<br>흑염 돌진참 충전 쿨타임",
+          [
+            "6초",
+            "6초",
+            "6초",
+            "6초",
+            "6초",
+            "6초"
+          ]
+        ],
+        [
+          "염광 관류 1회 대미지",
+          [
+            "1300% 물리/마법 공격력 +65",
+            "1767.9% 물리/마법 공격력 +65",
+            "2236% 물리/마법 공격력 +65",
+            "2704% 물리/마법 공격력 +65",
+            "3172% 물리/마법 공격력 +65",
+            "3640% 물리/마법 공격력 +65"
+          ]
+        ],
+        [
+          "「분신체」<br>분신체 쿨타임",
+          [
+            "30초",
+            "30초",
+            "30초",
+            "30초",
+            "30초",
+            "30초"
+          ]
+        ],
+        [
+          "「메기도」<br>메기도 대미지",
+          [
+            "9000% 물리/마법 공격력 +450",
+            "12239% 물리/마법 공격력 +450",
+            "15480% 물리/마법 공격력 +450",
+            "18720% 물리/마법 공격력 +450",
+            "21960% 물리/마법 공격력 +450",
+            "25199% 물리/마법 공격력 +450"
+          ]
+        ],
+        [
+          "메기도 반환 쿨타임",
+          [
+            "25%",
+            "30%",
+            "35%",
+            "40%",
+            "45%",
+            "50%"
+          ]
+        ],
+        [
+          "메기도 쿨타임",
+          [
+            "60초",
+            "60초",
+            "60초",
+            "60초",
+            "60초",
+            "60초"
+          ]
+        ]
+      ],
+      "skillLabel": [
+        "공명 스킬",
+        "물리"
+      ]
+    },
     "3898": {
       "name": "계곡 투사",
       "dialogue": "칼날 같은 바람!",
@@ -67020,6 +67261,18 @@
     "135": {
       "stageName": "클래스 1단계",
       "typeName": null
+    },
+    "136": {
+      "stageName": "클래스 1단계",
+      "typeName": null
+    },
+    "137": {
+      "stageName": "클래스 1단계",
+      "typeName": null
+    },
+    "138": {
+      "stageName": "클래스 1단계",
+      "typeName": null
     }
   },
   "moduleEffects": {
@@ -67306,6 +67559,8 @@
     "90259": "全子弹大小",
     "90260": "全子弹大小",
     "90261": "全子弹大小",
+    "90269": "全子弹大小",
+    "90270": "全子弹大小",
     "90300": "全子弹大小",
     "90301": "全子弹大小",
     "90302": "全子弹大小",
@@ -67496,6 +67751,7 @@
     "2033160": "효과: 어둠 원소 저항 +<style=\"accent-gn\">{*Decision.unmarknormal(2)*}</style>. (<style=\"accent-gn\">10</style>분 동안 지속되며, 중복 사용 시 시간 중첩 가능. 최대치는 <style=\"accent-gn\">720</style>분)",
     "2033170": "효과: 물리 증폭 강도 +<style=\"accent-gn\">{*Decision.unmarknormal(2)*}</style>. (<style=\"accent-gn\">10</style>분 지속, 중복 사용 시 시간 중첩 가능. 최대치는 <style=\"accent-gn\">720</style>분)",
     "2033180": "효과: 마법 증폭 강도 +<style=\"accent-gn\">{*Decision.unmarknormal(2)*}</style>. (<style=\"accent-gn\">10</style>분 지속, 중복 사용 시 시간 중첩 가능. 최대치는 <style=\"accent-gn\">720</style>분)",
+    "2110195": "치명타, 속공, 행운, 숙련, 만능 중 원하는 능력치 하나를 선택해 <style=\"accent-gn\">{*Decision.unmarknormal(1)*}</style> 증가시킬 수 있습니다. 스킬 장착 시 기본적으로 치명타가 선택되며, 비전투 상태에서 해당 공명 스킬을 사용할 때마다 속공, 행운, 숙련, 만능 순으로 전환됩니다. 다른 스킬을 사용하고 5초 이내 또는 전투 상태에 진입한 후에는 능력치를 전환할 수 없습니다.",
     "2200010": "공개 예정",
     "2200020": "<style=\"accent-gn\">마스터리 스킬</style> 시전 시 <linktext=1167><style=\"ItemQuality_5\">도의</style></linktext>를 <style=\"accent-gn\">3pt</style> 획득합니다.",
     "2200030": "<style=\"accent-gn\">민첩</style> <style=\"accent-gn\">8pt</style>당 물리 공격력이 <style=\"accent-gn\">1pt</style> 증가합니다.",
@@ -67541,7 +67797,7 @@
     "2200460": "모든 방법으로 얻는 치명타 확률이 <style=\"accent-gn\">12%</style> 증가하지만, 모든 방법으로 얻는 행운 확률이 <style=\"accent-gn\">10%</style> 감소합니다.",
     "2200470": "<linktext=1167><style=\"ItemQuality_5\">도의</style></linktext>가 <style=\"accent-gn\">100</style> 이상일 시, <linktext=1501><style=\"ItemQuality_5\">일섬</style></linktext>, <linktext=1554><style=\"ItemQuality_5\">비뢰신</style></linktext> 및 강화 스킬(<linktext=1584><style=\"ItemQuality_5\">용섬</style></linktext>, <linktext=1585><style=\"ItemQuality_5\">그림자 베기</style></linktext>) 치명타 +<style=\"accent-gn\">10%</style>, 번개 원소 대미지+<style=\"accent-gn\">20%</style>. <linktext=1167><style=\"ItemQuality_5\">도의</style></linktext>가 <style=\"accent-gn\">100</style> 이상일 시, <linktext=1501><style=\"ItemQuality_5\">일섬</style></linktext>, <linktext=1554><style=\"ItemQuality_5\">비뢰신</style></linktext>의 시전 속도 대폭 증가.",
     "2200480": "<style=\"accent-gn\">마스터리 스킬</style>, <style=\"accent-gn\">특수 공격</style>으로 대미지를 입힐 때 소모한 <linktext=1104><style=\"ItemQuality_5\">번개의 인장</style></linktext> <style=\"accent-gn\">1</style>개당 <style=\"accent-gn\">1.5%</style>의 번개 원소 피해 보너스가 적용됩니다.",
-    "2200490": "<linktext=1584><style=\"ItemQuality_5\">용섬</style></linktext>, <linktext=1585><style=\"ItemQuality_5\">그림자 베기</style></linktext>를 시전할 때마다 <style=\"accent-gn\">뇌압</style>이 <style=\"accent-gn\">4</style>스택씩 중첩됩니다. <style=\"accent-gn\">뇌압</style>은 최대 <style=\"accent-gn\">8</style>스택까지 중첩 가능합니다. 뇌절의 시전 속도를 대폭 상승시킵니다.",
+    "2200490": "<style=\"accent-gn\">발도 진공파</style>를 강화하여 <linktext=1584><style=\"ItemQuality_5\">용섬</style></linktext>, <linktext=1585><style=\"ItemQuality_5\">그림자 베기</style></linktext>를 시전할 때 중첩되는 <style=\"accent-gn\">뇌압</style>이 <style=\"accent-gn\">4</style>스택으로 증가합니다. <style=\"accent-gn\">뇌압</style>은 최대 <style=\"accent-gn\">8</style>스택까지 중첩됩니다. 뇌절의 시전 속도가 대폭 증가합니다.",
     "2200500": "<linktext=1556><style=\"ItemQuality_5\">초고출력</style></linktext> 쿨타임 -<style=\"accent-gn\">30%</style>.",
     "2200510": "<linktext=1500><style=\"ItemQuality_5\">발도</style></linktext> 치명타 적중 시, 현재 <linktext=1167><style=\"ItemQuality_5\">도의</style></linktext>가 <style=\"accent-gn\">20pt</style> 이상이라면 <linktext=1100><style=\"ItemQuality_5\">뇌격</style></linktext>이 발동됩니다(<linktext=1500><style=\"ItemQuality_5\">발도</style></linktext> 1회당 최대 한 번만 발동 가능).",
     "2200520": "<linktext=1104><style=\"ItemQuality_5\">번개의 인장</style> </linktext>최대치 +<style=\"accent-gn\">1</style>.",
@@ -68083,7 +68339,7 @@
     "2208480": "<linktext=1627><style=\"ItemQuality_5\">해방된 유성</style></linktext>을 <style=\"accent-gn\">2</style>회 시전할 때마다, <linktext=1627><style=\"ItemQuality_5\">해방된 유성</style></linktext>이 <linktext=1628><style=\"ItemQuality_5\">염마천락살</style></linktext>로 파생됩니다.",
     "2208490": "속공 <style=\"accent-gn\">1%</style>당 <style=\"accent-gn\">마스터리 스킬</style> 쿨타임 가속이 <style=\"accent-gn\">0.5%</style> 증가합니다.",
     "2208500": "<linktext=1627><style=\"ItemQuality_5\">해방된 유성</style></linktext> 및 강화 스킬(<linktext=1628><style=\"ItemQuality_5\">염마천락살</style></linktext>)이 불 원소 보너스 <style=\"accent-gn\">15%</style>를 획득합니다. <style=\"accent-gn\">적홍의 땅</style> 안에 있는 동안 <style=\"accent-gn\">15%</style>를 추가로 획득합니다.",
-    "2208510": "<linktext=1630><style=\"ItemQuality_5\">유수화참</style></linktext>, <linktext=1627><style=\"ItemQuality_5\">해방된 유성</style></linktext> 및 강화 스킬(<linktext=1628><style=\"ItemQuality_5\">염마천락살</style></linktext>) 시전 시 <linktext=1211><style=\"ItemQuality_5\">업화의 연격</style></linktext>을 최대 <style=\"accent-gn\">2</style>스택 소모하여 소모한 스택당 해당 스킬에 불 원소 보너스를 <style=\"accent-gn\">10%</style> 부여합니다.",
+    "2208510": "<linktext=1630><style=\"ItemQuality_5\">유수화참</style></linktext>, <linktext=1627><style=\"ItemQuality_5\">해방된 유성</style></linktext> 및 강화 스킬(<linktext=1628><style=\"ItemQuality_5\">염마천락살</style></linktext>) 시전 시 <linktext=1211><style=\"ItemQuality_5\">업화의 연격</style></linktext>을 최대 <style=\"accent-gn\">2</style>스택 소모하여, 소모한 <linktext=1211><style=\"ItemQuality_5\">업화의 연격</style></linktext> 스택당 해당 스킬에 불 원소 보너스를 <style=\"accent-gn\">10%</style> 부여합니다.",
     "2208520": "치명타 대미지 +<style=\"accent-gn\">8%</style>.",
     "2208530": "<linktext=1629><style=\"ItemQuality_5\">무한의 염마</style></linktext> 지속 시간 동안, <style=\"accent-gn\">적홍 회복</style> 효과가 2배로 증가합니다.",
     "2208540": "공격 속도가 <style=\"accent-gn\">30%</style>를 초과할 때, 초과분 <style=\"accent-gn\">1%</style>당 <style=\"accent-gn\">마스터리 스킬</style> 대미지가 <style=\"accent-gn\">0.2%</style> 증가합니다.",
@@ -68395,7 +68651,7 @@
     "3003060": "자신이 <style=\"accent-gn\">적멸의 꿈</style> 영향을 받는 적 및 아군을 대상으로 모든 원소 보너스 <style=\"accent-gn\">3%</style>를 획득합니다.",
     "3003070": "<style=\"accent-gn\">적멸의 꿈</style>이 범위 내 아군에게 <style=\"accent-gn\">5%</style>의 파망 대미지 감면 효과를 제공합니다. 범위 내 적군 목표가 <style=\"accent-gn\">3</style>명 이상일 때 파망 대미지 감면이 추가로 +<style=\"accent-gn\">3%</style>.",
     "3003080": "자신이 <style=\"accent-gn\">적멸의 꿈</style>의 영향을 받는 적에게 가하는 공격의 파망 대미지 +<style=\"accent-gn\">6%</style>.",
-    "3003210": "<style=\"accent-gn\">5</style>초마다 자신의 다음 대미지가 <linktext=1208><style=\"ItemQuality_5\">허망의 판결</style></linktext>을 발동합니다. 숙련 <style=\"accent-gn\">1%</style>당 <linktext=1208><style=\"ItemQuality_5\">허망의 판결</style></linktext>의 원소 보너스가 <style=\"accent-gn\">0.65%</style> 증가합니다.",
+    "3003210": "<style=\"accent-gn\">5</style>초마다 자신의 다음 대미지가 <linktext=1208><style=\"ItemQuality_5\">허망의 판결</style></linktext>을 발동합니다. 숙련 <style=\"accent-gn\">1%</style>당 해당 효과의 원소 보너스가 <style=\"accent-gn\">0.65%</style> 증가합니다.",
     "3003220": "공격을 받을 때 <style=\"accent-gn\">30%</style>의 고정 확률로 <linktext=1208><style=\"ItemQuality_5\">허망의 판결</style></linktext>이 발동됩니다. 해당 효과는 <style=\"accent-gn\">3</style>초마다 최대 1회 발동합니다.",
     "3003230": "<linktext=1208><style=\"ItemQuality_5\">허망의 판결</style></linktext>이 반드시 치명타를 발동합니다.",
     "3003240": "<linktext=1208><style=\"ItemQuality_5\">허망의 판결</style></linktext>이 명중한 적군 목표 <style=\"accent-gn\">1</style>명당 파망 대미지 +<style=\"accent-gn\">20%</style>. 최대 <style=\"accent-gn\">80%</style>까지 증가.",
@@ -70113,7 +70369,7 @@
     },
     "1210": {
       "name": "장인의 힘",
-      "description": "힘, 지력, 민첩 <style=\"accent-gn\">2</style>pt마다, <style=\"accent-gn\">1</style>pt 공격력으로 전환됩니다.<br><style=\"accent-gn\">1</style>pt 내구력마다 <style=\"accent-gn\">8</style>pt 최대 체력으로 전환됩니다.<br><style=\"accent-gn\">1%</style> 속공마다 <style=\"accent-gn\">0.6%</style> 공격 속도 및 <style=\"accent-gn\">1%</style> 스킬 시전 속도로 전환됩니다.<br><style=\"accent-gn\">1%</style> 만능마다 주는 대미지, 치료, 실드 부여 시의 퍼센트 보너스가 <style=\"accent-gn\">0.35%</style>씩 증가하며, 대미지를 받을 시의 대미지 감면이 <style=\"accent-gn\">0.15%</style> 감소합니다.<br><style=\"accent-gn\">1%</style>숙련마다 <style=\"accent-gn\">0.5%</style> 공통 대미지 증가로 전환됩니다."
+      "description": "힘, 지력, 민첩은 <style=\"accent-gn\">2</style>pt당 공격력 <style=\"accent-gn\">1</style>pt로 전환됩니다.<br>내구력은 <style=\"accent-gn\">1</style>pt당 최대 체력 <style=\"accent-gn\">8</style>pt로 전환됩니다.<br>속공은 <style=\"accent-gn\">1%</style>당 공격속도 <style=\"accent-gn\">0.6%</style>와 시전속도 <style=\"accent-gn\">1%</style>로 전환됩니다.<br>만능은 <style=\"accent-gn\">1%</style>당 주는 대미지, 치유량 및 부여하는 실드량의 백분율 보너스를 <style=\"accent-gn\">0.35%</style> 증가시키고, 받는 대미지 경감 효과를 <style=\"accent-gn\">0.15%</style> 증가시킵니다.<br>숙련은 <style=\"accent-gn\">1%</style>당 공용 대미지 증가 <style=\"accent-gn\">0.5%</style>로 전환됩니다."
     },
     "1211": {
       "name": "업화의 연격",
@@ -70149,7 +70405,7 @@
     },
     "1219": {
       "name": "능력치 전환",
-      "description": "힘, 지력, 민첩이 <style=\"accent-gn\">2</style>pt당 공격력 <style=\"accent-gn\">1</style>pt로 전환됩니다.<br>내구력이 <style=\"accent-gn\">1</style>pt당 최대 체력 <style=\"accent-gn\">8</style>pt로 전환됩니다.<br>보유 중인 <style=\"accent-gn\">치명타%</style>, <style=\"accent-gn\">행운%</style>, <style=\"accent-gn\">숙련%</style>, <style=\"accent-gn\">속공%</style> 그리고 <style=\"accent-gn\">만능%</style>가 원래 효과를 잃는 대신, 새로운 능력을 얻습니다: 현재 공명 스킬의 스킬 대미지가 반드시 치명타로 적중하며, 치명타 대미지는 <style=\"accent-gn\">치명타%+행운%+숙련%+속공%+만능%</style>의 합계 수치로 계산됩니다."
+      "description": "힘, 지력, 민첩은 <style=\"accent-gn\">2</style>pt당 공격력 <style=\"accent-gn\">1</style>pt로 전환됩니다.<br>내구력은 <style=\"accent-gn\">1</style>pt당 최대 체력 <style=\"accent-gn\">8</style>pt로 전환됩니다.<br>보유 중인 <style=\"accent-gn\">치명타%</style>, <style=\"accent-gn\">행운%</style>, <style=\"accent-gn\">숙련%</style>, <style=\"accent-gn\">속공%</style> 및 <style=\"accent-gn\">만능%</style>는 기존 효과를 잃고 다음 효과를 얻습니다: 현재 공명 스킬의 스킬 대미지는 반드시 치명타가 적용됩니다. 단, 치명타 대미지는 <style=\"accent-gn\">치명타%+행운%+숙련%+속공%+만능%</style>의 합계로 고정됩니다."
     },
     "1220": {
       "name": "각인",
@@ -70186,6 +70442,10 @@
     "1228": {
       "name": "환멸의 충격",
       "description": "기원 강도 <style=\"accent-gn\">4000%</style>에 해당하는 고정 대미지를 입힙니다."
+    },
+    "1230": {
+      "name": "능력치 재구성",
+      "description": "힘, 지력, 민첩은 <style=\"accent-gn\">2</style>pt당 공격력 <style=\"accent-gn\">1</style>pt로 전환됩니다.<br>내구력은 <style=\"accent-gn\">1</style>pt당 최대 체력 <style=\"accent-gn\">8</style>pt로 전환됩니다.<br>속공은 <style=\"accent-gn\">1%</style>당 공격속도 <style=\"accent-gn\">1%</style>와 흑염 돌진참의 쿨타임 회복 속도 <style=\"accent-gn\">1.5%</style>로 전환됩니다.<br>만능은 <style=\"accent-gn\">1%</style>당 주는 대미지, 치유량 및 부여하는 실드량의 백분율 보너스를 <style=\"accent-gn\">0.35%</style> 증가시키고, 받는 대미지 경감 효과를 <style=\"accent-gn\">0.15%</style> 증가시킵니다.<br>숙련은 <style=\"accent-gn\">1%</style>당 흑염 돌진참과 염광 관류의 원소 대미지 <style=\"accent-gn\">1.85%</style>로 전환됩니다."
     },
     "1500": {
       "name": "발도",
@@ -70349,7 +70609,7 @@
     },
     "1540": {
       "name": "실드 배쉬",
-      "description": "<style=\"accent-gn\">분노</style>를 <style=\"accent-gn\">40pt</style> 소모해서 주위 적을 강타해 <style=\"physical\">물리 대미지</style>를 입힙니다. <style=\"accent-gn\">모래 결정</style>을 보유하고 있을 시, <style=\"accent-gn\">모래 결정</style>을 소모해 <style=\"accent-gn\">12</style></linktext>초 동안 모든 대미지를 흡수할 수 있는 <linktext=1035><style=\"ItemQuality_5\">실드</style>를 획득합니다. 소모한 <style=\"accent-gn\">모래 결정</style> <style=\"accent-gn\">1</style>개마다 획득 가능한 실드량이 증가합니다. 한 번에 최대 <style=\"accent-gn\">2</style>개의 <style=\"accent-gn\">모래 결정</style>을 소모할 수 있습니다(실드는 최대 체력의 <style=\"accent-gn\">150%</style>를 초과할 수 없습니다).<br><br><size=22><style=\"tipsYellow\">팁: 실드가 없을 시에 사용해서 실드 상태를 계속 유지하세요.</style></size>"
+      "description": "<style=\"accent-gn\">분노</style>를 <style=\"accent-gn\">40pt</style> 소모해서 주위 적을 강타해 <style=\"physical\">물리 대미지</style>를 입힙니다. <style=\"accent-gn\">모래 결정</style>을 보유하고 있을 시, <style=\"accent-gn\">모래 결정</style>을 소모해 <style=\"accent-gn\">12</style>초 동안 모든 대미지를 흡수할 수 있는 <linktext=1035><style=\"ItemQuality_5\">실드</style></linktext>를 획득합니다. 소모한 <style=\"accent-gn\">모래 결정</style> <style=\"accent-gn\">1</style>개마다 획득 가능한 실드량이 증가합니다. 한 번에 최대 <style=\"accent-gn\">2</style>개의 <style=\"accent-gn\">모래 결정</style>을 소모할 수 있습니다(실드는 최대 체력의 <style=\"accent-gn\">150%</style>를 초과할 수 없습니다).<br><br><size=22><style=\"tipsYellow\">팁: 실드가 없을 시에 사용해서 실드 상태를 계속 유지하세요.</style></size>"
     },
     "1541": {
       "name": "모래 장막",
@@ -70461,7 +70721,7 @@
     },
     "1568": {
       "name": "결의의 빛",
-      "description": "승리를 결의한 뒤, 주위 <style=\"accent-gn\">10</style>m 내 적(가까운 적 우선)에게 <style=\"accent-gn\">5</style>개의 방패를 던져 <style=\"physical\">물리 대미지</style>를 입히고, 대상을 <linktext=1092><style=\"ItemQuality_5\">방해</style></linktext>합니다. 이후 <style=\"accent-gn\">2</style>초마다 방패를 <style=\"accent-gn\">1</style>회 투척하며 <style=\"accent-gn\">라이트 포스</style>를 <style=\"accent-gn\">10pt</style> 획득합니다. 또한 <style=\"accent-gn\">10</style>초 동안 받는 대미지를 감면합니다. 감면량은 자신의 최대 체력과 비례합니다. 지속 시간 동안 <style=\"accent-gn\">위험 스킬</style>에 자동 반격합니다.<br><br><size=22><style=\"tipsYellow\">팁: 시전 시 자원을 소모하지 않으며, 뛰어난 생존 능력을 가지고 있습니다. 일반적으로 전투 시작 시 가장 먼저 사용합니다.</style></size>"
+      "description": "승리를 결의한 뒤, 주위 <style=\"accent-gn\">10</style>m 내 적(가까운 적 우선)에게 <style=\"accent-gn\">5</style>개의 방패를 던져 <style=\"physical\">물리 대미지</style>를 입히고, 대상을 <linktext=3000><style=\"ItemQuality_5\">방해</style></linktext>합니다. 이후 <style=\"accent-gn\">2</style>초마다 방패를 <style=\"accent-gn\">1</style>회 투척하며 <style=\"accent-gn\">라이트 포스</style>를 <style=\"accent-gn\">10pt</style> 획득합니다. 또한 <style=\"accent-gn\">10</style>초 동안 받는 대미지를 감면합니다. 감면량은 자신의 최대 체력과 비례합니다. 지속 시간 동안 <style=\"accent-gn\">위험 스킬</style>에 자동 반격합니다.<br><br><size=22><style=\"tipsYellow\">팁: 시전 시 자원을 소모하지 않으며, 뛰어난 생존 능력을 가지고 있습니다. 일반적으로 전투 시작 시 가장 먼저 사용합니다.</style></size>"
     },
     "1569": {
       "name": "용기의 선율",
